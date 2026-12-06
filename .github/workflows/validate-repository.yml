@@ -52,6 +52,11 @@ jobs:
         run: |
           python tools/validate_unmapped.py             motel-db/unmapped_entity             motel-db/unmapped_carrier_data             1_ingest/examples
 
+      - name: Check that the technology and carrier schemas stay in step
+        # The blocks both tracks share must stay identical; intended
+        # differences are allow-listed in the script.
+        run: python tools/check_schema_parity.py
+
       - name: Check that motel-db is a release
         # This repository publishes only the output of tools/build_release.py.
         # Fails if any committed value is not backed exclusively by permitted
