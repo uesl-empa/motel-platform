@@ -68,6 +68,11 @@ jobs:
         # and fails if a created linked entity has a broken reference.
         run: python 2_harmonise/harmonise.py motel-db/unmapped_entity --no-llm --no-backup
 
+      - name: Smoke-test the carrier track without an LLM
+        # Harmonises the data-free carrier TEMPLATE into a temporary copy of
+        # the database and fails if a created record has a broken reference.
+        run: python tools/smoke_carrier_track.py
+
       - name: Build the data explorer's data
         run: python docs/build_data.py --db motel-db
 
