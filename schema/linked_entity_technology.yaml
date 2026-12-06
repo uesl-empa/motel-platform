@@ -91,6 +91,9 @@ properties:
         type: string
         foreign_key: system_boundary.system_boundary
         description: Foreign key reference specifying the system or accounting boundary, such as the equipment included in a cost figure or the life-cycle stage covered by an emission factor.
+      scenario:
+        type: string
+        description: The modelled narrative, price track, or sensitivity path this record belongs to.
   values:
     type: array
     description: Normalised parameter arrays binding attributes to precise mathematical numbers and explicit engineering error bounds.

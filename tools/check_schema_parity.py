@@ -56,9 +56,7 @@ PAIRS = [
             "data_category",
             "date_created",
         ],
-        "allowed": {
-            "scope.properties.scenario": "written for carrier records only (see TODO.md)",
-        },
+        "allowed": {},
     },
 ]
 
