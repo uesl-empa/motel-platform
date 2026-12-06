@@ -114,7 +114,7 @@ Two consequences worth keeping in mind:
       `CAP_MIN_INSTALL_SIZE` (fixed in motel-data#31). A check that flags a token
       reached from raw values with different numbers or units, in
       `validate_linked_entities()` or at map-merge time, would catch the next one.
-- [] the same validator reports 187 source links to placeholder attributes
+- [] `hh.validate_linked_entities()` reports 187 source links to placeholder attributes
       (`[unregistered: ratios_in]`, `[unregistered: ratios_out]`) and 76 linked
       entities with no source. Decide whether balancing ratios become attributes
       or the links are dropped, and trace the sourceless records.
