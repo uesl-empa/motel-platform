@@ -66,7 +66,7 @@ built and `motel-db/WITHHELD.csv` lists what it withholds.
    - Helper module: `2_harmonise/harmonise_helpers.py`
    - LLM client (Claude via Claude Code by default; Claude API or local Ollama optional): `2_harmonise/llm_client.py`
    - Carrier data helper module: `2_harmonise/carrier_data_helpers.py`
-   - Outputs: `motel-db/secondary/`, `motel-db/controlled_vocabulary/`, `motel-db/mapping/`, `motel-db/linked_entity/`, and `motel-db/linked_carrier_data/`
+   - Outputs: `motel-db/secondary/`, `motel-db/controlled_vocabulary/`, `motel-db/mapping/`, `motel-db/linked_entity/`, and `motel-db/linked_entity_carrier/`
 
 3. **Ontology mapping** converts harmonised MOTEL outputs into ontology-ready TTL.
    - Main notebook: `3_ontology_mapping/3_ontology_mapping.ipynb`
@@ -120,7 +120,7 @@ MOTEL records two kinds of modelling data, using the same registries and the sam
 | Staging schema | `schema/unmapped_entity_technology.yaml` | `schema/unmapped_entity_carrier.yaml` |
 | Harmonised schema | `schema/linked_entity_technology.yaml` | `schema/linked_entity_carrier.yaml` |
 | Harmonisation module | `2_harmonise/harmonise_helpers.py` | `2_harmonise/carrier_data_helpers.py` |
-| Published output | `motel-db/linked_entity/` | `motel-db/linked_carrier_data/` |
+| Published output | `motel-db/linked_entity/` | `motel-db/linked_entity_carrier/` |
 
 A price for grid electricity in a given region and year applies to every technology that consumes that carrier, so it belongs to the carrier rather than to any one consumer. Both tracks resolve against the same carrier, source, attribute, and scope vocabularies; the `applies_to` column in `attribute.csv` marks which side a metric belongs to.
 
@@ -131,7 +131,7 @@ Following the same convention as the technology track, `time_index` is a scalar:
 - `motel-db/unmapped_entity/`: staging YAML records before harmonisation.
 - `motel-db/linked_entity/`: harmonised linked records.
 - `motel-db/unmapped_carrier_data/`: staging YAML records for carrier-bound modelling data.
-- `motel-db/linked_carrier_data/`: harmonised carrier-bound records such as prices and emission intensities.
+- `motel-db/linked_entity_carrier/`: harmonised carrier-bound records such as prices and emission intensities.
 - `motel-db/controlled_vocabulary/`: controlled vocabularies such as carriers, attributes, scopes, and boundaries.
 - `motel-db/secondary/`: referenced entities such as technologies, processes, and sources.
 - `motel-db/mapping/`: provenance and mapping tables generated during harmonisation.

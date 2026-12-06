@@ -92,7 +92,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Folders of records whose values are filtered, by record shape.
 STAGING_DIRS = ("unmapped_entity", "unmapped_carrier_data")
-LINKED_DIRS = ("linked_entity", "linked_carrier_data", "linked_entity_human")
+LINKED_DIRS = ("linked_entity", "linked_entity_carrier", "linked_entity_human")
 # Linked folders that are projections of a canonical one, judged by its sources.
 PROJECTION_DIRS = ("linked_entity_human",)
 # Folders of names, IDs, and mappings only; copied unchanged.
@@ -149,7 +149,7 @@ def link_token(link) -> str:
 
 
 def record_id(record: dict) -> str:
-    return link_token(record.get("linked_entity_id") or record.get("linked_carrier_data_id"))
+    return link_token(record.get("linked_entity_id") or record.get("linked_entity_carrier_id"))
 
 
 def read_csv(path: Path) -> list[dict]:

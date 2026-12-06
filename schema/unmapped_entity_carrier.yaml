@@ -184,9 +184,9 @@ properties:
         type: string
         enum: [to_be_mapped, mapped]
         description: Lifecycle state set to to_be_mapped during ingestion and changed to mapped after successful harmonisation.
-      linked_carrier_data_id:
+      linked_entity_carrier_id:
         type: string
-        description: Linked carrier data identifier assigned after successful harmonisation.
+        description: Linked entity carrier identifier assigned after successful harmonisation.
       date_mapped:
         type: string
         format: date
