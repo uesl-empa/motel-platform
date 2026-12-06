@@ -171,6 +171,9 @@ def is_placeholder_text(value) -> bool:
 
 
 SCHEMA_VERSION = "0.3.0"
+# Every staged record starts here; harmonisation (stage 2) changes it to
+# "mapped". Leaving a record at to_be_mapped is legitimate.
+MAPPING_STATUS_PENDING = "to_be_mapped"
 """MOTEL schema release these records are authored against.
 
 Stamped onto every generated record so a consumer can tell which contract the
@@ -889,6 +892,7 @@ def refuel2unmapped(
         row,
         carrier_lookup=carrier_lookup,
     )
+    record["harmonisation_record"] = {"mapping_status": MAPPING_STATUS_PENDING}
     return record
 
 
@@ -955,6 +959,7 @@ def embeddedcarbon2unmapped(row: pd.Series) -> dict:
             )
 
     record["attributes"] = attributes
+    record["harmonisation_record"] = {"mapping_status": MAPPING_STATUS_PENDING}
     return record
 
 
@@ -1069,9 +1074,12 @@ def publish_unmapped_entities(entity_groups, destination):
     for group in entity_groups:
         for entity in group:
             record = deepcopy(entity)
-            record["mapping_status"] = "to_be_mapped"
-            record.pop("linked_entity_id", None)
-            record.pop("date_mapped", None)
+            # The lifecycle fields live in harmonisation_record (see
+            # schema/unmapped_entity_technology.yaml); drop any top-level
+            # copies left by older pipeline versions.
+            for field in ("mapping_status", "linked_entity_id", "date_mapped"):
+                record.pop(field, None)
+            record["harmonisation_record"] = {"mapping_status": MAPPING_STATUS_PENDING}
             published.append(record)
 
     destination = Path(destination)

@@ -33,6 +33,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: BioWet_Digestion_CH4
   technology:
@@ -68,6 +70,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: C12_Tank_C12
   technology:
@@ -103,6 +107,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: C8_Tank_C8
   technology:
@@ -138,6 +144,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_Boiler_ThBdg
   technology:
@@ -173,6 +181,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_Boiler_ThInd
   technology:
@@ -208,6 +218,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_CCGT_El
   technology:
@@ -243,6 +255,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_CHP_ElTh
   technology:
@@ -278,6 +292,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_FuelCell_El
   technology:
@@ -313,6 +329,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_FuelCell_ElBdg
   technology:
@@ -348,6 +366,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_GridStorage_CH4
   technology:
@@ -383,6 +403,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_OCGT_El
   technology:
@@ -418,6 +440,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_Tank_CH4
   technology:
@@ -453,6 +477,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CO2Flue_AmineScrub_CO2
   technology:
@@ -488,6 +514,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CO2Flue_PSA_CO2
   technology:
@@ -523,6 +551,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: ElBdg_Battery_ElBdg
   technology:
@@ -558,6 +588,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_AirCon_ThSc
   technology:
@@ -593,6 +625,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Battery_El
   technology:
@@ -628,6 +662,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_CoElectrolysis_Syngas
   technology:
@@ -663,6 +699,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Electrolysis_H2
   technology:
@@ -698,6 +736,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_HeatPump_ThBdg
   technology:
@@ -733,6 +773,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_HeatPump_ThInd
   technology:
@@ -768,6 +810,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Heater_ThBdg
   technology:
@@ -803,6 +847,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Heater_ThInd
   technology:
@@ -838,6 +884,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_PumpedHydro_Pump
   technology:
@@ -873,6 +921,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Geothermal_CHP_ElTh
   technology:
@@ -908,6 +958,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_Boiler_ThInd
   technology:
@@ -943,6 +995,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_CCGT_El
   technology:
@@ -978,6 +1032,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_CO2Hydro_MeOH
   technology:
@@ -1013,6 +1069,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_FuelCell_El
   technology:
@@ -1048,6 +1106,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_FuelCell_ElBdg
   technology:
@@ -1083,6 +1143,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_HaberBosch_NH3
   technology:
@@ -1118,6 +1180,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_OCGT_El
   technology:
@@ -1153,6 +1217,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_RWGS_CO
   technology:
@@ -1188,6 +1254,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_Sabatier_CH4
   technology:
@@ -1223,6 +1291,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_Tank_H2
   technology:
@@ -1258,6 +1328,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_PumpedReservoir_Hydro
   technology:
@@ -1293,6 +1365,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_PumpedTurbine_El
   technology:
@@ -1328,6 +1402,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_Reservoir_El
   technology:
@@ -1363,6 +1439,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_Reservoir_Hydro
   technology:
@@ -1398,6 +1476,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_RunOfRiver_El
   technology:
@@ -1433,6 +1513,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: MSW_Gasification_H2
   technology:
@@ -1468,6 +1550,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: MSW_Gasification_Syngas
   technology:
@@ -1503,6 +1587,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: MSW_Incineration_El
   technology:
@@ -1538,6 +1624,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: NH3_CCGT_El
   technology:
@@ -1573,6 +1661,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: NH3_OCGT_El
   technology:
@@ -1608,6 +1698,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: NH3_Tank_NH3
   technology:
@@ -1643,6 +1735,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Oil_Boiler_ThBdg
   technology:
@@ -1678,6 +1772,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Oil_Boiler_ThInd
   technology:
@@ -1713,6 +1809,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Solar_PVAlpine_El
   technology:
@@ -1748,6 +1846,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Solar_PVRooftop_El
   technology:
@@ -1783,6 +1883,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Syngas_COHydro_CH4
   technology:
@@ -1818,6 +1920,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Syngas_COHydro_MeOH
   technology:
@@ -1853,6 +1957,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Syngas_FT_C12
   technology:
@@ -1888,6 +1994,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Syngas_FT_C8
   technology:
@@ -1923,6 +2031,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Th_HeatStore_Th
   technology:
@@ -1958,6 +2068,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Th_HotWaterTank_Th
   technology:
@@ -1993,6 +2105,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Th_SeasonalStore_Th
   technology:
@@ -2028,6 +2142,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: U235_Nuclear_El
   technology:
@@ -2063,6 +2179,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Wind_Turbine_El
   technology:
@@ -2098,6 +2216,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Wood_Boiler_ThBdg
   technology:
@@ -2133,6 +2253,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Wood_Boiler_ThInd
   technology:
@@ -2168,6 +2290,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Wood_CHP_ElTh
   technology:
@@ -2203,6 +2327,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Wood_Gasification_H2
   technology:
@@ -2238,6 +2364,8 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Wood_Gasification_Syngas
   technology:
@@ -2273,3 +2401,5 @@
     other_notes:
     - Generated from the reFuel TechDatabase (2026-06-03) EmbeddedCarbon sheet.
   attributes: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
