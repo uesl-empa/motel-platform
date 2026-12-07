@@ -2,10 +2,10 @@
   tech_id: TECH_00001
   process_id: PROC_00001
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00001
@@ -68,10 +68,10 @@
   tech_id: TECH_00002
   process_id: PROC_00002
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00001
@@ -134,10 +134,10 @@
   tech_id: TECH_00003
   process_id: PROC_00001
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 400000 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_400000KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -235,10 +235,10 @@
   tech_id: TECH_00004
   process_id: PROC_00003
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 1000 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_MIN_INSTALL_SIZE
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -333,10 +333,10 @@
   tech_id: TECH_00005
   process_id: PROC_00004
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -429,10 +429,10 @@
   tech_id: TECH_00005
   process_id: PROC_00004
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -525,10 +525,10 @@
   tech_id: TECH_00006
   process_id: PROC_00002
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 100000 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_100000KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -625,10 +625,10 @@
   tech_id: TECH_00007
   process_id: PROC_00005
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00008
@@ -714,10 +714,10 @@
   tech_id: TECH_00008
   process_id: PROC_00001
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 400000 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_400000KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -816,10 +816,10 @@
   tech_id: TECH_00009
   process_id: PROC_00004
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -914,10 +914,10 @@
   tech_id: TECH_00009
   process_id: PROC_00004
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -1012,10 +1012,10 @@
   tech_id: TECH_00010
   process_id: PROC_00004
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -1108,10 +1108,10 @@
   tech_id: TECH_00010
   process_id: PROC_00004
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -1204,10 +1204,10 @@
   tech_id: TECH_00011
   process_id: PROC_00002
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 400000 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_400000KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -1304,10 +1304,10 @@
   tech_id: TECH_00012
   process_id: PROC_00006
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00002
@@ -1392,10 +1392,10 @@
   tech_id: TECH_00013
   process_id: PROC_00007
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00010
@@ -1480,10 +1480,10 @@
   tech_id: TECH_00014
   process_id: PROC_00008
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00011
@@ -1568,10 +1568,10 @@
   tech_id: TECH_00015
   process_id: PROC_00009
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00012
@@ -1656,10 +1656,10 @@
   tech_id: TECH_00016
   process_id: PROC_00010
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00013
@@ -1749,10 +1749,10 @@
   tech_id: TECH_00017
   process_id: PROC_00011
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00014
@@ -1829,10 +1829,10 @@
   tech_id: TECH_00017
   process_id: PROC_00011
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00014
@@ -1909,10 +1909,10 @@
   tech_id: TECH_00017
   process_id: PROC_00011
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00014
@@ -1989,10 +1989,10 @@
   tech_id: TECH_00017
   process_id: PROC_00011
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00014
@@ -2069,10 +2069,10 @@
   tech_id: TECH_00018
   process_id: PROC_00012
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00015
@@ -2162,10 +2162,10 @@
   tech_id: TECH_00018
   process_id: PROC_00012
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00015
@@ -2255,10 +2255,10 @@
   tech_id: TECH_00018
   process_id: PROC_00012
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00015
@@ -2348,10 +2348,10 @@
   tech_id: TECH_00018
   process_id: PROC_00012
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00015
@@ -2441,10 +2441,10 @@
   tech_id: TECH_00019
   process_id: PROC_00013
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 800000 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_800000KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00016
@@ -2539,10 +2539,10 @@
   tech_id: TECH_00020
   process_id: PROC_00014
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00017
@@ -2629,10 +2629,10 @@
   tech_id: TECH_00020
   process_id: PROC_00014
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00017
@@ -2719,10 +2719,10 @@
   tech_id: TECH_00020
   process_id: PROC_00014
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00017
@@ -2809,10 +2809,10 @@
   tech_id: TECH_00020
   process_id: PROC_00014
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Complete installation
+    system_boundary: BOUND_COMPLETE_INSTALLATION
   balancing:
     inputs:
     - carrier_id: CAR_00017
@@ -2899,10 +2899,10 @@
   tech_id: TECH_00021
   process_id: PROC_00015
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00018
@@ -2995,10 +2995,10 @@
   tech_id: TECH_00022
   process_id: PROC_00016
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -3085,10 +3085,10 @@
   tech_id: TECH_00022
   process_id: PROC_00016
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -3175,10 +3175,10 @@
   tech_id: TECH_00023
   process_id: PROC_00017
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
-    capacity_scope: 5 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
+    capacity_scope: CAP_5KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3270,10 +3270,10 @@
   tech_id: TECH_00023
   process_id: PROC_00017
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3360,10 +3360,10 @@
   tech_id: TECH_00024
   process_id: PROC_00018
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3450,10 +3450,10 @@
   tech_id: TECH_00024
   process_id: PROC_00018
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3533,10 +3533,10 @@
   tech_id: TECH_00024
   process_id: PROC_00018
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3616,10 +3616,10 @@
   tech_id: TECH_00024
   process_id: PROC_00018
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3706,10 +3706,10 @@
   tech_id: TECH_00025
   process_id: PROC_00019
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -3796,10 +3796,10 @@
   tech_id: TECH_00026
   process_id: PROC_00020
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
-    capacity_scope: 5 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
+    capacity_scope: CAP_5KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3889,10 +3889,10 @@
   tech_id: TECH_00027
   process_id: PROC_00021
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
-    capacity_scope: 500 kW
-    system_boundary: Plant ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
+    capacity_scope: CAP_500KW
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00006
@@ -3985,10 +3985,10 @@
   tech_id: TECH_00028
   process_id: PROC_00022
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00021
@@ -4060,10 +4060,10 @@
   tech_id: TECH_00028
   process_id: PROC_00022
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00021
@@ -4150,10 +4150,10 @@
   tech_id: TECH_00029
   process_id: PROC_00023
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00018
@@ -4240,10 +4240,10 @@
   tech_id: TECH_00030
   process_id: PROC_00023
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00018
@@ -4330,10 +4330,10 @@
   tech_id: TECH_00031
   process_id: PROC_00024
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -4406,10 +4406,10 @@
   tech_id: TECH_00032
   process_id: PROC_00025
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00023
@@ -4492,10 +4492,10 @@
   tech_id: TECH_00032
   process_id: PROC_00025
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00023
@@ -4578,10 +4578,10 @@
   tech_id: TECH_00032
   process_id: PROC_00025
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00023
@@ -4664,10 +4664,10 @@
   tech_id: TECH_00033
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -4766,10 +4766,10 @@
   tech_id: TECH_00033
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -4868,10 +4868,10 @@
   tech_id: TECH_00033
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -4970,10 +4970,10 @@
   tech_id: TECH_00033
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5072,10 +5072,10 @@
   tech_id: TECH_00034
   process_id: PROC_00027
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00026
@@ -5170,10 +5170,10 @@
   tech_id: TECH_00035
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5266,10 +5266,10 @@
   tech_id: TECH_00035
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5362,10 +5362,10 @@
   tech_id: TECH_00035
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5448,10 +5448,10 @@
   tech_id: TECH_00035
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5544,10 +5544,10 @@
   tech_id: TECH_00035
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5640,10 +5640,10 @@
   tech_id: TECH_00036
   process_id: PROC_00029
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00009
@@ -5742,10 +5742,10 @@
   tech_id: TECH_00037
   process_id: PROC_00030
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00004
@@ -5835,10 +5835,10 @@
   tech_id: TECH_00037
   process_id: PROC_00030
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00004
@@ -5928,10 +5928,10 @@
   tech_id: TECH_00037
   process_id: PROC_00030
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00004
@@ -6021,10 +6021,10 @@
   tech_id: TECH_00038
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6124,10 +6124,10 @@
   tech_id: TECH_00038
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6227,10 +6227,10 @@
   tech_id: TECH_00038
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6330,10 +6330,10 @@
   tech_id: TECH_00038
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6433,10 +6433,10 @@
   tech_id: TECH_00039
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6536,10 +6536,10 @@
   tech_id: TECH_00039
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6639,10 +6639,10 @@
   tech_id: TECH_00039
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6742,10 +6742,10 @@
   tech_id: TECH_00039
   process_id: PROC_00031
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6845,10 +6845,10 @@
   tech_id: TECH_00040
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -6952,10 +6952,10 @@
   tech_id: TECH_00040
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -7059,10 +7059,10 @@
   tech_id: TECH_00040
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -7166,10 +7166,10 @@
   tech_id: TECH_00040
   process_id: PROC_00026
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -7273,10 +7273,10 @@
   tech_id: TECH_00041
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -7373,10 +7373,10 @@
   tech_id: TECH_00041
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -7473,10 +7473,10 @@
   tech_id: TECH_00041
   process_id: PROC_00028
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00029
@@ -7573,10 +7573,10 @@
   tech_id: TECH_00042
   process_id: PROC_00032
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00013
@@ -7650,10 +7650,10 @@
   tech_id: TECH_00043
   process_id: PROC_00032
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00013
@@ -7727,10 +7727,10 @@
   tech_id: TECH_00044
   process_id: PROC_00032
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00018
@@ -7814,10 +7814,10 @@
   tech_id: TECH_00045
   process_id: PROC_00032
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00018
@@ -7894,10 +7894,10 @@
   tech_id: TECH_00046
   process_id: PROC_00033
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00027
@@ -7947,10 +7947,10 @@
   tech_id: TECH_00046
   process_id: PROC_00033
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00027
@@ -8000,10 +8000,10 @@
   tech_id: TECH_00047
   process_id: PROC_00034
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00004
@@ -8059,10 +8059,10 @@
   tech_id: TECH_00047
   process_id: PROC_00034
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00004
@@ -8118,10 +8118,10 @@
   tech_id: TECH_00048
   process_id: PROC_00035
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -8171,10 +8171,10 @@
   tech_id: TECH_00048
   process_id: PROC_00035
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00003
@@ -8224,10 +8224,10 @@
   tech_id: TECH_00049
   process_id: PROC_00036
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
-    capacity_scope: 20000 kg/h
-    system_boundary: Plant extension ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
+    capacity_scope: CAP_MIN_INSTALL_SIZE_20000KG_H
+    system_boundary: BOUND_PLANT_EXTENSION_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00033
@@ -8322,10 +8322,10 @@
   tech_id: TECH_00050
   process_id: PROC_00037
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00023
@@ -8411,10 +8411,10 @@
   tech_id: TECH_00051
   process_id: PROC_00038
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00005
@@ -8496,10 +8496,10 @@
   tech_id: TECH_00051
   process_id: PROC_00038
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00005
@@ -8581,10 +8581,10 @@
   tech_id: TECH_00052
   process_id: PROC_00039
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
-    capacity_scope: 20000 kg/h
-    system_boundary: Plant extension ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
+    capacity_scope: CAP_MIN_INSTALL_SIZE_20000KG_H
+    system_boundary: BOUND_PLANT_EXTENSION_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00033
@@ -8679,10 +8679,10 @@
   tech_id: TECH_00052
   process_id: PROC_00039
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
-    capacity_scope: 20000 kg/h
-    system_boundary: Plant extension ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
+    capacity_scope: CAP_MIN_INSTALL_SIZE_20000KG_H
+    system_boundary: BOUND_PLANT_EXTENSION_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00033
@@ -8777,10 +8777,10 @@
   tech_id: TECH_00052
   process_id: PROC_00039
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
-    capacity_scope: 20000 kg/h
-    system_boundary: Plant extension ready to operate
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
+    capacity_scope: CAP_MIN_INSTALL_SIZE_20000KG_H
+    system_boundary: BOUND_PLANT_EXTENSION_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00024
@@ -8875,10 +8875,10 @@
   tech_id: TECH_00050
   process_id: PROC_00037
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs:
     - carrier_id: CAR_00018
@@ -8971,10 +8971,10 @@
   tech_id: TECH_00053
   process_id: PROC_00040
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9067,10 +9067,10 @@
   tech_id: TECH_00053
   process_id: PROC_00040
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9163,10 +9163,10 @@
   tech_id: TECH_00053
   process_id: PROC_00040
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9259,10 +9259,10 @@
   tech_id: TECH_00053
   process_id: PROC_00040
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9355,10 +9355,10 @@
   tech_id: TECH_00053
   process_id: PROC_00041
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9455,10 +9455,10 @@
   tech_id: TECH_00053
   process_id: PROC_00041
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9555,10 +9555,10 @@
   tech_id: TECH_00053
   process_id: PROC_00041
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2040'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2040
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9655,10 +9655,10 @@
   tech_id: TECH_00053
   process_id: PROC_00041
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2050'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2050
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9755,10 +9755,10 @@
   tech_id: TECH_00054
   process_id: PROC_00042
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9853,10 +9853,10 @@
   tech_id: TECH_00054
   process_id: PROC_00043
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -9951,10 +9951,10 @@
   tech_id: TECH_00055
   process_id: PROC_00044
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10047,10 +10047,10 @@
   tech_id: TECH_00056
   process_id: PROC_00045
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10128,10 +10128,10 @@
   tech_id: TECH_00057
   process_id: PROC_00046
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10209,10 +10209,10 @@
   tech_id: TECH_00058
   process_id: PROC_00047
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10290,10 +10290,10 @@
   tech_id: TECH_00059
   process_id: PROC_00048
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10316,10 +10316,10 @@
   tech_id: TECH_00060
   process_id: PROC_00049
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10342,10 +10342,10 @@
   tech_id: TECH_00061
   process_id: PROC_00050
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2030'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2030
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10368,10 +10368,10 @@
   tech_id: TECH_00062
   process_id: PROC_00051
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10464,10 +10464,10 @@
   tech_id: TECH_00063
   process_id: PROC_00052
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10560,10 +10560,10 @@
   tech_id: TECH_00064
   process_id: PROC_00053
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10656,10 +10656,10 @@
   tech_id: TECH_00065
   process_id: PROC_00054
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10752,10 +10752,10 @@
   tech_id: TECH_00066
   process_id: PROC_00055
   scope:
-    geographic_scope: ECA
-    temporal_scope: '2025'
+    geographic_scope: GEO_ECA
+    temporal_scope: TIME_2025
     capacity_scope: ''
-    system_boundary: Plant ready to operate
+    system_boundary: BOUND_PLANT_READY_TO_OPERATE
   balancing:
     inputs: []
     outputs: []
@@ -10836,7 +10836,7 @@
   tech_id: TECH_00051
   process_id: PROC_00038
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -10909,7 +10909,7 @@
   tech_id: TECH_00032
   process_id: PROC_00025
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -10982,7 +10982,7 @@
   tech_id: TECH_00064
   process_id: PROC_00053
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11063,7 +11063,7 @@
   tech_id: TECH_00065
   process_id: PROC_00054
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11144,7 +11144,7 @@
   tech_id: TECH_00022
   process_id: PROC_00016
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11209,7 +11209,7 @@
   tech_id: TECH_00022
   process_id: PROC_00016
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11274,7 +11274,7 @@
   tech_id: TECH_00003
   process_id: PROC_00001
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11347,7 +11347,7 @@
   tech_id: TECH_00004
   process_id: PROC_00003
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11428,7 +11428,7 @@
   tech_id: TECH_00005
   process_id: PROC_00004
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11501,7 +11501,7 @@
   tech_id: TECH_00005
   process_id: PROC_00004
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11574,7 +11574,7 @@
   tech_id: TECH_00059
   process_id: PROC_00048
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11647,7 +11647,7 @@
   tech_id: TECH_00006
   process_id: PROC_00002
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11720,7 +11720,7 @@
   tech_id: TECH_00060
   process_id: PROC_00049
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11797,7 +11797,7 @@
   tech_id: TECH_00049
   process_id: PROC_00036
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11862,7 +11862,7 @@
   tech_id: TECH_00052
   process_id: PROC_00039
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -11931,7 +11931,7 @@
   tech_id: TECH_00053
   process_id: PROC_00040
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12000,7 +12000,7 @@
   tech_id: TECH_00024
   process_id: PROC_00018
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12073,7 +12073,7 @@
   tech_id: TECH_00053
   process_id: PROC_00041
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12142,7 +12142,7 @@
   tech_id: TECH_00047
   process_id: PROC_00034
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12215,7 +12215,7 @@
   tech_id: TECH_00037
   process_id: PROC_00030
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12288,7 +12288,7 @@
   tech_id: TECH_00026
   process_id: PROC_00020
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12353,7 +12353,7 @@
   tech_id: TECH_00027
   process_id: PROC_00021
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12418,7 +12418,7 @@
   tech_id: TECH_00023
   process_id: PROC_00017
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12491,7 +12491,7 @@
   tech_id: TECH_00023
   process_id: PROC_00017
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12564,7 +12564,7 @@
   tech_id: TECH_00012
   process_id: PROC_00006
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12637,7 +12637,7 @@
   tech_id: TECH_00007
   process_id: PROC_00005
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12702,7 +12702,7 @@
   tech_id: TECH_00025
   process_id: PROC_00019
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12767,7 +12767,7 @@
   tech_id: TECH_00008
   process_id: PROC_00001
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12840,7 +12840,7 @@
   tech_id: TECH_00035
   process_id: PROC_00028
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12913,7 +12913,7 @@
   tech_id: TECH_00009
   process_id: PROC_00004
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -12986,7 +12986,7 @@
   tech_id: TECH_00010
   process_id: PROC_00004
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13059,7 +13059,7 @@
   tech_id: TECH_00031
   process_id: PROC_00024
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13124,7 +13124,7 @@
   tech_id: TECH_00011
   process_id: PROC_00002
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13197,7 +13197,7 @@
   tech_id: TECH_00036
   process_id: PROC_00029
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13262,7 +13262,7 @@
   tech_id: TECH_00033
   process_id: PROC_00026
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13335,7 +13335,7 @@
   tech_id: TECH_00058
   process_id: PROC_00047
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13412,7 +13412,7 @@
   tech_id: TECH_00054
   process_id: PROC_00042
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13493,7 +13493,7 @@
   tech_id: TECH_00013
   process_id: PROC_00007
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13566,7 +13566,7 @@
   tech_id: TECH_00015
   process_id: PROC_00009
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13639,7 +13639,7 @@
   tech_id: TECH_00054
   process_id: PROC_00043
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13720,7 +13720,7 @@
   tech_id: TECH_00014
   process_id: PROC_00008
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13789,7 +13789,7 @@
   tech_id: TECH_00043
   process_id: PROC_00032
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13854,7 +13854,7 @@
   tech_id: TECH_00042
   process_id: PROC_00032
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13919,7 +13919,7 @@
   tech_id: TECH_00016
   process_id: PROC_00010
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -13992,7 +13992,7 @@
   tech_id: TECH_00001
   process_id: PROC_00001
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14065,7 +14065,7 @@
   tech_id: TECH_00002
   process_id: PROC_00002
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14138,7 +14138,7 @@
   tech_id: TECH_00066
   process_id: PROC_00055
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14219,7 +14219,7 @@
   tech_id: TECH_00028
   process_id: PROC_00022
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14284,7 +14284,7 @@
   tech_id: TECH_00028
   process_id: PROC_00022
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14349,7 +14349,7 @@
   tech_id: TECH_00017
   process_id: PROC_00011
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14422,7 +14422,7 @@
   tech_id: TECH_00018
   process_id: PROC_00012
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14495,7 +14495,7 @@
   tech_id: TECH_00040
   process_id: PROC_00026
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14568,7 +14568,7 @@
   tech_id: TECH_00041
   process_id: PROC_00028
   scope:
-    geographic_scope: RER
+    geographic_scope: GEO_RER
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14641,7 +14641,7 @@
   tech_id: TECH_00038
   process_id: PROC_00031
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14706,7 +14706,7 @@
   tech_id: TECH_00039
   process_id: PROC_00031
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14771,7 +14771,7 @@
   tech_id: TECH_00055
   process_id: PROC_00044
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14852,7 +14852,7 @@
   tech_id: TECH_00056
   process_id: PROC_00045
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14917,7 +14917,7 @@
   tech_id: TECH_00057
   process_id: PROC_00046
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -14982,7 +14982,7 @@
   tech_id: TECH_00019
   process_id: PROC_00013
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -15055,7 +15055,7 @@
   tech_id: TECH_00020
   process_id: PROC_00014
   scope:
-    geographic_scope: GLO
+    geographic_scope: GEO_GLO
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -15120,7 +15120,7 @@
   tech_id: TECH_00029
   process_id: PROC_00023
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -15193,7 +15193,7 @@
   tech_id: TECH_00030
   process_id: PROC_00023
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -15266,7 +15266,7 @@
   tech_id: TECH_00021
   process_id: PROC_00015
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -15339,7 +15339,7 @@
   tech_id: TECH_00044
   process_id: PROC_00032
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
@@ -15404,7 +15404,7 @@
   tech_id: TECH_00045
   process_id: PROC_00032
   scope:
-    geographic_scope: CH
+    geographic_scope: GEO_CH
     temporal_scope: ''
     capacity_scope: ''
     system_boundary: ''
