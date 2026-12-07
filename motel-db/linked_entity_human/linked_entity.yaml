@@ -552,7 +552,7 @@
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
     temporal_scope: TIME_2050 (2050)
-    capacity_scope: CAP_MIN_INSTALL_SIZE (1000 kW)
+    capacity_scope: CAP_100000KW (100000 kW)
     system_boundary: BOUND_PLANT_READY_TO_OPERATE (Default boundary. Equipment, installation,
       and essential auxiliary systems required for operation. Excludes external grid
       reinforcement and land acquisition.)
@@ -2552,7 +2552,7 @@
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
     temporal_scope: TIME_2050 (2050)
-    capacity_scope: CAP_MIN_INSTALL_SIZE (1000 kW)
+    capacity_scope: CAP_800000KW (800000 kW)
     system_boundary: BOUND_PLANT_READY_TO_OPERATE (Default boundary. Equipment, installation,
       and essential auxiliary systems required for operation. Excludes external grid
       reinforcement and land acquisition.)
@@ -3318,7 +3318,7 @@
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
     temporal_scope: TIME_2025 (2025)
-    capacity_scope: CAP_MIN_INSTALL_SIZE (1000 kW)
+    capacity_scope: CAP_5KW (5 kW)
     system_boundary: BOUND_PLANT_READY_TO_OPERATE (Default boundary. Equipment, installation,
       and essential auxiliary systems required for operation. Excludes external grid
       reinforcement and land acquisition.)
@@ -3967,7 +3967,7 @@
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
     temporal_scope: TIME_2025 (2025)
-    capacity_scope: CAP_MIN_INSTALL_SIZE (1000 kW)
+    capacity_scope: CAP_5KW (5 kW)
     system_boundary: BOUND_PLANT_READY_TO_OPERATE (Default boundary. Equipment, installation,
       and essential auxiliary systems required for operation. Excludes external grid
       reinforcement and land acquisition.)
@@ -4064,7 +4064,7 @@
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
     temporal_scope: TIME_2025 (2025)
-    capacity_scope: CAP_MIN_INSTALL_SIZE (1000 kW)
+    capacity_scope: CAP_500KW (500 kW)
     system_boundary: BOUND_PLANT_READY_TO_OPERATE (Default boundary. Equipment, installation,
       and essential auxiliary systems required for operation. Excludes external grid
       reinforcement and land acquisition.)

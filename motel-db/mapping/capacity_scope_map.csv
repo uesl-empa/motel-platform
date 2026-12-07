@@ -1,8 +1,8 @@
 original_value,scope_token,status
 400000 kW,CAP_400000KW,created
 1000 kW,CAP_MIN_INSTALL_SIZE,created
-100000 kW,CAP_MIN_INSTALL_SIZE,created
-800000 kW,CAP_MIN_INSTALL_SIZE,created
-5 kW,CAP_MIN_INSTALL_SIZE,created
-500 kW,CAP_MIN_INSTALL_SIZE,created
+100000 kW,CAP_100000KW,created
+800000 kW,CAP_800000KW,created
+5 kW,CAP_5KW,created
+500 kW,CAP_500KW,created
 20000 kg/h,CAP_MIN_INSTALL_SIZE_20000KG_H,created
