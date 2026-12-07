@@ -2115,6 +2115,9 @@ def build_and_save_linked_entities(
                 "temporal_scope": scope_ids.get(("temporal_scope", get_scope_value(scope, "temporal_scope"))) or scope.get("temporal_scope") or "",
                 "capacity_scope": scope_ids.get(("capacity_scope", get_scope_value(scope, "capacity_scope"))) or scope.get("capacity_scope") or "",
                 "system_boundary": scope_ids.get(("system_boundary", get_scope_value(scope, "system_boundary"))) or scope.get("system_boundary") or "",
+                # Free text, not a vocabulary token: kept as staged, as the
+                # carrier track does.
+                "scenario": scope.get("scenario", ""),
             },
             "balancing": {
                 "inputs": [
