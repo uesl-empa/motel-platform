@@ -42,7 +42,7 @@ PAIRS = [
         "allowed": {
             "attributes.description": "names the metric domain of each track",
             "harmonisation_record.properties.linked_entity_id": "technology record ID field",
-            "harmonisation_record.properties.linked_carrier_data_id": "carrier record ID field",
+            "harmonisation_record.properties.linked_entity_carrier_id": "carrier record ID field",
         },
     },
     {
@@ -51,14 +51,12 @@ PAIRS = [
         "shared": ["version", "sources", "assumptions", "scope", "values"],
         "technology_only": ["linked_entity_id", "tech_id", "balancing"],
         "carrier_only": [
-            "linked_carrier_data_id",
+            "linked_entity_carrier_id",
             "carrier_id",
             "data_category",
             "date_created",
         ],
-        "allowed": {
-            "scope.properties.scenario": "written for carrier records only (see TODO.md)",
-        },
+        "allowed": {},
     },
 ]
 

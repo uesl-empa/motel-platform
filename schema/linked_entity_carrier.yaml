@@ -4,13 +4,13 @@ title: LinkedEntityCarrier
 type: object
 description: Validated carrier-bound record linking strict foreign keys to controlled vocabularies, used for modelling data that belongs to an energy carrier rather than to a technology, such as energy prices and emission intensities.
 required:
-  - linked_carrier_data_id
+  - linked_entity_carrier_id
   - carrier_id
   - sources
 properties:
-  linked_carrier_data_id:
+  linked_entity_carrier_id:
     type: string
-    description: Primary database key uniquely identifying this carrier data record (e.g., LCD_00001).
+    description: Primary database key uniquely identifying this carrier data record (e.g., LEC_00001).
   version:
     type: object
     description: Maintains formal audit trail history and deployment lifecycles for tracked parameters.

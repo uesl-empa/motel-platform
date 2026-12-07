@@ -42,7 +42,7 @@ from harmonise_helpers import (
     ATTR_PATH,
     DB_DIR,
     HARMONISATION_VERSION,
-    LCD_PATH,
+    LEC_PATH,
     MAPPING_DIR,
     SCHEMA_DIR,
     SCOPE_CONFIG,
@@ -72,8 +72,8 @@ from harmonise_helpers import (
 # deliberately absent: a carrier data record describes a commodity, not an asset.
 CARRIER_DATA_ENTITY_TYPES = ["carrier", "source"]
 
-LCD_PREFIX = "LCD"
-CARRIER_DATA_ID_FIELD = "linked_carrier_data_id"
+LEC_PREFIX = "LEC"
+CARRIER_DATA_ID_FIELD = "linked_entity_carrier_id"
 
 # Allowed data_category values, mirroring the enum in schema/linked_entity_carrier.yaml.
 DATA_CATEGORIES = [
@@ -85,7 +85,7 @@ DATA_CATEGORIES = [
     "other",
 ]
 
-CARRIER_DATA_PROVENANCE_FILE = "unmapped_to_linked_carrier_data.csv"
+CARRIER_DATA_PROVENANCE_FILE = "unmapped_to_linked_entity_carrier.csv"
 CARRIER_DATA_ATTRIBUTE_MAP_FILE = "carrier_data_attribute_map.csv"
 
 
@@ -388,9 +388,9 @@ def _load_attribute_units():
 
 
 # ---------------------------------------------------------------------------
-# Step 3 — build and save linked carrier data
+# Step 3 — build and save linked carrier entities
 # ---------------------------------------------------------------------------
-def build_and_save_linked_carrier_data(
+def build_and_save_linked_entity_carrier(
     pending_records,
     pending_indices,
     all_records,
@@ -400,25 +400,25 @@ def build_and_save_linked_carrier_data(
     attr_names,
     attr_units,
     scope_ids,
-    linked_carrier_data_path=LCD_PATH,
+    linked_entity_carrier_path=LEC_PATH,
     harmonisation_log=None,
 ):
     """
-    Build linked carrier data records, save them, and mark the staging records mapped.
+    Build linked carrier entity records, save them, and mark the staging records mapped.
 
     Mirrors ``harmonise_helpers.build_and_save_linked_entities`` for the
     carrier-bound track: existing records are preserved and new IDs continue the
-    ``LCD_#####`` sequence.
+    ``LEC_#####`` sequence.
 
     Returns:
-        dict: {"linked_carrier_data": [...], "existing_records": [...], "today": str}
+        dict: {"linked_entity_carrier": [...], "existing_records": [...], "today": str}
     """
     step_started = time.perf_counter()
     today = str(datetime.date.today())
-    lcd_path = Path(linked_carrier_data_path)
+    lec_path = Path(linked_entity_carrier_path)
 
-    if lcd_path.exists():
-        with open(lcd_path, "r", encoding="utf-8") as f:
+    if lec_path.exists():
+        with open(lec_path, "r", encoding="utf-8") as f:
             existing_records = yaml.safe_load(f) or []
     else:
         existing_records = []
@@ -426,11 +426,11 @@ def build_and_save_linked_carrier_data(
     existing_numbers = [
         int(str(record[CARRIER_DATA_ID_FIELD]).split("_")[-1])
         for record in existing_records
-        if str(record.get(CARRIER_DATA_ID_FIELD, "")).startswith(f"{LCD_PREFIX}_")
+        if str(record.get(CARRIER_DATA_ID_FIELD, "")).startswith(f"{LEC_PREFIX}_")
     ]
     next_number = max(existing_numbers, default=0) + 1
 
-    linked_carrier_data = []
+    linked_entity_carrier = []
     for offset, record in enumerate(pending_records):
         scope = record.get("scope", {}) or {}
         carrier_name = record.get("carrier_name")
@@ -460,8 +460,8 @@ def build_and_save_linked_carrier_data(
                 entry["note"] = attribute["attribute_notes"]
             values.append(entry)
 
-        linked_carrier_data.append({
-            CARRIER_DATA_ID_FIELD: f"{LCD_PREFIX}_{next_number + offset:05d}",
+        linked_entity_carrier.append({
+            CARRIER_DATA_ID_FIELD: f"{LEC_PREFIX}_{next_number + offset:05d}",
             "version": {
                 "version_number": HARMONISATION_VERSION,
                 "date_created": today,
@@ -491,24 +491,24 @@ def build_and_save_linked_carrier_data(
             "date_created": today,
         })
 
-    all_linked = existing_records + linked_carrier_data
-    lcd_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = lcd_path.with_suffix(lcd_path.suffix + ".tmp")
+    all_linked = existing_records + linked_entity_carrier
+    lec_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = lec_path.with_suffix(lec_path.suffix + ".tmp")
     with open(temporary_path, "w", encoding="utf-8") as f:
         yaml.safe_dump(all_linked, f, allow_unicode=True, sort_keys=False)
-    temporary_path.replace(lcd_path)
+    temporary_path.replace(lec_path)
 
     mark_unmapped_entities_mapped(
         unmapped_path,
         all_records,
         pending_indices,
-        linked_carrier_data,
+        linked_entity_carrier,
         today,
         id_field=CARRIER_DATA_ID_FIELD,
     )
 
-    print(f"Saved {len(linked_carrier_data)} new carrier data records -> {lcd_path}")
-    for record in linked_carrier_data:
+    print(f"Saved {len(linked_entity_carrier)} new carrier data records -> {lec_path}")
+    for record in linked_entity_carrier:
         print(
             f"  {record[CARRIER_DATA_ID_FIELD]}  "
             f"carrier={record['carrier_id']}  "
@@ -520,16 +520,16 @@ def build_and_save_linked_carrier_data(
         log_harmonisation_event(
             harmonisation_log,
             "carrier_data_step_3",
-            "linked_carrier_data_saved",
+            "linked_entity_carrier_saved",
             duration_seconds=round(time.perf_counter() - step_started, 3),
-            created_count=len(linked_carrier_data),
+            created_count=len(linked_entity_carrier),
             preserved_count=len(existing_records),
-            output_path=str(lcd_path.resolve()),
-            linked_carrier_data_ids=[r[CARRIER_DATA_ID_FIELD] for r in linked_carrier_data],
+            output_path=str(lec_path.resolve()),
+            linked_entity_carrier_ids=[r[CARRIER_DATA_ID_FIELD] for r in linked_entity_carrier],
         )
 
     return {
-        "linked_carrier_data": linked_carrier_data,
+        "linked_entity_carrier": linked_entity_carrier,
         "existing_records": existing_records,
         "today": today,
     }
@@ -541,7 +541,7 @@ def build_and_save_linked_carrier_data(
 def save_carrier_data_mapping_files_step(
     pending_records,
     pending_indices,
-    linked_carrier_data,
+    linked_entity_carrier,
     today,
     attr_ids,
     attr_names,
@@ -566,7 +566,7 @@ def save_carrier_data_mapping_files_step(
         "scenario", "source_ids", "date_mapped",
     ]
     provenance_rows = []
-    for source_index, record, linked in zip(pending_indices, pending_records, linked_carrier_data):
+    for source_index, record, linked in zip(pending_indices, pending_records, linked_entity_carrier):
         scope = linked.get("scope", {})
         provenance_rows.append({
             "unmapped_index": source_index,
@@ -610,7 +610,7 @@ def save_carrier_data_mapping_files_step(
             "carrier_data_step_4",
             "mapping_files_saved",
             duration_seconds=round(time.perf_counter() - step_started, 3),
-            provenance_rows=len(linked_carrier_data),
+            provenance_rows=len(linked_entity_carrier),
             provenance_path=str(provenance_path.resolve()),
             attribute_map_path=str(attribute_map_path.resolve()),
         )
@@ -627,7 +627,7 @@ def save_carrier_data_mapping_files_step(
 def run_carrier_data_harmonisation(
     unmapped_carrier_data_path,
     schema_dir=SCHEMA_DIR,
-    linked_carrier_data_path=LCD_PATH,
+    linked_entity_carrier_path=LEC_PATH,
     use_llm=True,
     test_limit=None,
     set_all_unmapped_to_pending=False,
@@ -640,7 +640,7 @@ def run_carrier_data_harmonisation(
         unmapped_carrier_data_path (str | Path): Staging YAML following
             ``schema/unmapped_entity_carrier.yaml``.
         schema_dir (str): Directory holding the MOTEL schemas.
-        linked_carrier_data_path (str | Path): Output YAML to append to.
+        linked_entity_carrier_path (str | Path): Output YAML to append to.
         use_llm (bool): Resolve names with the LLM (True) or by exact match (False).
         test_limit (int | None): Process only the first N pending records.
         set_all_unmapped_to_pending (bool): Reset every staging record to pending
@@ -671,7 +671,7 @@ def run_carrier_data_harmonisation(
     )
     if not pending_records:
         print("Nothing to harmonise; all staged carrier data records are already mapped.")
-        return {"linked_carrier_data": [], "pending_records": []}
+        return {"linked_entity_carrier": [], "pending_records": []}
 
     candidates = collect_carrier_data_candidates(pending_records)
     entity_result = resolve_carrier_data_entities_step(
@@ -680,7 +680,7 @@ def run_carrier_data_harmonisation(
     vocabulary_result = resolve_carrier_data_vocabulary_step(
         all_schemas, pending_records, use_llm=use_llm, harmonisation_log=harmonisation_log
     )
-    build_result = build_and_save_linked_carrier_data(
+    build_result = build_and_save_linked_entity_carrier(
         pending_records,
         pending_indices,
         all_records,
@@ -690,13 +690,13 @@ def run_carrier_data_harmonisation(
         vocabulary_result["attr_names"],
         vocabulary_result["attr_units"],
         vocabulary_result["scope_ids"],
-        linked_carrier_data_path=linked_carrier_data_path,
+        linked_entity_carrier_path=linked_entity_carrier_path,
         harmonisation_log=harmonisation_log,
     )
     mapping_result = save_carrier_data_mapping_files_step(
         pending_records,
         pending_indices,
-        build_result["linked_carrier_data"],
+        build_result["linked_entity_carrier"],
         build_result["today"],
         vocabulary_result["attr_ids"],
         vocabulary_result["attr_names"],
@@ -713,7 +713,7 @@ def run_carrier_data_harmonisation(
             "finished",
             duration_seconds=duration,
             use_llm=use_llm,
-            records_created=len(build_result["linked_carrier_data"]),
+            records_created=len(build_result["linked_entity_carrier"]),
         )
 
     return {
@@ -721,7 +721,7 @@ def run_carrier_data_harmonisation(
         "pending_indices": pending_indices,
         "entities": entity_result,
         "vocabulary": vocabulary_result,
-        "linked_carrier_data": build_result["linked_carrier_data"],
+        "linked_entity_carrier": build_result["linked_entity_carrier"],
         "mapping": mapping_result,
         "duration_seconds": duration,
     }
@@ -730,8 +730,8 @@ def run_carrier_data_harmonisation(
 # ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
-def validate_linked_carrier_data(
-    linked_carrier_data_path=LCD_PATH,
+def validate_linked_entity_carrier(
+    linked_entity_carrier_path=LEC_PATH,
     database_dir=DB_DIR,
 ):
     """
@@ -745,11 +745,11 @@ def validate_linked_carrier_data(
         list[str]: Human-readable problems; empty when the file is consistent.
     """
     database_dir = Path(database_dir)
-    lcd_path = Path(linked_carrier_data_path)
-    if not lcd_path.exists():
-        return [f"{lcd_path} does not exist"]
+    lec_path = Path(linked_entity_carrier_path)
+    if not lec_path.exists():
+        return [f"{lec_path} does not exist"]
 
-    with open(lcd_path, encoding="utf-8") as f:
+    with open(lec_path, encoding="utf-8") as f:
         records = yaml.safe_load(f) or []
 
     def load_ids(path, column):
@@ -771,9 +771,9 @@ def validate_linked_carrier_data(
     for record in records:
         record_id = record.get(CARRIER_DATA_ID_FIELD, "<missing id>")
         if not record.get(CARRIER_DATA_ID_FIELD):
-            problems.append("record without linked_carrier_data_id")
+            problems.append("record without linked_entity_carrier_id")
         elif record_id in seen_ids:
-            problems.append(f"{record_id}: duplicate linked_carrier_data_id")
+            problems.append(f"{record_id}: duplicate linked_entity_carrier_id")
         seen_ids.add(record_id)
 
         carrier_id = record.get("carrier_id", "")

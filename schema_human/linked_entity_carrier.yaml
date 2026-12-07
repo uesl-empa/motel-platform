@@ -1,5 +1,5 @@
 LinkedEntityCarrier: # Validated carrier-bound record linking strict foreign keys to controlled vocabularies, used for modelling data that belongs to an energy carrier rather than to a technology, such as energy prices and emission intensities.
-    linked_carrier_data_id: "[Required; String] Primary database key uniquely identifying this carrier data record (e.g., LCD_00001)."
+    linked_entity_carrier_id: "[Required; String] Primary database key uniquely identifying this carrier data record (e.g., LEC_00001)."
     version: # [Dictionary] Maintains formal audit trail history and deployment lifecycles for tracked parameters.
         version_number: "[Required; String] Semantic version tracking text for schema iteration indexing (e.g., 2.1.0)."
         date_created: "[String] ISO 8601 creation calendar timestamp (YYYY-MM-DD)."

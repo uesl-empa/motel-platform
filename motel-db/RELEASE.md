@@ -10,8 +10,8 @@ The free-text notes of sources that are not permitted are withheld too (18 in al
 
 | File | Released | `no_source` | `not_permitted` | `unknown` |
 | ---- | -------: | -------: | -------: | -------: |
-| `linked_carrier_data/linked_carrier_data.yaml` | 0 | 0 | 0 | 0 |
 | `linked_entity/linked_entity.yaml` | 1947 | 5 | 75 | 177 |
+| `linked_entity_carrier/linked_entity_carrier.yaml` | 0 | 0 | 0 | 0 |
 | `linked_entity_human/linked_entity.yaml` | 1947 | 5 | 75 | 177 |
 | `unmapped_entity/unmapped_entities_dac.yaml` | 12 | 8 | 18 | 0 |
 | `unmapped_entity/unmapped_entities_refuel.yaml` | 1947 | 5 | 75 | 177 |

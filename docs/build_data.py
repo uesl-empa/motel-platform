@@ -99,6 +99,12 @@ def value_note(value: dict) -> tuple[str | None, str | None]:
     return match.group(1).strip(), rest or None
 
 
+def value_fields(value: dict, record_scenario: str | None) -> dict:
+    """Scenario and note of one value; the scenario falls back to the record's."""
+    scenario, note = value_note(value)
+    return {"scenario": scenario or record_scenario, "note": note}
+
+
 def pick(row: dict, *fields: str) -> dict:
     return {field: clean(row.get(field)) for field in fields}
 
@@ -202,7 +208,7 @@ def build(db: Path) -> dict:
                     "attribute_id": value.get("attribute_id"),
                     "value": value.get("value"),
                     "time_index": clean(value.get("time_index")),
-                    **dict(zip(("scenario", "note"), value_note(value))),
+                    **value_fields(value, clean((entity.get("scope") or {}).get("scenario"))),
                 }
                 for value in entity.get("values") or []
                 if value.get("attribute_id")
@@ -211,9 +217,9 @@ def build(db: Path) -> dict:
         })
 
     carrier_records = []
-    for record in read_yaml_list(db / "linked_carrier_data" / "linked_carrier_data.yaml"):
+    for record in read_yaml_list(db / "linked_entity_carrier" / "linked_entity_carrier.yaml"):
         carrier_records.append({
-            "id": record.get("linked_carrier_data_id"),
+            "id": record.get("linked_entity_carrier_id"),
             "carrier_id": record.get("carrier_id"),
             "data_category": record.get("data_category"),
             "scope": resolve_scope(record.get("scope"), scope_vocab, scope_aliases)
@@ -261,7 +267,7 @@ def load_withheld(db: Path) -> dict | None:
         return None
     rows = [
         row for row in read_csv(db / "WITHHELD.csv")
-        if row.get("file", "").startswith(("linked_entity/", "linked_carrier_data/"))
+        if row.get("file", "").startswith(("linked_entity/", "linked_entity_carrier/"))
     ]
     return {
         "values": sum(1 for row in rows if not row["item"].startswith("balancing.")),

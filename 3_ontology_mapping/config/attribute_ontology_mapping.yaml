@@ -120,7 +120,7 @@ attributes:
 
   # --- Carrier-bound attributes -------------------------------------------
   # These describe an energy carrier rather than a technology and arrive from
-  # motel-db/linked_carrier_data/.
+  # motel-db/linked_entity_carrier/.
   #
   # Checked against uesl-empa/digicities-ontology core on 2026-08-23:
   #  - none of the three ontology_class names below exist in core, but neither

@@ -11,7 +11,7 @@ DB_DIR = (
     else ROOT / "motel-db"
 )
 LINKED_ENTITY_PATH = DB_DIR / "linked_entity" / "linked_entity.yaml"
-LINKED_CARRIER_DATA_PATH = DB_DIR / "linked_carrier_data" / "linked_carrier_data.yaml"
+LINKED_ENTITY_CARRIER_PATH = DB_DIR / "linked_entity_carrier" / "linked_entity_carrier.yaml"
 MAPPING_DIR = DB_DIR / "mapping"
 VOCAB_DIR = DB_DIR / "controlled_vocabulary"
 

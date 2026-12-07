@@ -33,7 +33,7 @@ This folder is Step 2 of the MOTEL workflow. It takes staged `unmapped_entity` r
   - `../motel-db/secondary/`
   - `../motel-db/mapping/`
   - `../motel-db/linked_entity/linked_entity.yaml`
-  - `../motel-db/linked_carrier_data/linked_carrier_data.yaml`
+  - `../motel-db/linked_entity_carrier/linked_entity_carrier.yaml`
 
 ## Adding a New Source
 
@@ -171,7 +171,7 @@ schedule is optional. Three ways to run it without an API key:
 
 ## Carrier-Bound Track
 
-Energy prices, carbon intensities, and resource availability describe an energy carrier, not a technology. They are harmonised by `carrier_data_helpers.py` into `linked_carrier_data` records anchored to a `carrier_id`, using the same carrier, source, attribute, and scope registries as the technology track.
+Energy prices, carbon intensities, and resource availability describe an energy carrier, not a technology. They are harmonised by `carrier_data_helpers.py` into `linked_entity_carrier` records anchored to a `carrier_id`, using the same carrier, source, attribute, and scope registries as the technology track.
 
 ```python
 import carrier_data_helpers as cdh
@@ -180,12 +180,12 @@ result = cdh.run_carrier_data_harmonisation(
     "../motel-db/unmapped_carrier_data/unmapped_carrier_data.yaml",
     use_llm=False,   # exact-match resolution; True reuses the Step 2 LLM resolvers
 )
-print(cdh.validate_linked_carrier_data() or "no problems found")
+print(cdh.validate_linked_entity_carrier() or "no problems found")
 ```
 
-The run appends to `linked_carrier_data.yaml`, marks the staging records mapped, and writes `mapping/unmapped_to_linked_carrier_data.csv` and `mapping/carrier_data_attribute_map.csv`. These are separate files from the technology-track maps, so neither run overwrites the other's provenance.
+The run appends to `linked_entity_carrier.yaml`, marks the staging records mapped, and writes `mapping/unmapped_to_linked_entity_carrier.csv` and `mapping/carrier_data_attribute_map.csv`. These are separate files from the technology-track maps, so neither run overwrites the other's provenance.
 
-`validate_linked_carrier_data()` checks required fields, foreign keys into every registry, the `data_category` enum, and that no entry packs a series into a single value instead of using one entry per period.
+`validate_linked_entity_carrier()` checks required fields, foreign keys into every registry, the `data_category` enum, and that no entry packs a series into a single value instead of using one entry per period.
 
 Both tracks share one attribute vocabulary. The `applies_to` column in `attribute.csv` records whether a metric describes a `technology`, a `carrier`, or `both`.
 

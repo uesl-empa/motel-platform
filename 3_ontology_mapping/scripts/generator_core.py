@@ -473,7 +473,7 @@ def build_ttl_content(path_motel_db: Path) -> tuple[str, Counter, list[str]]:
     linked_entities = read_yaml(db / "linked_entity" / "linked_entity.yaml")
     # Carrier-bound records (prices, emission intensities, availability). The file
     # is optional so databases predating the carrier data track still generate.
-    carrier_data_path = db / "linked_carrier_data" / "linked_carrier_data.yaml"
+    carrier_data_path = db / "linked_entity_carrier" / "linked_entity_carrier.yaml"
     carrier_data_records = read_yaml(carrier_data_path) if carrier_data_path.exists() else []
     carrier_data_records = carrier_data_records or []
 
@@ -572,7 +572,7 @@ def build_ttl_content(path_motel_db: Path) -> tuple[str, Counter, list[str]]:
         carrier = carrier_by_id.get(carrier_id)
         if not carrier:
             warnings.append(
-                f"{record.get('linked_carrier_data_id', '<unknown>')}: unknown carrier_id '{carrier_id}'"
+                f"{record.get('linked_entity_carrier_id', '<unknown>')}: unknown carrier_id '{carrier_id}'"
             )
             continue
         carrier_class, _ = classify_carrier(carrier)
@@ -918,7 +918,7 @@ def build_ttl_content(path_motel_db: Path) -> tuple[str, Counter, list[str]]:
     # groups into one scoped instance per period.
     carrier_data_expansions: list[dict[str, object]] = []
     for record in carrier_data_records:
-        record_id = record.get("linked_carrier_data_id", "<unknown>")
+        record_id = record.get("linked_entity_carrier_id", "<unknown>")
         carrier = carrier_by_id.get(str(record.get("carrier_id", "")).strip())
         if not carrier:
             # Already reported while emitting base carrier instances.

@@ -86,7 +86,7 @@ def get_harmonisation_paths(project_root: Path | None = None) -> dict[str, Path]
         "unmapped_path": db / "unmapped_entity" / "unmapped_entities_refuel.yaml",
         "linked_entity_path": db / "linked_entity" / "linked_entity.yaml",
         "unmapped_carrier_data_path": db / "unmapped_carrier_data" / "unmapped_carrier_data.yaml",
-        "linked_carrier_data_path": db / "linked_carrier_data" / "linked_carrier_data.yaml",
+        "linked_entity_carrier_path": db / "linked_entity_carrier" / "linked_entity_carrier.yaml",
         "mapping_dir": db / "mapping",
         "notebook_path": root / "2_harmonise" / "2_data_harmonisation.ipynb",
     }
@@ -330,7 +330,7 @@ LE_PATH = DB_DIR / "linked_entity" / "linked_entity.yaml"
 # to a technology (energy prices, emission intensities, availability). Same shape as
 # the technology-bound track, so it reuses the carrier, source, attribute, and scope
 # registries. See carrier_data_helpers.py for the pipeline itself.
-LCD_PATH = DB_DIR / "linked_carrier_data" / "linked_carrier_data.yaml"
+LEC_PATH = DB_DIR / "linked_entity_carrier" / "linked_entity_carrier.yaml"
 DEFAULT_UNMAPPED_CARRIER_DATA_PATH = (
     DB_DIR / "unmapped_carrier_data" / "unmapped_carrier_data.yaml"
 )
@@ -435,7 +435,7 @@ def mark_unmapped_entities_mapped(
     Args:
         id_field (str): Key holding the new record ID, both in the linked records
             and in the staging harmonisation_record. Carrier-bound staging files
-            use "linked_carrier_data_id".
+            use "linked_entity_carrier_id".
     """
     if len(source_indices) != len(linked_entities):
         raise ValueError(
@@ -477,12 +477,12 @@ def mark_all_unmapped_entities_pending(path, all_entities):
         record = dict(entity.get("harmonisation_record") or {})
         record["mapping_status"] = UNMAPPED_STATUS_PENDING
         record.pop("linked_entity_id", None)
-        record.pop("linked_carrier_data_id", None)
+        record.pop("linked_entity_carrier_id", None)
         record.pop("date_mapped", None)
         entity["harmonisation_record"] = record
         entity.pop("mapping_status", None)
         entity.pop("linked_entity_id", None)
-        entity.pop("linked_carrier_data_id", None)
+        entity.pop("linked_entity_carrier_id", None)
         entity.pop("date_mapped", None)
 
     path = Path(path)
@@ -2115,6 +2115,9 @@ def build_and_save_linked_entities(
                 "temporal_scope": scope_ids.get(("temporal_scope", get_scope_value(scope, "temporal_scope"))) or scope.get("temporal_scope") or "",
                 "capacity_scope": scope_ids.get(("capacity_scope", get_scope_value(scope, "capacity_scope"))) or scope.get("capacity_scope") or "",
                 "system_boundary": scope_ids.get(("system_boundary", get_scope_value(scope, "system_boundary"))) or scope.get("system_boundary") or "",
+                # Free text, not a vocabulary token: kept as staged, as the
+                # carrier track does.
+                "scenario": scope.get("scenario", ""),
             },
             "balancing": {
                 "inputs": [
@@ -2438,7 +2441,7 @@ def validate_linked_entities(linked_entity_path=LE_PATH, linked_entity_ids=None)
     Check saved linked entities for missing required fields and broken foreign keys.
 
     The technology-track counterpart of
-    ``carrier_data_helpers.validate_linked_carrier_data``: every ID a linked
+    ``carrier_data_helpers.validate_linked_entity_carrier``: every ID a linked
     entity carries must resolve in the registry it points at.
 
     Args:
@@ -2649,7 +2652,7 @@ def backup_derived_data(backup_dir=BACKUP_DIR, confirm=True):
     - supplementary/review.csv
     - mapping/ (directory, all files)
 
-    Entity folders (linked_entity/, linked_carrier_data/, unmapped_entity/,
+    Entity folders (linked_entity/, linked_entity_carrier/, unmapped_entity/,
     unmapped_carrier_data/) are intentionally excluded.
 
     Args:
@@ -2727,7 +2730,7 @@ def reset_derived_data(confirm=True, schema_dir=SCHEMA_DIR):
     - controlled_vocabulary/capacity_scope.csv   → all properties in capacity_scope.yaml
     - controlled_vocabulary/system_boundary.csv  → all properties in system_boundary.yaml
     - linked_entity/linked_entity.yaml            → empty YAML list (schema is nested)
-    - linked_carrier_data/linked_carrier_data.yaml → empty YAML list (schema is nested)
+    - linked_entity_carrier/linked_entity_carrier.yaml → empty YAML list (schema is nested)
 
     The mapping/ directory is wiped (no header stubs — rebuilt by Step 5).
 
@@ -2754,8 +2757,8 @@ def reset_derived_data(confirm=True, schema_dir=SCHEMA_DIR):
         status = "reset" if existed else "created"
         reset_log.append((path, cols, status))
 
-    # linked_entity and linked_carrier_data: YAML files — reset to empty lists
-    for yaml_path in (Path(LE_PATH), Path(LCD_PATH)):
+    # linked_entity and linked_entity_carrier: YAML files — reset to empty lists
+    for yaml_path in (Path(LE_PATH), Path(LEC_PATH)):
         existed = yaml_path.exists()
         yaml_path.parent.mkdir(parents=True, exist_ok=True)
         with open(yaml_path, "w", encoding="utf-8") as f:

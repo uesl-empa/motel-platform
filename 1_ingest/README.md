@@ -96,4 +96,4 @@ as a release gate once the existing sources are cleared.
 ## Step Boundary
 
 - Step 1 creates `unmapped` staging records from raw source material.
-- Step 2 harmonises those records into controlled vocabularies, mappings, and linked entities or linked carrier data.
+- Step 2 harmonises those records into controlled vocabularies, mappings, and linked entities or linked carrier entities.

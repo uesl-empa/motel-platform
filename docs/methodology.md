@@ -29,7 +29,7 @@ In the current repository snapshot, the implemented steps are:
 3. Harmonise data into the MOTEL database structure.
 4. Create referenced entities and mapping tables for technologies, processes, sources, carriers, attributes, and scopes.
 5. Create populated `linked_entity` records that link harmonised technologies, sources, scopes, carriers, and attributes.
-6. Stage and harmonise carrier-bound modelling data such as energy prices and emission intensities into `linked_carrier_data` records anchored to a carrier rather than a technology.
+6. Stage and harmonise carrier-bound modelling data such as energy prices and emission intensities into `linked_entity_carrier` records anchored to a carrier rather than a technology.
 
 Current limitation:
 Graph database construction, backend querying, frontend interaction, and model-ready export are still downstream work rather than implemented end-to-end features in the present public repository. The current tree does include an implemented ontology-mapping step under `3_ontology_mapping/`, but no backend or frontend application code is present here.
@@ -99,7 +99,7 @@ MOTEL therefore carries a second, symmetric track anchored to a `carrier_id` ins
 ```text
 raw carrier data
     -> unmapped_carrier_data YAML records
-    -> linked_carrier_data records and carrier data mapping tables
+    -> linked_entity_carrier records and carrier data mapping tables
 ```
 
 - Staging contract: [schema/unmapped_entity_carrier.yaml](/E:/Barton/repositories/motel-platform/schema/unmapped_entity_carrier.yaml), human-readable in [schema_human/unmapped_entity_carrier.yaml](/E:/Barton/repositories/motel-platform/schema_human/unmapped_entity_carrier.yaml)
@@ -117,7 +117,7 @@ The carrier data pipeline can run in two modes. With `use_llm=True` it reuses th
 
 Current limitation:
 
-- The carrier data track is implemented and validated, but `motel-db/linked_carrier_data/` ships empty. Populating it requires source data whose licence permits redistribution.
+- The carrier data track is implemented and validated, but `motel-db/linked_entity_carrier/` ships empty. Populating it requires source data whose licence permits redistribution.
 
 ## 4. MOTEL data structure
 
@@ -132,7 +132,7 @@ Main entities currently represented:
 - `carrier`: controlled carrier vocabulary in [schema/controlled_vocabulary/carrier.yaml](/E:/Barton/repositories/motel-platform/schema/controlled_vocabulary/carrier.yaml)
 - scope vocabularies: `geographic_scope`, `temporal_scope`, `capacity_scope`, `system_boundary`
 - `linked_entity`: harmonised technology-bound record structure in [schema/linked_entity_technology.yaml](/E:/Barton/repositories/motel-platform/schema/linked_entity_technology.yaml)
-- `linked_carrier_data`: harmonised carrier-bound record structure in [schema/linked_entity_carrier.yaml](/E:/Barton/repositories/motel-platform/schema/linked_entity_carrier.yaml) and [motel-db/linked_carrier_data/linked_carrier_data.yaml](/E:/Barton/repositories/motel-platform/motel-db/linked_carrier_data/linked_carrier_data.yaml)
+- `linked_entity_carrier`: harmonised carrier-bound record structure in [schema/linked_entity_carrier.yaml](/E:/Barton/repositories/motel-platform/schema/linked_entity_carrier.yaml) and [motel-db/linked_entity_carrier/linked_entity_carrier.yaml](/E:/Barton/repositories/motel-platform/motel-db/linked_entity_carrier/linked_entity_carrier.yaml)
 
 Minimum fields for a technology in the current schema:
 
@@ -153,7 +153,7 @@ Additional currently defined fields include `ontology_iri`, `applies_to`, and `n
 
 Minimum fields for a carrier data record in the current schema:
 
-- `linked_carrier_data_id`
+- `linked_entity_carrier_id`
 - `carrier_id`
 - `sources`
 
@@ -191,7 +191,7 @@ The current mapping tables in [motel-db/mapping](/E:/Barton/repositories/motel-p
 | `attribute.ontology_iri` | external ontology IRI | placeholder field for linking an attribute to an ontology concept |
 | `linked_entity.tech_id` | `technology.tech_id` foreign-key style reference | connects a harmonised record to a standard technology entity |
 | `linked_entity.values[].attribute_id` | `attribute.attribute_id` foreign-key style reference | connects a harmonised value to a standard attribute definition |
-| `linked_carrier_data.carrier_id` | `carrier.carrier_id` foreign-key style reference | connects a carrier-bound value to a standard carrier entity |
+| `linked_entity_carrier.carrier_id` | `carrier.carrier_id` foreign-key style reference | connects a carrier-bound value to a standard carrier entity |
 
 Carrier data records are exported alongside technology records. Each record becomes a carrier instance scoped by region and year, carrying its price, intensity, or availability as attribute nodes, and a record holding a time series expands into one scoped instance per period. The ontology class names used for these attributes are declared under the carrier-bound section of [3_ontology_mapping/config/attribute_ontology_mapping.yaml](/E:/Barton/repositories/motel-platform/3_ontology_mapping/config/attribute_ontology_mapping.yaml) and are MOTEL placeholders pending alignment with the DigiCities ontology.
 

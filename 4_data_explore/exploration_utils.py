@@ -409,9 +409,9 @@ def prepare_carrier_analysis(carriers_df, carrier_query):
 
 
 # ---------------------------------------------------------------------------
-# Carrier-bound modelling data (motel-db/linked_carrier_data/)
+# Carrier-bound modelling data (motel-db/linked_entity_carrier/)
 # ---------------------------------------------------------------------------
-def load_carrier_data(linked_carrier_data_path, vocab_dir):
+def load_carrier_data(linked_entity_carrier_path, vocab_dir):
     """
     Load carrier data records into a tidy table, one row per value observation.
 
@@ -420,17 +420,17 @@ def load_carrier_data(linked_carrier_data_path, vocab_dir):
     against year without further reshaping.
 
     Args:
-        linked_carrier_data_path (Path): motel-db/linked_carrier_data/linked_carrier_data.yaml
+        linked_entity_carrier_path (Path): motel-db/linked_entity_carrier/linked_entity_carrier.yaml
         vocab_dir (Path): motel-db/controlled_vocabulary/
 
     Returns:
         dict: {"carrier_data": [...], "carrier_data_df": DataFrame, "carrier_data_sources_df": DataFrame}
     """
-    if not linked_carrier_data_path.exists():
+    if not linked_entity_carrier_path.exists():
         empty = pd.DataFrame()
         return {"carrier_data": [], "carrier_data_df": empty, "carrier_data_sources_df": empty}
 
-    records = read_yaml(linked_carrier_data_path) or []
+    records = read_yaml(linked_entity_carrier_path) or []
     carrier_vocab_df = pd.read_csv(vocab_dir / "carrier.csv")
     attribute_vocab_df = pd.read_csv(vocab_dir / "attribute.csv")
     carrier_lookup = make_lookup(carrier_vocab_df, "carrier_id", "carrier_name")
@@ -441,11 +441,11 @@ def load_carrier_data(linked_carrier_data_path, vocab_dir):
     value_rows = []
     source_rows = []
     for record in records:
-        record_id = record.get("linked_carrier_data_id")
+        record_id = record.get("linked_entity_carrier_id")
         carrier_id = record.get("carrier_id")
         scope = record.get("scope", {}) or {}
         common = {
-            "linked_carrier_data_id": record_id,
+            "linked_entity_carrier_id": record_id,
             "carrier_id": carrier_id,
             "carrier_name": lookup_label(carrier_id, carrier_lookup),
             "carrier_type": lookup_label(carrier_id, carrier_type_lookup),
@@ -480,7 +480,7 @@ def load_carrier_data(linked_carrier_data_path, vocab_dir):
         for source in record.get("sources", []) or []:
             for attribute_id in source.get("linked_attributes", []) or []:
                 source_rows.append({
-                    "linked_carrier_data_id": record_id,
+                    "linked_entity_carrier_id": record_id,
                     "carrier_name": common["carrier_name"],
                     "source_id": source.get("source_id"),
                     "attribute_id": attribute_id,
@@ -522,7 +522,7 @@ def summarize_carrier_data(carrier_data_df):
         )
         .agg(
             observations=("value", "size"),
-            records=("linked_carrier_data_id", "nunique"),
+            records=("linked_entity_carrier_id", "nunique"),
             first_year=("year", "min"),
             last_year=("year", "max"),
         )

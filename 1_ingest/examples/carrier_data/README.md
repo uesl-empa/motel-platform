@@ -25,7 +25,7 @@ Energy prices and carbon intensities are the motivating cases. A price for grid 
 - Published staging location:
   - `../../../motel-db/unmapped_carrier_data/`
 - Published harmonised output:
-  - `../../../motel-db/linked_carrier_data/linked_carrier_data.yaml`
+  - `../../../motel-db/linked_entity_carrier/linked_entity_carrier.yaml`
 
 > `output/unmapped_carrier_data_TEMPLATE.yaml` is a **template, not a dataset**. Every `value:` in it is `null`. It shows the shape of a carrier-bound record so you can copy it. Fill the values from a real source, replace the source block, and confirm that source permits redistribution before publishing.
 
@@ -64,7 +64,7 @@ result = cdh.run_carrier_data_harmonisation(
     "../motel-db/unmapped_carrier_data/unmapped_carrier_data.yaml",
     use_llm=False,   # exact-match resolution, no API key required
 )
-print(cdh.validate_linked_carrier_data() or "no problems found")
+print(cdh.validate_linked_entity_carrier() or "no problems found")
 ```
 
 Set `use_llm=True` to reuse the same semantic matching Step 2 applies to technology records; that path calls Claude through Claude Code under your subscription by default, or the Claude API or a local Ollama model when selected (settings in `2_harmonise/llm_client.py`).
