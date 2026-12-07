@@ -105,33 +105,16 @@ Two consequences worth keeping in mind:
 
       Once every source is cleared, add `--strict` to the CI workflow so an
       unrecorded licence fails the build.
-- [] ensure each unmapped entity has a `harmonisation_record.mapping_status`, and
-      document that `to_be_mapped` is a legitimate terminal state under this
-      priority rather than unfinished work.
 - [] confirm attribute names follow the schema naming guidance.
-- [] `schema_human/helper_schema2human.ipynb` emits `field: "<description>"`
-      without escaping, so any description containing a double quote produces a
-      schema_human file that is not valid YAML. It broke once while adding the
-      licence fields and was worked around by rewording. Escape the quote in the
-      generator so the next person does not hit it.
-- [] regenerate `motel-db/linked_entity_human/linked_entity.yaml`: it has drifted
-      from `linked_entity/`. LE_00060 lacks its `SRC_00014` source link there.
-      `tools/build_release.py` reports the drift and judges the copy by the
-      canonical sources, so the release is unaffected, but readers of the copy
-      see the wrong provenance.
 
 ## Nice to have — linked entity
 
-- [] repair the scope tokens of the 186 published linked entities. Until
-      2026-09-24 `build_and_save_linked_entities` preferred the raw staged value
-      over the resolved token, so 441 scope values are strings such as `ECA`,
-      `2050`, or `Plant ready to operate` instead of vocabulary tokens such as
-      `GEO_ECA`. New records are written correctly; the existing ones need a
-      remap through the scope maps in `mapping/` (`geographic_scope_map.csv`,
-      `temporal_scope_map.csv`, `capacity_scope_map.csv`,
-      `system_boundary_map.csv`) or a re-harmonisation.
-      `hh.validate_linked_entities()` lists every case.
-- [] the same validator reports 187 source links to placeholder attributes
+- [] guard against a scope map collapsing distinct raw values onto one token.
+      `capacity_scope_map.csv` sent five different installation sizes to
+      `CAP_MIN_INSTALL_SIZE` (fixed in motel-data#31). A check that flags a token
+      reached from raw values with different numbers or units, in
+      `validate_linked_entities()` or at map-merge time, would catch the next one.
+- [] `hh.validate_linked_entities()` reports 187 source links to placeholder attributes
       (`[unregistered: ratios_in]`, `[unregistered: ratios_out]`) and 76 linked
       entities with no source. Decide whether balancing ratios become attributes
       or the links are dropped, and trace the sourceless records.
@@ -143,15 +126,11 @@ Two consequences worth keeping in mind:
       reuse existing attributes (for example a net removal cost in USD/tCO2), put
       the year in `time_index`, the range in `uncertainty.lower_value` /
       `upper_value`, and the route in `technology_variant` or `scope.scenario`.
-- [] populate `motel-db/linked_carrier_data/` — currently empty, and 0 of 28
+- [] populate `motel-db/linked_entity_carrier/` — currently empty, and 0 of 28
       attributes are marked `applies_to: carrier`. Needs prices and emission
       factors under a licence that permits redistribution. Raw ecoinvent data
       is **not** redistributable (aggregated results computed with it may be,
       as for SRC_00032); check KBOB, BFE, and Swissgrid terms before ingesting.
-- [] `scope.scenario` is staged in both unmapped schemas but never written into
-      `linked_entity`, so the value is lost during harmonisation. Either write it
-      in `build_and_save_linked_entities` or drop it from the staging schema.
-      `linked_entity_carrier` does carry it.
 - [] `data_category` (`linked_entity_carrier` only, e.g. `price` vs
       `emission_intensity` vs `availability`) is carrier-only by design, not an
       oversight like `scope.scenario` above — don't conflate the two when
@@ -168,23 +147,11 @@ Two consequences worth keeping in mind:
       where needed.
 - [] decide whether carrier records need review coverage.
       `supplementary/review.csv` keys on `linked_entity_id`, so there is no path to
-      review a `linked_carrier_data` record. Cheaper to decide before records exist.
+      review a `linked_entity_carrier` record. Cheaper to decide before records exist.
 - [] check whether `motel-webapp` needs a matching change: `motel-db/` gained a
       top-level folder, and `attribute.csv` gained an `applies_to` column. Also
       confirm whether it reads `linked_entity` — if so, stage 2 has a consumer
       that assumes it exists.
-- [] rename `linked_carrier_data_id` and `motel-db/linked_carrier_data/` to match
-      the `linked_entity_carrier` schema name. Free now because nothing published
-      or downstream depends on them; expensive later.
-- [] add a carrier-track smoke test to the validation workflow
-      (`run_carrier_data_harmonisation(use_llm=False)` plus
-      `validate_linked_carrier_data()`). The technology track already runs
-      `harmonise.py --no-llm` there.
-- [] add a schema drift test asserting that the blocks shared by the technology
-      and carrier schemas stay byte-identical (`sources`, `metadata`, `scope`,
-      `version`, `values`, `assumptions`), with an explicit allow-list for the
-      intended differences: the `attributes` block description names its metric
-      domain, and `harmonisation_record` carries a different ID field.
 
 ## Not needed for this release — ontology
 
@@ -230,6 +197,31 @@ blocks a staging-first release.
 - [] check the whole workflow again, after assessment_date was change to reference_year (link to ontology!?)
 
 ## DONE
+
+- [x] (2026-12-06) escape descriptions in `schema_human/helper_schema2human.ipynb`
+      so a quote, backslash or line break no longer produces invalid YAML (#9).
+- [x] (2026-12-06) `tools/check_schema_parity.py` in CI: the blocks shared by the
+      technology and carrier schemas must stay identical, every top-level property
+      must be classified as shared or track-specific, and the allow-list of
+      intended differences cannot go stale (#10).
+- [x] (2026-12-06) `tools/smoke_carrier_track.py` in CI: harmonises the carrier
+      TEMPLATE with `use_llm=False` into a temporary copy of the database and runs
+      `validate_linked_entity_carrier()` (#11).
+- [x] (2026-12-06) `scope.scenario` is kept on technology linked entities, and
+      `linked_entity_technology` declares it as the carrier schema does (#12).
+- [x] (2026-12-06) rename `linked_carrier_data` to `linked_entity_carrier` (folder,
+      file, `linked_entity_carrier_id`, helpers, provenance map) and the ID prefix
+      `LCD_` to `LEC_` (#13, motel-data#30).
+- [x] (2026-12-06) every staged record must carry
+      `harmonisation_record.mapping_status`; `to_be_mapped` is documented as a
+      legitimate final state. The reFuel ingestion helper wrote the status at the
+      top level of each record; it now writes it inside `harmonisation_record` (#14).
+- [x] (2026-12-06) repair the 441 raw scope values in the linked entities (and in
+      `mapping/unmapped_to_linked.csv`) to their vocabulary tokens, and give 5, 500,
+      100000 and 800000 kW their own capacity tokens: the capacity map had sent them
+      all to `CAP_MIN_INSTALL_SIZE` (1000 kW), so five records showed the wrong
+      minimum installation size (motel-data#31). `linked_entity_human` regenerated;
+      the LE_00060 `SRC_00014` drift had already been fixed in motel-data 7effca6.
 
 - [x] make Claude the default harmonisation LLM, run through Claude Code under
       the Claude subscription (`claude -p`, no API key), with the Claude API and
