@@ -57,12 +57,13 @@ built and `motel-db/WITHHELD.csv` lists what it withholds.
    - Folder guide: `1_ingest/README.md`
    - reFuel.ch example: `1_ingest/examples/refuel/ingestion_pipeline.ipynb`
    - Helper script: `1_ingest/examples/refuel/scripts/ingestion_helper.py`
-   - Carrier data example: `1_ingest/examples/carrier_data/README.md`
+   - Technology data template: `1_ingest/examples/technology_data/README.md`
+   - Carrier data template: `1_ingest/examples/carrier_data/README.md`
    - Output: `motel-db/unmapped_entity/unmapped_entities_refuel.yaml`
 
 2. **Harmonise** unmapped entities into controlled vocabularies and linked records.
    - Main notebook: `2_harmonise/2_data_harmonisation.ipynb`
-   - CLI entrypoint: `2_harmonise/harmonise.py` (adds a new source to the populated database)
+   - CLI entrypoint: `2_harmonise/harmonise.py` (auto-detects technology and carrier staging files and adds a new source to the populated database)
    - Helper module: `2_harmonise/harmonise_helpers.py`
    - LLM client (Claude via Claude Code by default; Claude API or local Ollama optional): `2_harmonise/llm_client.py`
    - Carrier data helper module: `2_harmonise/carrier_data_helpers.py`
@@ -89,8 +90,8 @@ before building on `motel-db/`.
 
 | Stage | Status | What it gives you |
 | ----- | ------ | ----------------- |
-| 1. `unmapped_entity` staging | **Complete** | Source data captured in a structured, citable form, with provenance attached to every value. |
-| 2. `linked_entity` harmonisation | **Partial** | Controlled vocabularies, canonical units, deduplicated entities. Implemented, but not run for every dataset, and it requires a local LLM. |
+| 1. `unmapped_entity` staging | **Complete** | Source data captured in a structured, citable form, with provenance and licence decisions attached to every value. |
+| 2. `linked_entity` harmonisation | **Partial** | Controlled vocabularies, canonical units, deduplicated entities. Implemented across technology and carrier tracks; runs with Claude via Claude Code by default, or deterministically without any LLM (`--no-llm`). |
 | 3. Ontology mapping | **Off the critical path** | Ontology-ready TTL. Runs and produces valid output, but its terms are not yet aligned with the DigiCities ontology. |
 
 **A staging-only dataset is a structured archive, not a model-ready one.**
@@ -145,10 +146,11 @@ The schemas are released with the repository. Each schema file declares a
 `schema_version`, and every staging record may carry a matching `schema_version`
 field so a downstream project can pin the contract it was written against.
 
-| Release | Staging schemas |
-| ------- | --------------- |
+| Release | Staging schemas & contract changes |
+| ------- | ---------------------------------- |
 | `v0.1.0` | `schema/unmapped_entity.yaml` |
-| `v0.2.0` | `schema/unmapped_entity_technology.yaml`, `schema/unmapped_entity_carrier.yaml` |
+| `v0.2.0` | `schema/unmapped_entity_technology.yaml`, `schema/unmapped_entity_carrier.yaml` (scalar `time_index`) |
+| `v0.3.0` | `source_licence` and `redistribution_permitted` on staging sources and `secondary/source.yaml`; required `harmonisation_record.mapping_status` |
 
 A repository ingesting into MOTEL should pin a tag rather than track the default
 branch, and stamp the version it targeted onto its records.
@@ -195,7 +197,9 @@ values, record the source's terms (or link a cleared source) at ingest; the
 release picks the change up on the next build.
 
 `python tools/build_release.py --check <db>` verifies that a database is
-already a release, with nothing left to withhold.
+already a release, with nothing left to withhold. `python tools/build_release.py --check-staging <path>`
+verifies standalone staging YAML files or folders (skipping `*TEMPLATE*` files)
+and fails if any value or `source_notes` is not backed exclusively by `permitted` sources.
 
 ## Working With the Full Data
 
@@ -243,24 +247,54 @@ stops after the local commit.
 
 ## Adding a New Source
 
-Stage the new source's records as `unmapped_entity_technology` YAML (Step 1),
-save them in `motel-db/unmapped_entity/`, then harmonise them into the
-populated database:
+1. **Copy a template and stage the source (Step 1):**
+   - Technology track: `1_ingest/examples/technology_data/output/unmapped_entity_technology_TEMPLATE.yaml`
+   - Carrier track: `1_ingest/examples/carrier_data/output/unmapped_carrier_data_TEMPLATE.yaml`
+   Follow `1_ingest/ingestion_guide.md`, fill `source_licence` and `redistribution_permitted`, and validate:
+
+   ```bash
+   python tools/validate_unmapped.py <your-file>.yaml
+   python tools/validate_unmapped.py <your-file>.yaml --strict
+   python tools/build_release.py --db motel-db --check-staging <your-file>.yaml
+   ```
+
+2. **Harmonise into the populated database (optional Step 2):**
+
+   `2_harmonise/harmonise.py` auto-detects technology vs. carrier staging files:
+
+   ```bash
+   python 2_harmonise/harmonise.py motel-db/unmapped_entity/unmapped_entities_<source>.yaml
+   python 2_harmonise/harmonise.py motel-db/unmapped_carrier_data/<carrier_source>.yaml --no-llm
+   ```
+
+   The run validates the staging records first and writes nothing if any is
+   invalid. It backs up the derived files, resolves every name against the
+   existing registries, appends the new linked entities, and checks that every
+   reference in them resolves. Existing IDs are never renumbered, and the mapping
+   tables are merged rather than overwritten, so a name resolved in an earlier run
+   maps to the same ID again without another LLM call. `--limit N` harmonises only
+   the first N pending records, so the decisions can be reviewed on a few records
+   before the rest; `--llm-provider ollama` uses the local model instead of
+   Claude, and `--no-llm` resolves by exact name match and needs no LLM at all.
+   See `2_harmonise/README.md` for details.
+
+## Using & Exporting Ingested Data
+
+Modellers and downstream tools can consume MOTEL data directly as a flat CSV table
+without running Step 2 or installing extra dependencies beyond PyYAML:
 
 ```bash
-python 2_harmonise/harmonise.py motel-db/unmapped_entity/unmapped_entities_<source>.yaml
+# Export Stage 2 linked records + unmapped Stage 1 records from motel-db/
+python tools/export_tabular.py -o dist/motel-values-export.csv
+
+# Export any Stage 1 YAML file immediately after ingestion (parses Unit <unit> notes)
+python tools/export_tabular.py <your-file>.yaml -o out.csv
 ```
 
-The run validates the staging records first and writes nothing if any is
-invalid. It backs up the derived files, resolves every name against the
-existing registries, appends the new linked entities, and checks that every
-reference in them resolves. Existing IDs are never renumbered, and the mapping
-tables are merged rather than overwritten, so a name resolved in an earlier run
-maps to the same ID again without another LLM call. `--limit N` harmonises only
-the first N pending records, so the decisions can be reviewed on a few records
-before the rest; `--llm-provider ollama` uses the local model instead of
-Claude, and `--no-llm` resolves by exact name match and needs no LLM at all.
-See `2_harmonise/README.md` for details.
+Only values backed exclusively by `redistribution_permitted: permitted` sources
+are exported by default, matching `tools/build_release.py`. For Python/pandas
+exploration, `4_data_explore/exploration_utils.py` provides `load_unmapped_data()`
+alongside `load_exploration_context()` and `load_carrier_data()`.
 
 ## Quick Start
 

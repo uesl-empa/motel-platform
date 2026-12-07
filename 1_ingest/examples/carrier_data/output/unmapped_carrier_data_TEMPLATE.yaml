@@ -40,7 +40,9 @@
       source_locator: unmapped_carrier_data_example.yaml
       linked_attribute:
         - Carrier Price
-      source_notes: Record the source licence here until secondary/source.yaml carries a licence field.
+      source_licence: REPLACE WITH PUBLISHER LICENCE (e.g. CC BY 4.0)
+      redistribution_permitted: unknown   # permitted | not_permitted | unknown (set only after checking)
+      source_notes: Optional provenance notes (withheld in public releases unless redistribution_permitted is permitted).
   attributes:
     - attribute_name: Carrier Price
       value: null   # <- fill from your source
@@ -78,7 +80,9 @@
       reference_year: 2026
       linked_attribute:
         - Carrier Emission Intensity
-      source_notes: Record the source licence here until secondary/source.yaml carries a licence field.
+      source_licence: REPLACE WITH PUBLISHER LICENCE (e.g. CC BY 4.0)
+      redistribution_permitted: unknown   # permitted | not_permitted | unknown (set only after checking)
+      source_notes: Optional provenance notes (withheld in public releases unless redistribution_permitted is permitted).
   # time_index is a scalar, so a trajectory is one attribute entry per period.
   attributes:
     - attribute_name: Carrier Emission Intensity
@@ -132,7 +136,9 @@
       reference_year: 2026
       linked_attribute:
         - Carrier Annual Availability
-      source_notes: Record the source licence here until secondary/source.yaml carries a licence field.
+      source_licence: REPLACE WITH PUBLISHER LICENCE (e.g. CC BY 4.0)
+      redistribution_permitted: unknown   # permitted | not_permitted | unknown (set only after checking)
+      source_notes: Optional provenance notes (withheld in public releases unless redistribution_permitted is permitted).
   attributes:
     - attribute_name: Carrier Annual Availability
       value: null   # <- fill from your source

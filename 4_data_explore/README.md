@@ -43,6 +43,10 @@ This folder is Step 4 of the MOTEL workflow. It provides a lightweight, notebook
 
 `load_carrier_data(config.LINKED_ENTITY_CARRIER_PATH, config.VOCAB_DIR)` returns a tidy table with one row per value observation, with a `year` parsed from each entry's scalar `time_index`. `filter_carrier_data`, `summarize_carrier_data`, and `prepare_carrier_data_analysis` narrow and summarise it by carrier, `data_category`, or attribute. A missing or empty carrier data file yields an empty table rather than an error.
 
+## Stage 1 Staging Data
+
+`load_unmapped_data(paths, include_restricted=False, db_dir=None)` loads one or more Stage 1 staging YAML files or folders (technology or carrier, before Step 2 harmonisation) into a tidy table with parsed `unit` (from `Unit <token>` in `attribute_notes`) and `year`. By default it returns only values backed exclusively by `permitted` sources.
+
 ## Important Boundary
 
 Step 4 is a consumer-facing exploration layer.

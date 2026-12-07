@@ -43,9 +43,10 @@ The database grows one source at a time. Stage the new records in
 ```bash
 python 2_harmonise/harmonise.py motel-db/unmapped_entity/unmapped_entities_dac.yaml --limit 1
 python 2_harmonise/harmonise.py motel-db/unmapped_entity/unmapped_entities_dac.yaml
+python 2_harmonise/harmonise.py motel-db/unmapped_carrier_data/<carrier_file>.yaml --no-llm
 ```
 
-The first command harmonises one pending record so its decisions can be checked
+`harmonise.py` auto-detects technology vs. carrier records per file and skips `*TEMPLATE*` files when given a directory. The first command harmonises one pending record so its decisions can be checked
 in the audit output; the second picks up the remaining pending records. Passing
 the directory instead of a file harmonises every file that still has pending
 records.
@@ -171,7 +172,7 @@ schedule is optional. Three ways to run it without an API key:
 
 ## Carrier-Bound Track
 
-Energy prices, carbon intensities, and resource availability describe an energy carrier, not a technology. They are harmonised by `carrier_data_helpers.py` into `linked_entity_carrier` records anchored to a `carrier_id`, using the same carrier, source, attribute, and scope registries as the technology track.
+Energy prices, carbon intensities, and resource availability describe an energy carrier, not a technology. They are harmonised by `carrier_data_helpers.py` (or directly via `python 2_harmonise/harmonise.py <carrier_file>.yaml`) into `linked_entity_carrier` records anchored to a `carrier_id`, using the same carrier, source, attribute, and scope registries as the technology track.
 
 ```python
 import carrier_data_helpers as cdh

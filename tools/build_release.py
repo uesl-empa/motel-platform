@@ -510,6 +510,55 @@ def build(db: Path, out: Path) -> int:
     return 0
 
 
+def is_template_file(path: Path) -> bool:
+    """A file named *TEMPLATE* shows record structure and carries no data."""
+    return "TEMPLATE" in path.stem.upper()
+
+
+def collect_staging_files(targets: list[Path]) -> list[Path]:
+    """Expand files and directories into sorted staging YAML paths, skipping templates."""
+    files: list[Path] = []
+    for target in targets:
+        if target.is_dir():
+            candidates = sorted(
+                p for p in (*target.rglob("*.yaml"), *target.rglob("*.yml"))
+                if p.is_file() and not is_template_file(p)
+            )
+            files.extend(candidates)
+        elif target.is_file():
+            if not is_template_file(target):
+                files.append(target)
+        else:
+            raise SystemExit(f"no such file or directory: {target}")
+    return files
+
+
+def check_staging(targets: list[Path], db: Path) -> int:
+    """Exit status 0 only when standalone staging YAML files hold only permitted values."""
+    files = collect_staging_files(targets)
+    registry = Registry(db)
+    leaks: list[dict] = []
+    for path in files:
+        try:
+            relative = path.resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            relative = path.as_posix()
+        filter_file(path, "staging", relative, registry, leaks)
+
+    if leaks:
+        for row in leaks[:20]:
+            sources = row["sources"] or "unlinked"
+            print(f"  LEAK    {row['file']}[{row['record']}] {row['item']}: {row['reason']} ({sources})")
+        print(
+            f"\n{len(leaks)} unpermitted, unknown, or unlinked value(s)/note(s) found in "
+            "tracked staging files. Withhold them or keep raw outputs in motel-data."
+        )
+        return 1
+
+    print(f"Checked {len(files)} staging file(s): every value is backed by permitted sources only.")
+    return 0
+
+
 def check(db: Path) -> int:
     """Exit status 0 only when db is already a release: nothing left to withhold."""
     with tempfile.TemporaryDirectory() as scratch:
@@ -541,9 +590,14 @@ def main(argv=None) -> int:
                         help="folder to write the release to (default: <repo>/dist/motel-db)")
     parser.add_argument("--check", metavar="DB",
                         help="verify that DB is already a release instead of building one")
+    parser.add_argument("--check-staging", nargs="+", metavar="PATH",
+                        help="verify that standalone staging YAML files/folders hold only values "
+                             "backed by permitted sources")
     args = parser.parse_args(argv)
     if args.check:
         return check(Path(args.check).resolve())
+    if args.check_staging:
+        return check_staging([Path(p) for p in args.check_staging], Path(args.db).resolve())
     return build(Path(args.db).resolve(), Path(args.out).resolve())
 
 
