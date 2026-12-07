@@ -73,6 +73,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: ElBdg_Battery_ElBdg
   technology:
@@ -145,6 +147,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: ElBdg_Battery_ElBdg
   technology:
@@ -217,6 +221,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: ElBdg_Battery_ElBdg
   technology:
@@ -289,6 +295,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Battery_El
   technology:
@@ -366,6 +374,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Battery_El
   technology:
@@ -443,6 +453,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Battery_El
   technology:
@@ -520,6 +532,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: El_Battery_El
   technology:
@@ -597,6 +611,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_PumpedReservoir_Hydro
   technology:
@@ -660,6 +676,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Hydro_Reservoir_Hydro
   technology:
@@ -723,6 +741,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Th_HeatStore_Th
   technology:
@@ -774,6 +794,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Th_HotWaterTank_Th
   technology:
@@ -835,6 +857,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: Th_SeasonalStore_Th
   technology:
@@ -897,6 +921,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: H2_Tank_H2
   technology:
@@ -958,6 +984,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_GridStorage_CH4
   technology:
@@ -1044,6 +1072,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_Tank_CH4
   technology:
@@ -1129,6 +1159,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CH4_Underground_CH4
   technology:
@@ -1214,6 +1246,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CO2_Tank_CO2
   technology:
@@ -1265,6 +1299,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: CO_Tank_CO
   technology:
@@ -1316,6 +1352,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: C12_Tank_C12
   technology:
@@ -1367,6 +1405,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: C8_Tank_C8
   technology:
@@ -1418,6 +1458,8 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped
 - schema_version: 0.3.0
   technology_name: NH3_Tank_NH3
   technology:
@@ -1479,3 +1521,5 @@
     balancing_notes: null
     inputs: []
     outputs: []
+  harmonisation_record:
+    mapping_status: to_be_mapped

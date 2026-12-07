@@ -14,6 +14,7 @@ type: object
 description: Staging schema for raw, unstructured carrier-level modelling data such as energy prices, emission intensities, and availability, captured before normalisation.
 required:
   - carrier_name
+  - harmonisation_record
 properties:
   schema_version:
     type: string
@@ -179,11 +180,13 @@ properties:
   harmonisation_record:
     type: object
     description: Operational tracking fields created and updated by the harmonisation pipeline after ingestion.
+    required:
+      - mapping_status
     properties:
       mapping_status:
         type: string
         enum: [to_be_mapped, mapped]
-        description: Lifecycle state set to to_be_mapped during ingestion and changed to mapped after successful harmonisation.
+        description: Lifecycle state set to to_be_mapped during ingestion and changed to mapped after successful harmonisation. to_be_mapped is a legitimate final state, not unfinished work - harmonisation (stage 2) is optional, and a record left at to_be_mapped is still published as staging data.
       linked_entity_carrier_id:
         type: string
         description: Linked entity carrier identifier assigned after successful harmonisation.
