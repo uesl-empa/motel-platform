@@ -140,6 +140,7 @@ sources:
 - `redistribution_permitted` is `unknown` until a person has actually checked. That is an honest answer; a wrong `permitted` is a licensing exposure that reads like a checked fact.
 - **Never infer either field.** They are deliberately excluded from LLM field-filling in harmonisation for this reason, and the same restraint applies during ingestion.
 - Where a source does not permit redistribution, keep the citation and drop the values.
+- **Link every value you want released** in `sources[].linked_attribute`: list the exact `attribute_name` strings (or `"ALL"` when one source backs every attribute and balancing share on the record; use `"ratios_in"` / `"ratios_out"` for balancing shares). Unlinked values have no source provenance and are withheld by `tools/build_release.py` as `no_source` (the validator warns when a live value has no covering source).
 
 The enum is `permitted` / `not_permitted` / `unknown` rather than yes/no because YAML reads bare `yes` and `no` as booleans.
 
@@ -167,6 +168,8 @@ Ingestion always writes `to_be_mapped`. Harmonisation sets `mapped` and fills in
 ```bash
 python tools/validate_unmapped.py <your-file>.yaml
 python tools/validate_unmapped.py <your-directory>/ --strict    # also gate on licensing
+python tools/build_release.py --db motel-db --check-staging <your-file>.yaml
+python tools/export_tabular.py <your-file>.yaml -o out.csv        # copyright-safe CSV export
 ```
 
 What the messages mean:
@@ -245,4 +248,5 @@ Note what it does *not* do: it does not convert the unit, rename the technology,
 - `schema_human/unmapped_entity_technology.yaml` — the same contract in readable form
 - `schema_human/unmapped_entity_carrier.yaml` — the carrier contract
 - `1_ingest/examples/refuel/` — a full worked pipeline over an Excel workbook
+- `1_ingest/examples/technology_data/` — a copy-ready technology-track template
 - `1_ingest/examples/carrier_data/` — a carrier-track template

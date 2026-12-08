@@ -91,7 +91,14 @@ Two consequences worth keeping in mind:
       `tools/build_release.py` withholds every value not backed exclusively by
       `permitted` sources, and the data explorer is published from its output:
       226 of the 2050 reFuel linked values on 2026-10-20, 990 after the two
-      decisions above; 12 of the 30 DAC staging values.
+      decisions above; **1947 released** (`5` `no_source`, `75` `not_permitted`,
+      `177` `unknown`) as of 2026-12-07 after adding `SRC_00033`
+      (`ReFuelTechDatabase2026`), plus 12 of the 30 DAC staging values. All 177
+      remaining `unknown` values in `linked_entity.yaml` sit on 7 internal
+      reFuel/Empa methodological entries (`SRC_00007` ShareRef, `SRC_00002`
+      ConversionParametrization, `SRC_00014` LinearInterpolation20202050,
+      `SRC_00011` AssumptionPVcostProjection, `SRC_00012` EmpaPVOMAssumption,
+      `SRC_00028` Empa2025, `SRC_00009` Assumption2025).
 
       Done 2026-10-20: the full data lives in the private `motel-data`
       repository, this repository carries only the release, and its history was
@@ -103,21 +110,28 @@ Two consequences worth keeping in mind:
 
           python tools/validate_unmapped.py motel-db/unmapped_entity --strict
 
-      Once every source is cleared, add `--strict` to the CI workflow so an
-      unrecorded licence fails the build.
-- [] confirm attribute names follow the schema naming guidance.
+      Once every source in `motel-db/unmapped_entity/` is cleared (note:
+      `validate_unmapped.py --strict` no longer fails on `not_permitted`
+      citations whose values were already withheld), add `--strict` to the CI
+      workflow so an unrecorded licence fails the build.
+- [] confirm attribute names follow the schema naming guidance (`ATTR_00019`
+      `ChargingCapacityFactor`, `ATTR_00018` `Minimum Installation`, `ATTR_00023`/
+      `ATTR_00024` `Minimum/Maximum Soc`, `ATTR_00011` `Operating Expenditure`,
+      and `ATTR_00028` `Embedded Carbon` description mentioning DAC 100ktCO2).
+- [] update `CITATION.cff` with final authors, affiliations, and release DOI.
 
 ## Nice to have — linked entity
 
-- [] guard against a scope map collapsing distinct raw values onto one token.
-      `capacity_scope_map.csv` sent five different installation sizes to
-      `CAP_MIN_INSTALL_SIZE` (fixed in motel-data#31). A check that flags a token
-      reached from raw values with different numbers or units, in
-      `validate_linked_entities()` or at map-merge time, would catch the next one.
-- [] `hh.validate_linked_entities()` reports 187 source links to placeholder attributes
-      (`[unregistered: ratios_in]`, `[unregistered: ratios_out]`) and 76 linked
-      entities with no source. Decide whether balancing ratios become attributes
-      or the links are dropped, and trace the sourceless records.
+- [] `hh.validate_linked_entities()` reports 201 source links to placeholder
+      attributes (93 `[unregistered: ratios_in]`, 93 `[unregistered: ratios_out]`,
+      15 `[unregistered: ALL]` on `LE_00111`–`LE_00116`; 0 sourceless linked
+      entities remain). Re-harmonise or repair those historical links in
+      `motel-data` (new runs now expand `ALL` and preserve `ratios_in`/`ratios_out`
+      cleanly).
+- [] review 7 many-to-one technology collapses in `motel-db/mapping/technology_map.csv`
+      (e.g. residential vs. utility Li-ion battery, pumped hydro vs. reservoir
+      hydro, building vs. industrial boilers/heaters, wet biomass vs. wood
+      pyrolysis, and `CH4_FuelCell_El` variants) and split/re-harmonise in `motel-data`.
 - [] restructure the DAC staging records before harmonising them.
       `unmapped_entities_dac.yaml` holds 30 attributes, 28 of them unique and
       mostly single-use narrative labels (`early_full_scale_2030_net_removal_cost`,
@@ -195,8 +209,29 @@ blocks a staging-first release.
       `hasTemporalValue` for `EventAttribute`. Only `SimpleValueAttribute`
       matches today. Affects the whole technology track, not just carrier.
 - [] check the whole workflow again, after assessment_date was change to reference_year (link to ontology!?)
+- [] map the 11 storage attributes (`ATTR_00017`–`ATTR_00027`, 202 warnings in `generator_core.py`) and 150 `EmbeddedCarbon` year-alignment gaps in `3_ontology_mapping/config/attribute_ontology_mapping.yaml`.
 
 ## DONE
+
+- [x] (2026-12-07) guard against scope maps collapsing distinct raw quantities
+      (`validate_scope_maps()` in `2_harmonise/harmonise_helpers.py`, called by
+      both `validate_linked_entities()` and `validate_linked_entity_carrier()`).
+- [x] (2026-12-07) make `tools/validate_unmapped.py --strict` withholding-aware
+      (no false warning on `not_permitted` citations whose values and
+      `source_notes` are already dropped) and warn at ingest when a live value
+      or balancing share has no covering source (`no_source`).
+- [x] (2026-12-07) add `tools/build_release.py --check-staging` and gate
+      `1_ingest/examples` in CI so example staging files can never leak
+      `not_permitted`, `unknown`, or unlinked values.
+- [x] (2026-12-07) unify `2_harmonise/harmonise.py` across technology and
+      carrier tracks, merge carrier `source_map.csv` / `carrier_map.csv` /
+      scope maps in `carrier_data_helpers.py`, and expand `ALL` / preserve
+      `ratios_in` & `ratios_out` during harmonisation and in `docs/build_data.py`.
+- [x] (2026-12-07) ship `1_ingest/examples/technology_data/output/unmapped_entity_technology_TEMPLATE.yaml`,
+      update `unmapped_carrier_data_TEMPLATE.yaml` with v0.3.0 licence fields,
+      add standalone copyright-safe `tools/export_tabular.py` (CSV export from
+      Stage 1 YAML or `motel-db`), and add `load_unmapped_data()` to
+      `4_data_explore/exploration_utils.py`.
 
 - [x] (2026-12-06) escape descriptions in `schema_human/helper_schema2human.ipynb`
       so a quote, backslash or line break no longer produces invalid YAML (#9).

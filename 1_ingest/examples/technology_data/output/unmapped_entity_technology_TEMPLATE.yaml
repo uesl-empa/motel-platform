@@ -1,0 +1,155 @@
+# TEMPLATE - structure only. Contains no data.
+#
+# Every `value:` and `share:` below is deliberately null. This file shows the
+# shape of a technology-bound staging record so you can copy it. It is not a
+# dataset and must never be cited. Fill the values from a real source, replace
+# the placeholder source block, and record that source's licence before
+# publishing anything.
+#
+# Schema: ../../../../schema/unmapped_entity_technology.yaml
+#         ../../../../schema_human/unmapped_entity_technology.yaml
+#
+# Validate what you produce:
+#   python tools/validate_unmapped.py <your-file>.yaml
+#   python tools/export_tabular.py <your-file>.yaml -o out.csv
+
+- schema_version: "0.3.0"
+  technology_name: Alkaline Electrolyser
+  technology:
+    technology_description: Alkaline water electrolysis stack and balance of plant producing hydrogen from electricity.
+    technology_type: conversion
+    technology_category: synthetic
+    technology_notes: Matches an energy conversion technology anchored to technology_name.
+    process_name: Hydrogen Production
+    process_type: conversion
+    process_category: heavy_industry
+    process_notes: Input electricity split into hydrogen output; thermal recovery omitted here.
+  scope:
+    geographic_scope: GEO_CH
+    geographic_scope_description: Switzerland
+    temporal_scope: TIME_2030
+    temporal_scope_description: 2030 projection year
+    capacity_scope: 1000 kW
+    capacity_scope_description: Reference 1 MW stack module.
+    system_boundary: Plant ready to operate
+    system_boundary_description: Equipment, installation, and essential auxiliaries. Excludes grid reinforcement and land acquisition.
+    scenario: REPLACE OR REMOVE
+    scope_notes: Provenance notes for the scope fields.
+  sources:
+    - source_name: REPLACE WITH YOUR SOURCE
+      source_description: Full citation of the source these values come from.
+      source_type: report
+      confidence_level: medium
+      assessment_method: literature
+      reference_year: 2026
+      source_locator: Table 1, p. 10
+      linked_attribute:
+        - Capital Expenditure Per Capacity
+        - Technical Efficiency
+        - Economic Lifetime
+      source_licence: REPLACE WITH PUBLISHER LICENCE (e.g. CC BY 4.0)
+      redistribution_permitted: unknown   # permitted | not_permitted | unknown (set only after checking)
+      source_notes: Optional provenance notes (withheld in public releases unless redistribution_permitted is permitted).
+  # time_index is a scalar, so a multi-period trajectory is one attribute entry per period.
+  attributes:
+    - attribute_name: Capital Expenditure Per Capacity
+      value: null   # <- fill from your source
+      time_index: "2030"
+      uncertainty_notes: Range or confidence bounds as stated by the source.
+      attribute_notes: Unit EUR/kW. Investment cost per unit of nominal electrical input capacity.
+    - attribute_name: Capital Expenditure Per Capacity
+      value: null   # <- fill from your source
+      time_index: "2050"
+      uncertainty_notes: Range or confidence bounds as stated by the source.
+      attribute_notes: Unit EUR/kW. Investment cost per unit of nominal electrical input capacity.
+    - attribute_name: Technical Efficiency
+      value: null   # <- fill from your source
+      time_index: "2030"
+      attribute_notes: Unit ratio. Lower heating value basis.
+    - attribute_name: Economic Lifetime
+      value: null   # <- fill from your source
+      attribute_notes: Unit years. Expected technical and economic operating lifetime.
+  balancing:
+    inputs:
+      - carrier_name: Grid Electricity
+        carrier_notes: Nominal electricity input carrier.
+        share: null   # <- fill from your source if quantitative ratios are given; link ratios_in on the source
+        unit: energy
+    main_input: Grid Electricity
+    outputs:
+      - carrier_name: Hydrogen
+        carrier_notes: Produced hydrogen carrier (LHV basis).
+        share: null
+        unit: energy
+    main_output: Hydrogen
+    balancing_notes: Set share to null when the source states no explicit input/output ratio.
+  metadata:
+    related_project: MOTEL
+    tags: [template, technology_data, conversion]
+    other_notes:
+      - Template record; replace before publication.
+  harmonisation_record:
+    mapping_status: to_be_mapped
+
+- schema_version: "0.3.0"
+  technology_name: Utility Li-ion Battery Storage
+  technology:
+    technology_description: Grid-scale lithium-ion battery energy storage system.
+    technology_type: storage
+    technology_category: renewable
+    process_name: Electricity Storage
+    process_type: storage
+    process_category: power
+  scope:
+    geographic_scope: GEO_GLO
+    geographic_scope_description: Global reference benchmark
+    temporal_scope: TIME_2030
+    temporal_scope_description: 2030 projection year
+    system_boundary: Plant ready to operate
+    system_boundary_description: Battery modules, inverter, and balance of plant.
+    scenario: REPLACE OR REMOVE
+  sources:
+    - source_name: REPLACE WITH YOUR SOURCE
+      source_description: Full citation of the source these values come from.
+      source_type: report
+      confidence_level: medium
+      assessment_method: literature
+      reference_year: 2026
+      linked_attribute:
+        - Capital Expenditure per Storage Capacity
+        - Charging Efficiency
+        - Discharging Efficiency
+      source_licence: REPLACE WITH PUBLISHER LICENCE (e.g. CC BY 4.0)
+      redistribution_permitted: unknown   # permitted | not_permitted | unknown (set only after checking)
+      source_notes: Optional provenance notes (withheld in public releases unless redistribution_permitted is permitted).
+  attributes:
+    - attribute_name: Capital Expenditure per Storage Capacity
+      value: null   # <- fill from your source
+      time_index: "2030"
+      attribute_notes: Unit EUR/kWh. Turnkey storage capacity cost.
+    - attribute_name: Charging Efficiency
+      value: null   # <- fill from your source
+      time_index: "2030"
+      attribute_notes: Unit ratio. One-way charging efficiency between 0 and 1.
+    - attribute_name: Discharging Efficiency
+      value: null   # <- fill from your source
+      time_index: "2030"
+      attribute_notes: Unit ratio. One-way discharging efficiency between 0 and 1.
+  balancing:
+    inputs:
+      - carrier_name: Grid Electricity
+        share: null
+        unit: energy
+    main_input: Grid Electricity
+    outputs:
+      - carrier_name: Grid Electricity
+        share: null
+        unit: energy
+    main_output: Grid Electricity
+  metadata:
+    related_project: MOTEL
+    tags: [template, technology_data, storage]
+    other_notes:
+      - Template record; replace before publication.
+  harmonisation_record:
+    mapping_status: to_be_mapped

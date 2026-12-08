@@ -274,7 +274,7 @@ def validate_file(path: Path, schemas: dict, forced: str | None) -> list[Finding
 
 def check_source_licensing(record, source, index, findings):
     """
-    Warn when a source has no redistribution decision recorded.
+    Warn when a source has no redistribution decision recorded or still covers live restricted data.
 
     MOTEL republishes values extracted from third-party sources under the
     repository data licence, which is only defensible where the source permits
@@ -282,13 +282,41 @@ def check_source_licensing(record, source, index, findings):
     source afterwards, so an unrecorded one is surfaced here rather than left to
     a later review. It is a warning, not an error: run with --strict to gate on
     it once the existing sources have been cleared.
+
+    When a source is marked ``not_permitted`` and its values, balancing shares,
+    and ``source_notes`` have already been withheld (leaving only the citation),
+    no warning is emitted so ``--strict`` can pass on public releases.
     """
+    live_attrs = {
+        str(attr.get("attribute_name")).strip()
+        for attr in (record.get("attributes") or [])
+        if isinstance(attr, dict)
+        and not is_empty(attr.get("value"))
+        and str(attr.get("attribute_name") or "").strip()
+    }
+    balancing = record.get("balancing") or {}
+    live_balancing = set()
+    if isinstance(balancing, dict):
+        for direction, token in (("inputs", "ratios_in"), ("outputs", "ratios_out")):
+            flows = balancing.get(direction) or []
+            if any(isinstance(flow, dict) and flow.get("share") is not None for flow in flows):
+                live_balancing.add(token)
+    live_tokens = live_attrs | live_balancing
+
+    all_linked: set[str] = set()
     for position, entry in enumerate(record.get("sources") or []):
         if not isinstance(entry, dict):
             continue
         path = f"sources[{position}]"
         name = entry.get("source_name") or "?"
         permitted = (entry.get("redistribution_permitted") or "").strip()
+        links = {
+            str(link).strip()
+            for link in (entry.get("linked_attribute") or [])
+            if not is_empty(link)
+        }
+        all_linked.update(links)
+
         if not permitted or permitted == "unknown":
             findings.append(Finding(
                 "warning", source, index, f"{path}.redistribution_permitted",
@@ -296,16 +324,40 @@ def check_source_licensing(record, source, index, findings):
                 "republishing its values",
             ))
         elif permitted == "not_permitted":
-            findings.append(Finding(
-                "warning", source, index, f"{path}.redistribution_permitted",
-                f"{name!r}: marked not_permitted — keep the citation, drop the values "
-                "before publishing",
-            ))
+            has_live_notes = not is_empty(entry.get("source_notes"))
+            covers_live_data = ("ALL" in links and bool(live_tokens)) or bool(links & live_tokens)
+            if has_live_notes or covers_live_data:
+                findings.append(Finding(
+                    "warning", source, index, f"{path}.redistribution_permitted",
+                    f"{name!r}: marked not_permitted — keep the citation, drop the values "
+                    "before publishing",
+                ))
         if not (entry.get("source_licence") or "").strip():
             findings.append(Finding(
                 "warning", source, index, f"{path}.source_licence",
                 f"{name!r}: no licence recorded",
             ))
+
+    if "ALL" not in all_linked:
+        for pos, attr in enumerate(record.get("attributes") or []):
+            if not isinstance(attr, dict) or is_empty(attr.get("value")):
+                continue
+            attr_name = str(attr.get("attribute_name") or "").strip()
+            if attr_name and attr_name not in all_linked:
+                findings.append(Finding(
+                    "warning", source, index, f"attributes[{pos}].attribute_name",
+                    f"{attr_name!r}: value is not linked to any source in "
+                    "sources[].linked_attribute (or 'ALL'); tools/build_release.py "
+                    "will withhold it as no_source",
+                ))
+        for direction, token in (("inputs", "ratios_in"), ("outputs", "ratios_out")):
+            if token in live_balancing and token not in all_linked:
+                findings.append(Finding(
+                    "warning", source, index, f"balancing.{direction}",
+                    f"non-null share is not linked to any source via {token!r} (or 'ALL') "
+                    "in sources[].linked_attribute; tools/build_release.py will "
+                    "withhold it as no_source",
+                ))
 
 
 def collect_files(targets: list[str]) -> list[Path]:

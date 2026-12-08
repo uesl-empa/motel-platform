@@ -350,6 +350,7 @@ UNMAPPED_STATUS_MAPPED = "mapped"
 # an earlier run and its mapping-table entry was reused without calling the LLM.
 ENTITY_STATUSES = ("known", "exact", "llm", "created")
 VOCABULARY_STATUSES = ("known", "existing", "created")
+BALANCING_PSEUDO_ATTRIBUTES = ("ratios_in", "ratios_out")
 
 # Token prefixes used when a scope value has to be created without the LLM.
 SCOPE_TOKEN_PREFIX = {
@@ -2103,6 +2104,39 @@ def build_and_save_linked_entities(
         technology = entity.get("technology", {})
         scope = entity.get("scope", {})
         technology_name = entity.get("technology_name")
+        balancing_inputs = [
+            {
+                "carrier_id": resolved_ids["carrier"].get(x["carrier_name"], ""),
+                "share": x.get("share"),
+                "unit": x.get("unit"),
+            }
+            for x in entity.get("balancing", {}).get("inputs", [])
+            if x.get("carrier_name")
+        ]
+        balancing_outputs = [
+            {
+                "carrier_id": resolved_ids["carrier"].get(x["carrier_name"], ""),
+                "share": x.get("share"),
+                "unit": x.get("unit"),
+            }
+            for x in entity.get("balancing", {}).get("outputs", [])
+            if x.get("carrier_name")
+        ]
+        record_values = [
+            {
+                "attribute_id": attr_ids.get(attr["attribute_name"], ""),
+                "attribute_name": attr_names.get(attr["attribute_name"], attr["attribute_name"]),
+                "value": attr.get("value"),
+                "time_index": attr.get("time_index"),
+            }
+            for attr in entity.get("attributes", [])
+            if attr.get("attribute_name")
+        ]
+        value_attribute_ids = [
+            entry["attribute_id"] for entry in record_values if entry.get("attribute_id")
+        ]
+        has_input_shares = any(x.get("share") is not None for x in balancing_inputs)
+        has_output_shares = any(x.get("share") is not None for x in balancing_outputs)
         linked_entities.append({
             "linked_entity_id": f"LE_{next_linked_number + i:05d}",
             "tech_id": resolved_ids["technology"].get(technology_name, ""),
@@ -2120,46 +2154,24 @@ def build_and_save_linked_entities(
                 "scenario": scope.get("scenario", ""),
             },
             "balancing": {
-                "inputs": [
-                    {
-                        "carrier_id": resolved_ids["carrier"].get(x["carrier_name"], ""),
-                        "share": x.get("share"),
-                        "unit": x.get("unit"),
-                    }
-                    for x in entity.get("balancing", {}).get("inputs", [])
-                    if x.get("carrier_name")
-                ],
-                "outputs": [
-                    {
-                        "carrier_id": resolved_ids["carrier"].get(x["carrier_name"], ""),
-                        "share": x.get("share"),
-                        "unit": x.get("unit"),
-                    }
-                    for x in entity.get("balancing", {}).get("outputs", [])
-                    if x.get("carrier_name")
-                ],
+                "inputs": balancing_inputs,
+                "outputs": balancing_outputs,
             },
             "sources": [
                 {
                     "source_id": resolved_ids["source"].get(source["source_name"], ""),
-                    "linked_attributes": [
-                        attr_ids.get(attribute_name) or f"[unregistered: {attribute_name}]"
-                        for attribute_name in source.get("linked_attribute", [])
-                    ],
+                    "linked_attributes": _expand_source_linked_attributes(
+                        source.get("linked_attribute", []),
+                        attr_ids,
+                        value_attribute_ids,
+                        has_input_shares=has_input_shares,
+                        has_output_shares=has_output_shares,
+                    ),
                 }
                 for source in entity.get("sources", [])
                 if source.get("source_name")
             ],
-            "values": [
-                {
-                    "attribute_id": attr_ids.get(attr["attribute_name"], ""),
-                    "attribute_name": attr_names.get(attr["attribute_name"], attr["attribute_name"]),
-                    "value": attr.get("value"),
-                    "time_index": attr.get("time_index"),
-                }
-                for attr in entity.get("attributes", [])
-                if attr.get("attribute_name")
-            ],
+            "values": record_values,
             "date_created": today,
         })
 
@@ -2434,8 +2446,107 @@ def generate_audit(ue, attr_ids, indices=None, source_indices=None, linked_entit
     return report
 
 # ---------------------------------------------------------------------------
-# Validation
+# Validation & provenance helpers
 # ---------------------------------------------------------------------------
+def _expand_source_linked_attributes(
+    raw_links,
+    attr_ids,
+    value_attribute_ids,
+    has_input_shares=False,
+    has_output_shares=False,
+):
+    """
+    Resolve staged ``sources[].linked_attribute`` entries to canonical IDs.
+
+    Expands ``"ALL"`` to the record's resolved value ``attribute_id``s (plus
+    ``ratios_in`` / ``ratios_out`` when non-null balancing shares are present)
+    and keeps balancing pseudo-attributes as plain tokens rather than tagging
+    them ``[unregistered: ...]``.
+    """
+    expanded = []
+    seen = set()
+
+    def add(token):
+        if token and token not in seen:
+            expanded.append(token)
+            seen.add(token)
+
+    for raw_name in raw_links or []:
+        name = str(raw_name or "").strip()
+        if not name:
+            continue
+        if name == "ALL":
+            any_added = False
+            for aid in value_attribute_ids:
+                add(aid)
+                any_added = True
+            if has_input_shares:
+                add("ratios_in")
+                any_added = True
+            if has_output_shares:
+                add("ratios_out")
+                any_added = True
+            if not any_added:
+                add("ALL")
+        elif name in BALANCING_PSEUDO_ATTRIBUTES:
+            add(name)
+        else:
+            add(attr_ids.get(name) or f"[unregistered: {name}]")
+
+    return expanded
+
+
+def _scope_quantity_signature(raw_value):
+    """
+    Extract a canonical (number, unit) signature from a raw scope string, or None.
+
+    Used by ``validate_scope_maps`` to flag tokens that silently collapse
+    distinct installation sizes, periods, or consumption bands.
+    """
+    text = str(raw_value or "").strip()
+    if not text:
+        return None
+    text = re.sub(r"^(?:GEO|TIME|CAP|BOUND)_", "", text, flags=re.IGNORECASE)
+    text = text.replace("_", " ").replace(",", "")
+    matches = re.findall(r"(\d+(?:\.\d+)?)\s*([a-zA-Z%/][a-zA-Z0-9_%/.-]*)?", text)
+    if not matches:
+        return None
+    return tuple((float(num), (unit or "").strip().lower()) for num, unit in matches)
+
+
+def validate_scope_maps(mapping_dir=MAPPING_DIR):
+    """
+    Flag scope tokens reached from raw values with conflicting numbers or units.
+
+    Catches mapping collisions such as sending both ``5 kW`` and ``1000 kW``
+    to ``CAP_MIN_INSTALL_SIZE``.
+    """
+    mapping_dir = Path(mapping_dir)
+    problems = []
+    for scope_type in SCOPE_CONFIG:
+        map_path = mapping_dir / f"{scope_type}_map.csv"
+        by_token = {}
+        for row in load_mapping_rows(map_path):
+            raw = (row.get("original_value") or "").strip()
+            token = (row.get("scope_token") or "").strip()
+            if raw and token:
+                by_token.setdefault(token, []).append(raw)
+        for token, raw_values in sorted(by_token.items()):
+            if len(raw_values) < 2:
+                continue
+            by_sig = {}
+            for raw in raw_values:
+                sig = _scope_quantity_signature(raw)
+                if sig is not None:
+                    by_sig.setdefault(sig, raw)
+            if len(by_sig) > 1:
+                problems.append(
+                    f"{map_path.name}: token {token!r} collapses raw values with "
+                    f"distinct quantities: {list(by_sig.values())}"
+                )
+    return problems
+
+
 def validate_linked_entities(linked_entity_path=LE_PATH, linked_entity_ids=None):
     """
     Check saved linked entities for missing required fields and broken foreign keys.
@@ -2498,7 +2609,11 @@ def validate_linked_entities(linked_entity_path=LE_PATH, linked_entity_ids=None)
             if source_id not in registry_ids["source"]:
                 problems.append(f"{record_id}: unknown source_id {source_id!r}")
             for attribute_id in source.get("linked_attributes", []) or []:
-                if attribute_id not in attribute_ids:
+                if (
+                    attribute_id != "ALL"
+                    and attribute_id not in attribute_ids
+                    and attribute_id not in BALANCING_PSEUDO_ATTRIBUTES
+                ):
                     problems.append(
                         f"{record_id}: source {source_id} links unknown attribute {attribute_id!r}"
                     )
@@ -2520,6 +2635,9 @@ def validate_linked_entities(linked_entity_path=LE_PATH, linked_entity_ids=None)
                 carrier_id = flow.get("carrier_id", "")
                 if carrier_id not in registry_ids["carrier"]:
                     problems.append(f"{record_id}: {role} carrier_id {carrier_id!r} is unknown")
+
+    inferred_mapping_dir = le_path.parent.parent / "mapping"
+    problems.extend(validate_scope_maps(inferred_mapping_dir if inferred_mapping_dir.is_dir() else MAPPING_DIR))
 
     return problems
 

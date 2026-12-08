@@ -41,28 +41,33 @@ import harmonise_helpers as hh
 from harmonise_helpers import (
     ATTR_PATH,
     DB_DIR,
+    ENTITY_CONFIG,
+    ENTITY_STATUSES,
     HARMONISATION_VERSION,
     LEC_PATH,
     MAPPING_DIR,
     SCHEMA_DIR,
     SCOPE_CONFIG,
-    _ensure_attr_exact,
-    _ensure_scope_exact,
+    VOCABULARY_STATUSES,
+    _DATA_FORMAT_BY_VALUE_TYPE,
+    _expand_source_linked_attributes,
     _has_value,
     _infer_value_type,
-    _resolve_entity_exact,
     ensure_attr,
     ensure_scope,
     get_scope_description_context,
     get_scope_note_context,
     get_scope_value,
     load_all_schemas,
+    load_known_aliases,
+    load_mapping_rows,
     load_pending_unmapped,
     load_registry,
     log_harmonisation_event,
     mark_unmapped_entities_mapped,
     merge_mapping_file,
     resolve_entity,
+    validate_scope_maps,
 )
 
 # ---------------------------------------------------------------------------
@@ -189,7 +194,9 @@ def resolve_carrier_data_entities_step(
     """
     step_started = time.perf_counter()
     registries = {et: load_registry(et) for et in CARRIER_DATA_ENTITY_TYPES}
+    aliases = {et: load_known_aliases(et) for et in CARRIER_DATA_ENTITY_TYPES}
     resolved_ids = {et: {} for et in CARRIER_DATA_ENTITY_TYPES}
+    resolved_names = {et: {} for et in CARRIER_DATA_ENTITY_TYPES}
     resolution_status = {et: {} for et in CARRIER_DATA_ENTITY_TYPES}
     counts_by_type = {}
     MAPPING_DIR.mkdir(parents=True, exist_ok=True)
@@ -198,27 +205,52 @@ def resolve_carrier_data_entities_step(
         entity_candidates = candidates.get(entity_type, {})
         print(f"\nResolving {entity_type} ({len(entity_candidates)} unique values)...")
         registry = registries[entity_type]
-        counts = {"exact": 0, "llm": 0, "created": 0}
+        cfg = ENTITY_CONFIG[entity_type]
+        id_field, name_field = cfg["id_field"], cfg["name_field"]
+        counts = {status: 0 for status in ENTITY_STATUSES}
 
         for name, candidate in entity_candidates.items():
-            if use_llm:
-                resolved_id, status = resolve_entity(
-                    entity_type, candidate, registry, all_schemas
-                )
-            else:
-                resolved_id, status = _resolve_entity_exact(
-                    entity_type, candidate, registry
-                )
+            resolved_id, status = resolve_entity(
+                entity_type,
+                candidate,
+                registry,
+                all_schemas,
+                use_llm=use_llm,
+                aliases=aliases[entity_type],
+            )
+            resolved_row = next(
+                (row for row in registry if row.get(id_field) == resolved_id),
+                {},
+            )
             resolved_ids[entity_type][name] = resolved_id
+            resolved_names[entity_type][name] = resolved_row.get(name_field, "")
             resolution_status[entity_type][name] = status
             counts[status] += 1
             marker = "+" if status == "created" else "="
             print(f"  {marker} {entity_type}: {name!r} -> {resolved_id}  [{status}]")
 
+        mapping_path = MAPPING_DIR / f"{entity_type}_map.csv"
+        merge_mapping_file(
+            mapping_path,
+            ["original_name", name_field, id_field, "status"],
+            [
+                {
+                    "original_name": original_name,
+                    name_field: resolved_names[entity_type][original_name],
+                    id_field: rid,
+                    "status": resolution_status[entity_type][original_name],
+                }
+                for original_name, rid in resolved_ids[entity_type].items()
+                if resolution_status[entity_type][original_name] != "known"
+            ],
+            key="original_name",
+        )
+
         counts_by_type[entity_type] = counts
         print(
             f"{entity_type} — total: {sum(counts.values())}  |  "
-            f"exact: {counts['exact']}  |  llm: {counts['llm']}  |  created: {counts['created']}"
+            f"known: {counts['known']}  |  exact: {counts['exact']}  |  "
+            f"llm: {counts['llm']}  |  created: {counts['created']}"
         )
 
     if harmonisation_log:
@@ -268,9 +300,14 @@ def resolve_carrier_data_vocabulary_step(
                     attr_registry[row["attribute_name"]] = row["attribute_id"]
 
     attr_ids, attr_names, attr_status, attr_units = {}, {}, {}, {}
-    scope_ids = {}
-    attr_counts = {"existing": 0, "created": 0}
-    scope_counts = {"existing": 0, "created": 0}
+    scope_ids, scope_status = {}, {}
+    attr_counts = {status: 0 for status in VOCABULARY_STATUSES}
+    scope_counts = {status: 0 for status in VOCABULARY_STATUSES}
+
+    attr_aliases = load_known_aliases("attribute")
+    for row in load_mapping_rows(MAPPING_DIR / CARRIER_DATA_ATTRIBUTE_MAP_FILE):
+        if row.get("original_name") and row.get("attribute_id"):
+            attr_aliases.setdefault(row["original_name"], row["attribute_id"])
 
     unique_attributes = []
     seen_attribute_names = set()
@@ -285,18 +322,16 @@ def resolve_carrier_data_vocabulary_step(
     for index, (name, attribute) in enumerate(unique_attributes, start=1):
         notes = attribute.get("attribute_notes") or attribute.get("notes", "")
         print(f"  [{index}/{len(unique_attributes)}] resolving attribute: {name!r}")
-        if use_llm:
-            attribute_id, canonical_name, status = ensure_attr(
-                name,
-                registry=attr_registry,
-                notes=notes,
-                attr_schema=attr_schema,
-                applies_to="carrier",
-            )
-        else:
-            attribute_id, canonical_name, status = _ensure_attr_exact(
-                name, registry=attr_registry, notes=notes, applies_to="carrier"
-            )
+        attribute_id, canonical_name, status = ensure_attr(
+            name,
+            registry=attr_registry,
+            notes=notes,
+            attr_schema=attr_schema,
+            applies_to="carrier",
+            use_llm=use_llm,
+            aliases=attr_aliases,
+            data_format=_DATA_FORMAT_BY_VALUE_TYPE[_infer_value_type(attribute.get("value"))],
+        )
         attr_ids[name] = attribute_id
         attr_names[name] = canonical_name
         attr_status[name] = status
@@ -319,36 +354,32 @@ def resolve_carrier_data_vocabulary_step(
                 unique_scopes.append(key)
                 seen_scope_keys.add(key)
 
+    scope_aliases = {scope_type: load_known_aliases(scope_type) for scope_type in SCOPE_CONFIG}
     print(f"Resolving scope tokens ({len(unique_scopes)} unique values)...")
     for index, (scope_type, value, description, context) in enumerate(unique_scopes, start=1):
         print(f"  [{index}/{len(unique_scopes)}] resolving {scope_type}: {value!r}")
-        if use_llm:
-            token, status = ensure_scope(
-                scope_type,
-                value,
-                scope_schema=all_schemas.get(f"{scope_type}.yaml", {}),
-                description_seed=description,
-                extra_context=context,
-            )
-        else:
-            token, status = _ensure_scope_exact(
-                scope_type,
-                value,
-                description_seed=description,
-                extra_context=context,
-            )
+        token, status = ensure_scope(
+            scope_type,
+            value,
+            scope_schema=all_schemas.get(f"{scope_type}.yaml", {}),
+            description_seed=description,
+            extra_context=context,
+            use_llm=use_llm,
+            aliases=scope_aliases[scope_type],
+        )
         scope_ids[(scope_type, value)] = token
+        scope_status[(scope_type, value)] = status
         if status:
             scope_counts[status] += 1
             if status == "created":
                 print(f"  + {scope_type}: {value!r} -> {token!r}")
 
     print(
-        f"Attributes   — total: {sum(attr_counts.values())}  |  "
+        f"Attributes   — total: {sum(attr_counts.values())}  |  known: {attr_counts['known']}  |  "
         f"existing: {attr_counts['existing']}  |  created: {attr_counts['created']}"
     )
     print(
-        f"Scope tokens — total: {sum(scope_counts.values())}  |  "
+        f"Scope tokens — total: {sum(scope_counts.values())}  |  known: {scope_counts['known']}  |  "
         f"existing: {scope_counts['existing']}  |  created: {scope_counts['created']}"
     )
 
@@ -370,6 +401,7 @@ def resolve_carrier_data_vocabulary_step(
         "attr_status": attr_status,
         "attr_units": attr_units,
         "scope_ids": scope_ids,
+        "scope_status": scope_status,
         "attr_counts": attr_counts,
         "scope_counts": scope_counts,
     }
@@ -460,6 +492,9 @@ def build_and_save_linked_entity_carrier(
                 entry["note"] = attribute["attribute_notes"]
             values.append(entry)
 
+        value_attribute_ids = [
+            entry["attribute_id"] for entry in values if entry.get("attribute_id")
+        ]
         linked_entity_carrier.append({
             CARRIER_DATA_ID_FIELD: f"{LEC_PREFIX}_{next_number + offset:05d}",
             "version": {
@@ -479,10 +514,11 @@ def build_and_save_linked_entity_carrier(
             "sources": [
                 {
                     "source_id": resolved_ids.get("source", {}).get(source["source_name"], ""),
-                    "linked_attributes": [
-                        attr_ids.get(attribute_name) or f"[unregistered: {attribute_name}]"
-                        for attribute_name in source.get("linked_attribute", [])
-                    ],
+                    "linked_attributes": _expand_source_linked_attributes(
+                        source.get("linked_attribute", []),
+                        attr_ids,
+                        value_attribute_ids,
+                    ),
                 }
                 for source in record.get("sources", []) or []
                 if source.get("source_name")
@@ -546,6 +582,8 @@ def save_carrier_data_mapping_files_step(
     attr_ids,
     attr_names,
     attr_status,
+    scope_ids=None,
+    scope_status=None,
     harmonisation_log=None,
 ):
     """
@@ -599,10 +637,29 @@ def save_carrier_data_mapping_files_step(
                 "status": attr_status.get(name, "created"),
             }
             for name, attribute_id in attr_ids.items()
+            if attr_status.get(name) != "known"
         ],
         key="original_name",
     )
     print(f"Entity lookup map: {CARRIER_DATA_ATTRIBUTE_MAP_FILE}  ({total} rows)")
+
+    scope_ids = scope_ids or {}
+    scope_status = scope_status or {}
+    for scope_type in SCOPE_CONFIG:
+        path = MAPPING_DIR / f"{scope_type}_map.csv"
+        scope_rows = [
+            {
+                "original_value": value,
+                "scope_token": token,
+                "status": scope_status.get((st, value)) or "created",
+            }
+            for (st, value), token in scope_ids.items()
+            if st == scope_type and token and scope_status.get((st, value)) != "known"
+        ]
+        total = merge_mapping_file(
+            path, ["original_value", "scope_token", "status"], scope_rows, key="original_value"
+        )
+        print(f"Entity lookup map: {scope_type}_map.csv  ({total} rows)")
 
     if harmonisation_log:
         log_harmonisation_event(
@@ -701,6 +758,8 @@ def run_carrier_data_harmonisation(
         vocabulary_result["attr_ids"],
         vocabulary_result["attr_names"],
         vocabulary_result["attr_status"],
+        scope_ids=vocabulary_result["scope_ids"],
+        scope_status=vocabulary_result["scope_status"],
         harmonisation_log=harmonisation_log,
     )
 
@@ -762,8 +821,8 @@ def validate_linked_entity_carrier(
     source_ids = load_ids(database_dir / "secondary" / "source.csv", "source_id")
     attribute_ids = load_ids(database_dir / "controlled_vocabulary" / "attribute.csv", "attribute_id")
     scope_tokens = {
-        scope_type: load_ids(Path(path), scope_type)
-        for scope_type, path in SCOPE_CONFIG.items()
+        scope_type: load_ids(database_dir / "controlled_vocabulary" / f"{scope_type}.csv", scope_type)
+        for scope_type in SCOPE_CONFIG
     }
 
     problems = []
@@ -793,7 +852,7 @@ def validate_linked_entity_carrier(
             if source_ids and source_id not in source_ids:
                 problems.append(f"{record_id}: unknown source_id {source_id!r}")
             for attribute_id in source.get("linked_attributes", []) or []:
-                if attribute_ids and attribute_id not in attribute_ids:
+                if attribute_ids and attribute_id != "ALL" and attribute_id not in attribute_ids:
                     problems.append(
                         f"{record_id}: source {source_id} links unknown attribute {attribute_id!r}"
                     )
@@ -819,5 +878,7 @@ def validate_linked_entity_carrier(
                     f"{record_id}: attribute {attribute_id} packs a series into one value; "
                     "split it into one entry per period"
                 )
+
+    problems.extend(validate_scope_maps(database_dir / "mapping"))
 
     return problems

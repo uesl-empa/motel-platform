@@ -537,3 +537,41 @@ def prepare_carrier_data_analysis(carrier_data_df, carrier_query=None, data_cate
         "matched_carrier_data": matched,
         "carrier_data_summary": summarize_carrier_data(matched),
     }
+
+
+def load_unmapped_data(paths, include_restricted=False, db_dir=None):
+    """
+    Load Stage 1 staging YAML files/folders into a tidy pandas DataFrame.
+
+    Works on both technology-bound and carrier-bound staging files before Step 2
+    harmonisation, parses ``Unit <token>`` from ``attribute_notes``, and
+    enforces MOTEL's redistribution check (only values backed exclusively by
+    ``permitted`` sources are returned unless ``include_restricted=True``).
+    """
+    from pathlib import Path
+    import sys
+
+    tools_dir = Path(__file__).resolve().parents[1] / "tools"
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
+    import export_tabular  # noqa: E402
+
+    if isinstance(paths, (str, Path)):
+        target_paths = [Path(paths)]
+    else:
+        target_paths = [Path(p) for p in paths]
+
+    rows, _ = export_tabular.export_paths(
+        target_paths,
+        db=Path(db_dir) if db_dir else None,
+        stage="staged",
+        include_restricted=include_restricted,
+    )
+    df = pd.DataFrame(rows, columns=export_tabular.COLUMNS)
+    if df.empty:
+        df["year"] = pd.Series(dtype="Int64")
+        return df
+
+    period = df["time_index"].where(df["time_index"].astype(str).str.strip() != "", df["temporal_scope"])
+    df["year"] = period.map(extract_year)
+    return df

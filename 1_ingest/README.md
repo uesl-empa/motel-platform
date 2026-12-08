@@ -15,7 +15,11 @@ This folder is Step 1 of the MOTEL workflow. It converts raw source data into th
 |-- ingestion_guide.md          contract and decision rules for writing records
 |-- 1_data_ingestion.ipynb      generic Step 1 notebook and schema walkthrough
 |-- README.md                   folder guide
-`-- examples/
+`--` examples/
+    |-- technology_data/        technology-bound staging template (conversion & storage)
+    |   |-- README.md           technology template guide
+    |   `-- output/
+    |       `-- unmapped_entity_technology_TEMPLATE.yaml
     |-- carrier_data/           carrier-bound staging example (prices, intensities)
     |   |-- README.md           carrier data ingestion guide
     |   `-- output/
@@ -90,8 +94,19 @@ source. Neither field is ever filled by the LLM — a guessed licence looks exac
 like a checked one.
 
 Where a source does not permit redistribution, keep the citation and drop the
-values. `--strict` turns unrecorded terms into a failure, so it can be switched on
-as a release gate once the existing sources are cleared.
+values. `--strict` turns unrecorded or unwithheld restricted terms into a
+failure, so it works as a release gate. To verify that a staging file is safe
+to commit publicly, also run:
+
+```bash
+python ../tools/build_release.py --db ../motel-db --check-staging <your-file>.yaml
+```
+
+And to export cleared values straight to a flat CSV without running Step 2:
+
+```bash
+python ../tools/export_tabular.py <your-file>.yaml -o out.csv
+```
 
 ## Step Boundary
 

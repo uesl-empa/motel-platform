@@ -63,6 +63,9 @@ jobs:
         # sources; the full database belongs in the private motel-data repository.
         run: python tools/build_release.py --check motel-db
 
+      - name: Check that example staging files leak no restricted values
+        run: python tools/build_release.py --db motel-db --check-staging 1_ingest/examples
+
       - name: Smoke-test Step 2 harmonisation without an LLM
         # Harmonises any pending staging records into this throwaway checkout
         # and fails if a created linked entity has a broken reference.
