@@ -28,13 +28,16 @@ it carries is already a release.
 The rule
 --------
 A value is released only when at least one source is linked to it and every
-source linked to it is marked ``permitted``. Everything else is withheld, for
-one of three reasons:
+source linked to it is marked ``permitted``, and it is not a placeholder.
+Everything else is withheld, for one of four reasons:
 
 - ``not_permitted``: a linked source does not allow redistribution
 - ``unknown``: a linked source has no decision recorded yet
 - ``no_source``: no source is linked to the value, so nobody can say whether it
   may be redistributed. Linking a cleared source to it at ingest releases it.
+- ``placeholder``: a ``0`` in an attribute where the source uses 0 for "not
+  given" (PLACEHOLDER_ATTRIBUTES: one-time CAPEX and OPEX). A reader would take
+  it for a real cost of zero. Any other value of these attributes is released.
 
 A source covers a value when its linked attributes name the value's attribute
 or ``ALL``; ``ratios_in`` and ``ratios_out`` cover the balancing shares.
@@ -106,7 +109,9 @@ MARKER = ".motel-release"
 
 PERMITTED = "permitted"
 ALL = "ALL"
-REASONS = ("no_source", "not_permitted", "unknown")
+REASONS = ("no_source", "not_permitted", "unknown", "placeholder")
+# Attributes, by staging name, in which a source writes 0 for "not given".
+PLACEHOLDER_ATTRIBUTES = ("capex_one_time", "opex_one_time")
 # Pseudo-attributes that link a source to the balancing shares.
 BALANCING_LINKS = {"inputs": "ratios_in", "outputs": "ratios_out"}
 STRICTNESS = {PERMITTED: 0, "unknown": 1, "not_permitted": 2}
@@ -132,6 +137,13 @@ def verdict(statuses: list[str]) -> str | None:
     if all(status == PERMITTED for status in statuses):
         return None
     return "not_permitted" if "not_permitted" in statuses else "unknown"
+
+
+def is_zero(value) -> bool:
+    try:
+        return float(value) == 0
+    except (TypeError, ValueError):
+        return False
 
 
 def link_token(link) -> str:
@@ -177,6 +189,12 @@ class Registry:
             row["original_name"].strip(): row["source_id"].strip()
             for row in read_csv(db / "mapping" / "source_map.csv")
             if (row.get("original_name") or "").strip() and (row.get("source_id") or "").strip()
+        }
+        # The placeholder attributes as staging names them and as linked records do.
+        self.placeholders = set(PLACEHOLDER_ATTRIBUTES) | {
+            row["attribute_id"].strip()
+            for row in read_csv(db / "mapping" / "attribute_map.csv")
+            if (row.get("original_name") or "").strip() in PLACEHOLDER_ATTRIBUTES
         }
         # Sources of each canonical linked record, by record ID.
         self.canonical = {}
@@ -232,9 +250,10 @@ class Registry:
 
 
 def filter_record(record: dict, sources: list, value_field: str, key_field: str,
-                  where: dict, withheld: list) -> int:
+                  where: dict, withheld: list, placeholders: set) -> int:
     """
-    Withhold every value of one record that its sources do not clear.
+    Withhold every value of one record that its sources do not clear, and every
+    placeholder.
 
     Removes withheld entries from ``value_field``, nulls withheld balancing
     shares, appends one row per withheld item to ``withheld``, and returns the
@@ -257,8 +276,11 @@ def filter_record(record: dict, sources: list, value_field: str, key_field: str,
     for entry in record.get(value_field) or []:
         if not isinstance(entry, dict):
             continue
-        cover = covering(link_token(entry.get(key_field)))
+        token = link_token(entry.get(key_field))
+        cover = covering(token)
         reason = verdict([decision for _, decision in cover])
+        if reason is None and token in placeholders and is_zero(entry.get("value")):
+            reason = "placeholder"
         if reason is None:
             released.append(entry)
         else:
@@ -298,7 +320,7 @@ def filter_file(path: Path, kind: str, relative: str, registry: Registry,
                              if isinstance(a, dict)}
             before = names()
             released += filter_record(record, sources, "attributes", "attribute_name",
-                                      where, withheld)
+                                      where, withheld, registry.placeholders)
             entries = [entry for entry in record.get("sources") or [] if isinstance(entry, dict)]
             # Keep the record consistent: a source no longer links an attribute
             # that the release removed from the record.
@@ -318,7 +340,8 @@ def filter_file(path: Path, kind: str, relative: str, registry: Registry,
                        else registry.linked_sources(record))
             where = {"file": relative, "record": record_id(record),
                      "subject": record.get("tech_id") or record.get("carrier_id")}
-            released += filter_record(record, sources, "values", "attribute_id", where, withheld)
+            released += filter_record(record, sources, "values", "attribute_id", where, withheld,
+                                      registry.placeholders)
     return records, released
 
 
@@ -422,7 +445,8 @@ def write_summary(path: Path, version: str, rows: list[tuple], notes: int) -> No
         "",
         "Withheld because: `no_source`, no source is linked to the value; "
         "`not_permitted`, a linked source does not allow redistribution; `unknown`, "
-        "a linked source has no decision recorded yet. The same value appears in the "
+        "a linked source has no decision recorded yet; `placeholder`, the source writes "
+        "0 for a one-time CAPEX or OPEX it does not give. The same value appears in the "
         "staging file and in each linked file, so the rows below do not add up.",
         "",
         f"The free-text notes of sources that are not permitted are withheld too "
@@ -570,7 +594,8 @@ def check(db: Path) -> int:
         print(f"\n{db} is not a release: {len(withheld)} withheld entries, counted per "
               "file. Publish the output of tools/build_release.py, not the full database.")
         return 1
-    print(f"\n{db} is a release: every value is backed by permitted sources only.")
+    print(f"\n{db} is a release: every value is backed by permitted sources only, "
+          "and no placeholder is published.")
     return 0
 
 

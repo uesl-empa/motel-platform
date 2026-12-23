@@ -195,7 +195,7 @@
     return el(
       "p",
       { className: "release-note" },
-      `This is MOTEL's public release. ${countFormat.format(withheld.values)} values are withheld because a source behind them does not permit redistribution, its licence has not been cleared yet, or no source is recorded for them. Records and source citations are kept, so a withheld value can be looked up in its source. `,
+      `This is MOTEL's public release. ${countFormat.format(withheld.values)} values are withheld because a source behind them does not permit redistribution, its licence has not been cleared yet, no source is recorded for them, or the source gives only a placeholder (a one-time CAPEX or OPEX of 0). Records and source citations are kept, so a withheld value can be looked up in its source. `,
       el("a", { href: "data/withheld-values.csv", download: "" }, "List of withheld values (CSV)"),
       "."
     );

@@ -183,7 +183,8 @@ python tools/build_release.py            # writes dist/motel-db/
 
 A value is released only when at least one source is linked to it and every
 linked source is marked `permitted`. Values from `not_permitted` or `unknown`
-sources, and values with no source linked at all, are removed; records, scopes,
+sources, values with no source linked at all, and placeholders (a one-time CAPEX
+or OPEX of `0`, which reFuel writes for "not given") are removed; records, scopes,
 carriers, and every source citation stay, so a withheld value can be looked up
 in its source. The free-text notes of a source that is not `permitted` are
 withheld too, because notes tend to restate the source's numbers. `dist/motel-db/WITHHELD.csv` lists each withheld value (without
