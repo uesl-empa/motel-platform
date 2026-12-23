@@ -37,8 +37,12 @@ your Claude subscription and needs no API key. The Claude API needs
 ``ANTHROPIC_API_KEY``; the local model needs a running Ollama server. See
 ``llm_client.py`` for the provider and model settings.
 
-Exit status is 1 when staging validation fails or a created record has a
-broken reference, 0 otherwise.
+Results go to ``motel-db/`` in this repository, or to ``$MOTEL_DATA/motel-db``
+when MOTEL_DATA is set. A staging file that lies in another motel-db than that is
+refused.
+
+Exit status is 1 when a staging file is refused, staging validation fails, or a
+created record has a broken reference, 0 otherwise.
 """
 
 import argparse
@@ -66,6 +70,25 @@ def collect_staging_files(targets):
         else:
             raise SystemExit(f"No such file or directory: {target}")
     return files
+
+
+def check_target(files):
+    """
+    Stop when a staging file belongs to another motel-db than the one written to.
+
+    Results always go to ``hh.DB_DIR``, which MOTEL_DATA redirects to the private
+    database. Harmonising this repository's motel-db/unmapped_entity with
+    MOTEL_DATA set would add its records to the private database instead.
+    """
+    target = hh.DB_DIR.resolve()
+    for path in files:
+        home = next((p for p in Path(path).resolve().parents if p.name == "motel-db"), None)
+        if home is not None and home != target:
+            raise SystemExit(
+                f"{path} belongs to {home}, but this run would write to {target}.\n"
+                "Nothing was written. Set MOTEL_DATA to the checkout the staging file is in, "
+                "or unset it to work on this repository's motel-db."
+            )
 
 
 def detect_track(path):
@@ -147,6 +170,8 @@ def main(argv=None):
     if not files:
         print("No staging files found.")
         return 0
+    check_target(files)
+    print(f"Database: {hh.DB_DIR}")
 
     if not args.skip_staging_validation and validate_staging(files) != 0:
         print("\nStaging validation failed; nothing was written to motel-db.")
