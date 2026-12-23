@@ -26,6 +26,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -36,7 +37,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -53,19 +53,6 @@
   - attribute_id: ATTR_00004 (Theoretical Efficiency)
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 2.92
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00002
@@ -96,6 +83,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -106,7 +94,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -123,19 +110,6 @@
   - attribute_id: ATTR_00004 (Theoretical Efficiency)
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 2.67
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00003
@@ -167,6 +141,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -176,7 +151,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
@@ -213,23 +187,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 890
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.36
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.36 % =
+      opex_per_capacity_yr 21 / capex_per_capacity 890 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -273,6 +241,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -284,7 +253,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -315,23 +283,17 @@
     attribute_name: Economic Lifetime
     value: 15
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1000
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.2
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.2 % = opex_per_capacity_yr
+      12 / capex_per_capacity 1000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 12
@@ -375,6 +337,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -383,7 +346,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00002 (Technology Maturity)
@@ -415,23 +377,17 @@
     attribute_name: Economic Lifetime
     value: 16
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 6000
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.03
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.03 % =
+      opex_per_capacity_yr 62 / capex_per_capacity 6000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 62
@@ -476,6 +432,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -484,7 +441,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -515,23 +471,17 @@
     attribute_name: Economic Lifetime
     value: 16
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 10000
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.82
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.82 % =
+      opex_per_capacity_yr 282 / capex_per_capacity 10000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 282
@@ -572,6 +522,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -584,7 +535,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -619,23 +569,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 489
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4.29
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4.29 % =
+      opex_per_capacity_yr 21 / capex_per_capacity 489 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -679,6 +623,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -689,7 +634,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -712,23 +656,17 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 8000
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.77
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.77 % =
+      opex_per_capacity_yr 222 / capex_per_capacity 8000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 222
@@ -771,6 +709,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -783,7 +722,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -818,23 +756,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 979
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4.39
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4.39 % =
+      opex_per_capacity_yr 43 / capex_per_capacity 979 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 43
@@ -879,6 +811,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00008 (JRC2021)
     linked_attribute_ids:
     - ATTR_00012 (Operating Temperature)
@@ -889,7 +822,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -920,23 +852,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 4000
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.25
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.25 % =
+      opex_per_capacity_yr 50 / capex_per_capacity 4000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 50
@@ -981,6 +907,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00008 (JRC2021)
     linked_attribute_ids:
     - ATTR_00012 (Operating Temperature)
@@ -991,7 +918,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1022,23 +948,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 3000
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.5
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.5 % = opex_per_capacity_yr
+      45 / capex_per_capacity 3000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 45
@@ -1083,6 +1003,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -1091,7 +1012,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1122,23 +1042,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 6000
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3.92
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3.92 % =
+      opex_per_capacity_yr 235 / capex_per_capacity 6000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 235
@@ -1183,6 +1097,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -1191,7 +1106,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1222,23 +1136,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 4000
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 5 % = opex_per_capacity_yr
+      200 / capex_per_capacity 4000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200
@@ -1279,6 +1187,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -1291,7 +1200,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1326,23 +1234,17 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 538
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4.46
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4.46 % =
+      opex_per_capacity_yr 24 / capex_per_capacity 538 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 24
@@ -1385,6 +1287,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -1395,7 +1298,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1418,23 +1320,17 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1890
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.48
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -1477,6 +1373,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -1487,7 +1384,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1510,23 +1406,17 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 3640
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.25
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -1569,6 +1459,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -1579,7 +1470,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1602,23 +1492,17 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 3200
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2 % = opex_per_capacity_yr
+      64 / capex_per_capacity 3200 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 64
@@ -1661,6 +1545,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -1671,7 +1556,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1694,23 +1578,17 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 3000
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1 % = opex_per_capacity_yr
+      30 / capex_per_capacity 3000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -1754,6 +1632,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -1764,7 +1643,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -1791,23 +1669,17 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 4600
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.09
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.09 % =
+      opex_per_capacity_yr 96 / capex_per_capacity 4600 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 96
@@ -1845,14 +1717,15 @@
   - source_id: SRC_00011 (AssumptionPVcostProjection)
     linked_attribute_ids:
     - ATTR_00007 (Capital Expenditure Per Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00012 (EmpaPVOMAssumption)
     linked_attribute_ids:
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00005 (Economic Lifetime)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - '[unregistered: ratios_in]'
@@ -1882,19 +1755,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.62
     time_index: 2025
   - attribute_id: ATTR_00011 (Operating Expenditure per Energy)
     attribute_name: Operating Expenditure per Energy
@@ -1932,11 +1792,11 @@
   - source_id: SRC_00012 (EmpaPVOMAssumption)
     linked_attribute_ids:
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00005 (Economic Lifetime)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - '[unregistered: ratios_in]'
@@ -1966,19 +1826,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.76
     time_index: 2030
   - attribute_id: ATTR_00011 (Operating Expenditure per Energy)
     attribute_name: Operating Expenditure per Energy
@@ -2013,14 +1860,15 @@
   - source_id: SRC_00011 (AssumptionPVcostProjection)
     linked_attribute_ids:
     - ATTR_00007 (Capital Expenditure Per Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00012 (EmpaPVOMAssumption)
     linked_attribute_ids:
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00005 (Economic Lifetime)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - '[unregistered: ratios_in]'
@@ -2050,19 +1898,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.78
     time_index: 2040
   - attribute_id: ATTR_00011 (Operating Expenditure per Energy)
     attribute_name: Operating Expenditure per Energy
@@ -2100,11 +1935,11 @@
   - source_id: SRC_00012 (EmpaPVOMAssumption)
     linked_attribute_ids:
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00005 (Economic Lifetime)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - '[unregistered: ratios_in]'
@@ -2134,19 +1969,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.63
     time_index: 2050
   - attribute_id: ATTR_00011 (Operating Expenditure per Energy)
     attribute_name: Operating Expenditure per Energy
@@ -2185,6 +2007,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00013 (ETHZAlpinePV2024)
     linked_attribute_ids:
     - '[unregistered: ratios_out]'
@@ -2192,7 +2015,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00015 (Discount Rate)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - '[unregistered: ratios_in]'
     - ATTR_00002 (Technology Maturity)
@@ -2220,23 +2042,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2647
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.55
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.55 % =
+      opex_per_capacity_yr 41 / capex_per_capacity 2647 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 41
@@ -2282,6 +2098,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00013 (ETHZAlpinePV2024)
     linked_attribute_ids:
     - '[unregistered: ratios_out]'
@@ -2289,7 +2106,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00015 (Discount Rate)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - '[unregistered: ratios_in]'
     - ATTR_00002 (Technology Maturity)
@@ -2317,23 +2133,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1880
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2 % = opex_per_capacity_yr
+      37.6 / capex_per_capacity 1880 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 37.6
@@ -2379,6 +2189,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00013 (ETHZAlpinePV2024)
     linked_attribute_ids:
     - '[unregistered: ratios_out]'
@@ -2386,7 +2197,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00015 (Discount Rate)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - '[unregistered: ratios_in]'
     - ATTR_00002 (Technology Maturity)
@@ -2414,23 +2224,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1400
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2 % = opex_per_capacity_yr
+      28 / capex_per_capacity 1400 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 28
@@ -2476,6 +2280,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00013 (ETHZAlpinePV2024)
     linked_attribute_ids:
     - '[unregistered: ratios_out]'
@@ -2483,7 +2288,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00015 (Discount Rate)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - '[unregistered: ratios_in]'
     - ATTR_00002 (Technology Maturity)
@@ -2511,23 +2315,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1020
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.06
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.06 % =
+      opex_per_capacity_yr 21 / capex_per_capacity 1020 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -2573,6 +2371,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -2581,7 +2380,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
@@ -2617,23 +2415,17 @@
     attribute_name: Economic Lifetime
     value: 60
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 8000
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.5
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.5 % = opex_per_capacity_yr
+      200 / capex_per_capacity 8000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200
@@ -2711,17 +2503,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2500
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -2805,17 +2589,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2084
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -2899,17 +2675,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1668
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -2993,17 +2761,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1253
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -3054,6 +2814,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -3062,7 +2823,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -3093,23 +2853,17 @@
     attribute_name: Economic Lifetime
     value: 15
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1400
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 9.64
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 9.64 % =
+      opex_per_capacity_yr 135 / capex_per_capacity 1400 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 135
@@ -3149,6 +2903,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00005 (VSE2025)
     linked_attribute_ids:
     - ATTR_00011 (Operating Expenditure per Energy)
@@ -3160,7 +2915,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -3187,23 +2941,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1900
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 6
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 6 % = opex_per_capacity_yr
+      114 / capex_per_capacity 1900 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 114
@@ -3244,6 +2992,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3254,7 +3003,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -3281,23 +3029,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 300
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      9 / capex_per_capacity 300 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -3337,6 +3079,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3349,7 +3092,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -3380,23 +3122,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 65
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.54
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.54 % =
+      opex_per_capacity_yr 1 / capex_per_capacity 65 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 1
@@ -3437,6 +3173,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00003 (Technical Efficiency)
@@ -3447,7 +3184,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -3474,23 +3210,17 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 275
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.51
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 0.51 % =
+      opex_per_capacity_yr 1.4 / capex_per_capacity 275 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 1.4
@@ -3530,6 +3260,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3540,7 +3271,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
@@ -3568,23 +3298,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 962
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.42
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 4
@@ -3624,11 +3348,13 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00014 (LinearInterpolation20202050)
     linked_attribute_ids:
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3639,7 +3365,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
@@ -3666,19 +3391,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 20
-    time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.42
     time_index: 2030
   - attribute_id: ATTR_00014 (Uncertainty Rating)
     attribute_name: Uncertainty Rating
@@ -3711,11 +3423,13 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00014 (LinearInterpolation20202050)
     linked_attribute_ids:
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3726,7 +3440,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
@@ -3753,19 +3466,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 20
-    time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.42
     time_index: 2040
   - attribute_id: ATTR_00014 (Uncertainty Rating)
     attribute_name: Uncertainty Rating
@@ -3798,6 +3498,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3808,7 +3509,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
@@ -3836,23 +3536,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 962
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.42
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 4
@@ -3893,6 +3587,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -3903,7 +3598,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -3930,23 +3624,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 765
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.13
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 0.13 % =
+      opex_per_capacity_yr 1 / capex_per_capacity 765 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 1
@@ -3987,6 +3675,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -3996,7 +3685,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4027,23 +3715,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2700
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      81 / capex_per_capacity 2700 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 81
@@ -4088,6 +3770,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -4097,7 +3780,6 @@
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4131,23 +3813,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 800
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.5 % = opex_per_capacity_yr
+      12 / capex_per_capacity 800 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 12
@@ -4185,6 +3861,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00014 (LinearInterpolation20202050)
     linked_attribute_ids:
     - ATTR_00007 (Capital Expenditure Per Capacity)
@@ -4192,6 +3869,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00007 (ShareRef)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -4199,7 +3877,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4217,19 +3894,6 @@
   - attribute_id: ATTR_00004 (Theoretical Efficiency)
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 6
     time_index: 2025
   - attribute_id: ATTR_00014 (Uncertainty Rating)
     attribute_name: Uncertainty Rating
@@ -4263,6 +3927,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -4273,7 +3938,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4300,23 +3964,17 @@
     attribute_name: Economic Lifetime
     value: 17
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 300
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      9 / capex_per_capacity 300 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -4357,6 +4015,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -4367,7 +4026,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4394,23 +4052,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2600
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 6
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 6 % = opex_per_capacity_yr
+      156 / capex_per_capacity 2600 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 156
@@ -4451,6 +4103,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -4461,7 +4114,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4488,23 +4140,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 500
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      15 / capex_per_capacity 500 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 15
@@ -4552,6 +4198,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -4562,7 +4209,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4583,19 +4229,6 @@
   - attribute_id: ATTR_00012 (Operating Temperature)
     attribute_name: Operating Temperature
     value: 550
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 1.95
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00050
@@ -4630,6 +4263,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -4640,7 +4274,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4662,23 +4295,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1130
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 9.12
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 9.12 % =
+      opex_per_capacity_yr 103 / capex_per_capacity 1130 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 103
@@ -4720,6 +4347,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -4730,7 +4358,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4752,23 +4379,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1056
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 9.09
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 9.09 % =
+      opex_per_capacity_yr 96 / capex_per_capacity 1056 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 96
@@ -4810,6 +4431,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00006 (VSE2022)
     linked_attribute_ids:
     - ATTR_00005 (Economic Lifetime)
@@ -4820,7 +4442,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4842,23 +4463,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 995
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 8.94
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 8.94 % =
+      opex_per_capacity_yr 89 / capex_per_capacity 995 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 89
@@ -4906,6 +4521,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -4913,7 +4529,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -4944,23 +4559,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 960
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      38.4 / capex_per_capacity 960 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 38.4
@@ -5012,6 +4621,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -5019,7 +4629,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5050,23 +4659,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -5118,6 +4721,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -5125,7 +4729,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5156,23 +4759,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 560
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      22.4 / capex_per_capacity 560 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.4
@@ -5224,6 +4821,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -5231,7 +4829,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5262,23 +4859,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 450
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      18 / capex_per_capacity 450 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18
@@ -5333,10 +4924,10 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00016 (Reference Unit Size)
@@ -5365,23 +4956,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 760
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 5 % = opex_per_capacity_yr
+      38 / capex_per_capacity 760 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 38
@@ -5428,6 +5013,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00003 (DanishEnergyAgency2025)
     linked_attribute_ids:
     - ATTR_00012 (Operating Temperature)
@@ -5440,7 +5026,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5469,23 +5054,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 810
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      24.3 / capex_per_capacity 810 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 24.3
@@ -5528,6 +5107,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00003 (DanishEnergyAgency2025)
     linked_attribute_ids:
     - ATTR_00012 (Operating Temperature)
@@ -5540,7 +5120,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5569,23 +5148,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      22.5 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.5
@@ -5594,96 +5167,6 @@
     attribute_name: Operating Expenditure per Energy
     value: 0
     time_index: 2030
-  date_created: '2026-07-01'
-- linked_entity_id: LE_00060
-  tech_id: TECH_00035 (CO2 Hydrogenation to Methanol)
-  process_id: PROC_00028 (Methanol Synthesis)
-  scope:
-    geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
-      classification)
-    temporal_scope: TIME_2040 (2040)
-    capacity_scope: ''
-    system_boundary: BOUND_PLANT_READY_TO_OPERATE (Default boundary. Equipment, installation,
-      and essential auxiliary systems required for operation. Excludes external grid
-      reinforcement and land acquisition.)
-  balancing:
-    inputs:
-    - carrier_id: CAR_00009 (Hydrogen)
-      share: null
-      unit: kWh
-    - carrier_id: CAR_00024 (Carbon Dioxide)
-      share: null
-      unit: kg
-    outputs:
-    - carrier_id: CAR_00027 (Methanol)
-      share: null
-      unit: kWh
-    - carrier_id: CAR_00005 (High-Temperature Heat)
-      share: null
-      unit: kWh
-  sources:
-  - source_id: SRC_00016 (MüllerPowerX2025)
-    linked_attribute_ids:
-    - ATTR_00007 (Capital Expenditure Per Capacity)
-    - ATTR_00005 (Economic Lifetime)
-    - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
-    - ATTR_00003 (Technical Efficiency)
-  - source_id: SRC_00014 (LinearInterpolation20202050)
-    linked_attribute_ids:
-    - ATTR_00007 (Capital Expenditure Per Capacity)
-    - ATTR_00005 (Economic Lifetime)
-    - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
-    - ATTR_00003 (Technical Efficiency)
-  - source_id: SRC_00003 (DanishEnergyAgency2025)
-    linked_attribute_ids:
-    - ATTR_00012 (Operating Temperature)
-    - ATTR_00011 (Operating Expenditure per Energy)
-    - ATTR_00001 (Technology Readiness Level)
-  - source_id: SRC_00002 (ConversionParametrization)
-    linked_attribute_ids:
-    - '[unregistered: ratios_in]'
-    - '[unregistered: ratios_out]'
-  - source_id: SRC_00033 (ReFuelTechDatabase2026)
-    linked_attribute_ids:
-    - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
-    - ATTR_00008 (One-Time Operational Expenditure)
-    - ATTR_00002 (Technology Maturity)
-    - ATTR_00004 (Theoretical Efficiency)
-  values:
-  - attribute_id: ATTR_00001 (Technology Readiness Level)
-    attribute_name: Technology Readiness Level
-    value: 9
-    time_index: 2040
-  - attribute_id: ATTR_00002 (Technology Maturity)
-    attribute_name: Technology Maturity
-    value: Mature
-    time_index: 2040
-  - attribute_id: ATTR_00004 (Theoretical Efficiency)
-    attribute_name: Theoretical Efficiency
-    value: '0.875'
-    time_index: 2040
-  - attribute_id: ATTR_00012 (Operating Temperature)
-    attribute_name: Operating Temperature
-    value: 300
-    time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
-      Expenditure)
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 3
-    time_index: 2040
-  - attribute_id: ATTR_00011 (Operating Expenditure per Energy)
-    attribute_name: Operating Expenditure per Energy
-    value: 0
-    time_index: 2040
   date_created: '2026-07-01'
 - linked_entity_id: LE_00061
   tech_id: TECH_00035 (CO2 Hydrogenation to Methanol)
@@ -5718,6 +5201,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00003 (DanishEnergyAgency2025)
     linked_attribute_ids:
     - ATTR_00012 (Operating Temperature)
@@ -5730,7 +5214,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5759,23 +5242,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      21 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -5818,6 +5295,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00003 (DanishEnergyAgency2025)
     linked_attribute_ids:
     - ATTR_00012 (Operating Temperature)
@@ -5830,7 +5308,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -5859,23 +5336,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 630
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      18.9 / capex_per_capacity 630 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18.9
@@ -5925,6 +5396,7 @@
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -5939,7 +5411,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -5961,23 +5432,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1000
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      30 / capex_per_capacity 1000 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -6058,23 +5523,18 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 875
     time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.04
+    value: 4
     time_index: 2030
+    note: 'Corrected 2026-12-23: the reFuel TechDatabase gives 0.04, which is the
+      fraction, not the percentage; 4 % = opex_per_capacity_yr 35 / capex_per_capacity
+      875 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 35
@@ -6155,23 +5615,18 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 675
     time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.04
+    value: 4
     time_index: 2040
+    note: 'Corrected 2026-12-23: the reFuel TechDatabase gives 0.04, which is the
+      fraction, not the percentage; 4 % = opex_per_capacity_yr 27 / capex_per_capacity
+      675 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 27
@@ -6252,23 +5707,18 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 475
     time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.04
+    value: 4
     time_index: 2050
+    note: 'Corrected 2026-12-23: the reFuel TechDatabase gives 0.04, which is the
+      fraction, not the percentage; 4 % = opex_per_capacity_yr 19 / capex_per_capacity
+      475 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 19
@@ -6321,6 +5771,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6334,7 +5785,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -6363,23 +5813,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1050
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      42 / capex_per_capacity 1050 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 42
@@ -6428,6 +5872,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6441,7 +5886,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -6470,23 +5914,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 870
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      34.8 / capex_per_capacity 870 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 34.8
@@ -6535,6 +5973,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6548,7 +5987,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -6577,23 +6015,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 770
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30.8 / capex_per_capacity 770 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30.8
@@ -6642,6 +6074,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6655,7 +6088,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -6684,23 +6116,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      28 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 28
@@ -6749,6 +6175,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6762,7 +6189,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -6791,23 +6217,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1050
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      42 / capex_per_capacity 1050 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 42
@@ -6856,6 +6276,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6869,7 +6290,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -6898,23 +6318,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 870
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      34.8 / capex_per_capacity 870 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 34.8
@@ -6963,6 +6377,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -6976,7 +6391,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -7005,23 +6419,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 770
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30.8 / capex_per_capacity 770 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30.8
@@ -7070,6 +6478,7 @@
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7083,7 +6492,6 @@
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00004 (Theoretical Efficiency)
     - ATTR_00001 (Technology Readiness Level)
@@ -7112,23 +6520,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      28 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 28
@@ -7176,6 +6578,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7184,7 +6587,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7219,23 +6621,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 960
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      38.4 / capex_per_capacity 960 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 38.4
@@ -7287,6 +6683,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7295,7 +6692,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7330,23 +6726,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -7398,6 +6788,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7406,7 +6797,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7441,23 +6831,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 560
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      22.4 / capex_per_capacity 560 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.4
@@ -7509,6 +6893,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7517,7 +6902,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7552,23 +6936,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 450
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      18 / capex_per_capacity 450 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18
@@ -7617,6 +6995,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7625,7 +7004,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7656,23 +7034,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      22.5 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.5
@@ -7721,6 +7093,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7729,7 +7102,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7760,23 +7132,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      21 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -7825,6 +7191,7 @@
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00002 (ConversionParametrization)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -7833,7 +7200,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00004 (Theoretical Efficiency)
@@ -7864,23 +7230,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 630
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      18.9 / capex_per_capacity 630 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18.9
@@ -7949,17 +7309,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1500
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -8030,17 +7382,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1600
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -8121,17 +7465,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 1600
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -8205,17 +7541,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 900
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -8278,14 +7606,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00087
   tech_id: TECH_00046 (MethanolToJetHydrotreatmentC12)
@@ -8333,14 +7653,6 @@
   - attribute_id: ATTR_00004 (Theoretical Efficiency)
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00088
@@ -8396,14 +7708,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00089
   tech_id: TECH_00047 (El CoElectrolysis Syngas)
@@ -8458,14 +7762,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00090
   tech_id: TECH_00048 (Methane Pyrolysis Hydrogen)
@@ -8514,14 +7810,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00091
   tech_id: TECH_00048 (Methane Pyrolysis Hydrogen)
@@ -8569,14 +7857,6 @@
   - attribute_id: ATTR_00004 (Theoretical Efficiency)
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00092
@@ -8651,17 +7931,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2800 EUR/kg/h
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
@@ -8707,11 +7979,11 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00016 (Reference Unit Size)
@@ -8744,23 +8016,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 8000 EUR/kg/h
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites biochar_jcp_2025'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200 EUR/kg/h
@@ -8807,10 +8073,10 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -8833,23 +8099,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 9600 EUR/kg/h
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 22
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites Allgoewer_2024'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 2120
@@ -8896,10 +8156,10 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00002 (Technology Maturity)
     - ATTR_00004 (Theoretical Efficiency)
@@ -8922,23 +8182,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 6600
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 12
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 12 % = opex_per_capacity_yr
+      795 / capex_per_capacity 6600 x 100'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 795
@@ -8988,11 +8242,11 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
@@ -9024,23 +8278,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2500 EUR/kg/h
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5.56
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites AECOM_2022'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 139 EUR/kg/h
@@ -9090,11 +8338,11 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
@@ -9126,23 +8374,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2500 EUR/kg/h
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5.56
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites AECOM_2022'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 139 EUR/kg/h
@@ -9192,11 +8434,11 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003 (Technical Efficiency)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00033 (ReFuelTechDatabase2026)
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00013 (Minimum Installation Size)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00016 (Reference Unit Size)
     - ATTR_00002 (Technology Maturity)
@@ -9228,23 +8470,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 2500 EUR/kg/h
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5.56
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites AECOM_2022'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 139 EUR/kg/h
@@ -9287,6 +8523,7 @@
     - ATTR_00007 (Capital Expenditure Per Capacity)
     - ATTR_00005 (Economic Lifetime)
     - ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
+    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
   - source_id: SRC_00025 (BFE2050plusCCS2020)
     linked_attribute_ids:
     - '[unregistered: ratios_in]'
@@ -9295,7 +8532,6 @@
     linked_attribute_ids:
     - ATTR_00006 (Capital Expenditure One Time)
     - ATTR_00012 (Operating Temperature)
-    - ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure)
     - ATTR_00008 (One-Time Operational Expenditure)
     - ATTR_00011 (Operating Expenditure per Energy)
     - ATTR_00016 (Reference Unit Size)
@@ -9328,23 +8564,17 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007 (Capital Expenditure Per Capacity)
     attribute_name: Capital Expenditure Per Capacity
     value: 8000 EUR/kg/h
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital
       Expenditure)
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites biochar_jcp_2025'
   - attribute_id: ATTR_00010 (Annual Operational Expenditure Per Installed Capacity)
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200 EUR/kg/h
@@ -9444,14 +8674,6 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
     value: 25
@@ -9542,14 +8764,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9642,14 +8856,6 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
     value: 13.75
@@ -9740,14 +8946,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 30
-    time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9840,17 +9038,9 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 800
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9943,17 +9133,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 460
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10046,17 +9228,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2040
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 400
-    time_index: 2040
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10149,17 +9323,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2050
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 350
-    time_index: 2050
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10250,17 +9416,9 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 0.3
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10351,17 +9509,9 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 0.3
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10450,17 +9600,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 3
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10534,17 +9676,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 60
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10618,17 +9752,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 3
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10702,17 +9828,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 7
-    time_index: 2030
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10888,17 +10006,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10987,17 +10097,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -11086,17 +10188,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -11185,17 +10279,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026 (Capital Expenditure per Storage Capacity)
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027 (Operational Expenditure Per Storage Capacity)
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -11279,14 +10365,6 @@
   - attribute_id: ATTR_00005 (Economic Lifetime)
     attribute_name: Economic Lifetime
     value: 30
-    time_index: 2025
-  - attribute_id: ATTR_00006 (Capital Expenditure One Time)
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008 (One-Time Operational Expenditure)
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00122
