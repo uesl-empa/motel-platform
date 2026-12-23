@@ -91,9 +91,11 @@ Two consequences worth keeping in mind:
       `tools/build_release.py` withholds every value not backed exclusively by
       `permitted` sources, and the data explorer is published from its output:
       226 of the 2050 reFuel linked values on 2026-10-20, 990 after the two
-      decisions above; **1947 released** (`5` `no_source`, `75` `not_permitted`,
-      `177` `unknown`) as of 2026-12-07 after adding `SRC_00033`
-      (`ReFuelTechDatabase2026`), plus 12 of the 30 DAC staging values. All 177
+      decisions above; 1947 on 2026-12-07 after adding `SRC_00033`
+      (`ReFuelTechDatabase2026`); **1695 released** (`5` `no_source`, `78`
+      `not_permitted`, `178` `unknown`, `234` `placeholder`) on 2026-12-23, after
+      dropping the zero one-time costs and relinking 80 values to their sources.
+      12 of the 30 DAC staging values are released as well. All 178
       remaining `unknown` values in `linked_entity.yaml` sit on 7 internal
       reFuel/Empa methodological entries (`SRC_00007` ShareRef, `SRC_00002`
       ConversionParametrization, `SRC_00014` LinearInterpolation20202050,
@@ -157,6 +159,17 @@ Two consequences worth keeping in mind:
 - [] in source, the LLM cannot identify which one is journal paper. Re-check with
       Claude: `source_type` is now constrained to the schema enum, where a journal
       paper is `article`.
+- [] finish tracing the reFuel values that cite only the TechDatabase
+      (`tools/trace_sources.py`; results in `motel-data/trace/`). 80 fixed OPEX
+      percentages were relinked on 2026-12-23 and are marked auto-accepted: have a
+      person check them, starting with `H2_RWGS_CO` 2030. 11 proposals are open
+      (wind, electrolysis, fuel cell temperature).
+- [] settle the wind turbine fixed OPEX percentage: 2.27 is stated, OPEX / CAPEX
+      gives 1.56 to 1.68. Check VSE 2025.
+- [] ask reFuel about three heaters and heat pumps whose operating temperature
+      equals the minimum installation size (5, 5, 500).
+- [] add a plausibility check to CI: OPEX % against OPEX / CAPEX, duplicate
+      technology and year, costs rising over time.
 - [] review generated mapping tables for duplicate records and rerun harmonisation
       where needed.
 - [] decide whether carrier records need review coverage.
@@ -213,6 +226,16 @@ blocks a staging-first release.
 
 ## DONE
 
+- [x] (2026-12-23) validate the values, not only their structure, and correct what
+      was clearly wrong: electrolysis fixed OPEX 0.04 -> 4 %, a duplicate methanol
+      2040 record, 6 links and 25 access dates made up by the harmonisation LLM
+      (see `CHANGELOG.md` in motel-data). The LLM is no longer asked for links or
+      access dates.
+- [x] (2026-12-23) withhold the zero one-time CAPEX and OPEX from the release as
+      `placeholder`.
+- [x] (2026-12-23) `harmonise.py` refuses a staging file that lies in another
+      motel-db than the one it writes to; `tools/sync_linked.py` carries staging
+      corrections over to the linked records.
 - [x] (2026-12-07) guard against scope maps collapsing distinct raw quantities
       (`validate_scope_maps()` in `2_harmonise/harmonise_helpers.py`, called by
       both `validate_linked_entities()` and `validate_linked_entity_carrier()`).
