@@ -10,8 +10,11 @@ labels the cleaning or the ingestion lost.
 
 This script reads the full staging file, the cleaned workbook, and the raw
 workbook, and writes one row per self-cited value with what it found. It does
-not change a value, ever; ``apply`` only moves source links, and only for rows a
-person has marked ``accept``.
+not change a value, ever; ``apply`` only moves source links, and only for rows
+whose ``decision`` is ``accept`` (a person checked the row) or ``auto-accepted``
+(accepted in bulk on the evidence in the trace, without a person checking the
+row). ``apply`` marks auto-accepted links as such in ``attribute_notes`` and logs
+every relinked value in ``trace/refuel_relink_log.csv``.
 
 Usage
 -----
@@ -75,6 +78,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import os
 import re
 import sys
@@ -699,6 +703,30 @@ def cmd_worklist(args) -> int:
 # apply
 # --------------------------------------------------------------------------- #
 
+AUTO_ACCEPTED = "auto-accepted"
+ACCEPTED = ("accept", AUTO_ACCEPTED)
+LOG_FIELDS = ["date", "technology", "year", "record_no", "attribute", "value", "from_source", "to_source",
+              "match_type", "evidence", "confidence", "release_effect", "decision"]
+
+
+def public_evidence(row: dict) -> str:
+    """The evidence without the workbook's cell comments, which are internal."""
+    return text(row.get("evidence")).split(" | cell comment")[0].split("; raw formula")[0]
+
+
+def write_log(path: Path, rows: list[dict]) -> None:
+    """Append one row per relinked value."""
+    new = not path.exists()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8-sig" if new else "utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=LOG_FIELDS, extrasaction="ignore")
+        if new:
+            writer.writeheader()
+        today = datetime.date.today().isoformat()
+        for row in rows:
+            writer.writerow({**row, "date": today, "from_source": SELF_SOURCE, "to_source": row["matched_source"]})
+
+
 def source_template(records: list[dict], name: str) -> dict | None:
     for record in records:
         for source in record.get("sources") or []:
@@ -737,12 +765,14 @@ def apply_row(record: dict, row: dict, records: list[dict]) -> str | None:
     own["linked_attribute"].remove(attr)
     if not own["linked_attribute"]:
         sources.remove(own)
-    if row["match_type"] in ("derived", "interpolated") and text(row.get("evidence")):
+    auto = text(row.get("decision")).lower() == AUTO_ACCEPTED
+    if (auto or row["match_type"] in ("derived", "interpolated")) and text(row.get("evidence")):
         for attribute in record.get("attributes") or []:
             if attribute["attribute_name"] == attr:
-                note = f"Provenance: {row['match_type']}; {text(row['evidence'])}"
+                mark = " (auto-accepted, not checked by a person)" if auto else ""
+                note = f"Provenance{mark}: {row['match_type']}; {public_evidence(row)}"
                 current = attribute.get("attribute_notes") or ""
-                if "Provenance:" not in current:
+                if "Provenance" not in current:
                     attribute["attribute_notes"] = f"{current} | {note}" if current else note
     return None
 
@@ -787,20 +817,20 @@ def cmd_apply(args) -> int:
     before = [(record_key(r), a["attribute_name"], a.get("value")) for r in records for a in r.get("attributes") or []]
     keys = record_keys(records)
     index = {keys[id(r)]: r for r in records}
-    accepted = [r for r in read_trace(trace) if text(r.get("decision")).lower() == "accept"]
-    done, problems, effects = 0, [], Counter()
+    accepted = [r for r in read_trace(trace) if text(r.get("decision")).lower() in ACCEPTED]
+    done, problems, effects = [], [], Counter()
     for row in accepted:
         record = index.get((row["technology"], row["year"], row.get("record_no") or "1"))
         error = "record not found" if record is None else apply_row(record, row, records)
         if error:
             problems.append(f"  {row['technology']} {row['year']} {row['attribute']}: {error}")
         else:
-            done += 1
+            done.append(row)
             effects[row.get("release_effect", "").split(" (")[0] or "unknown"] += 1
     after = [(record_key(r), a["attribute_name"], a.get("value")) for r in records for a in r.get("attributes") or []]
     if before != after:  # pragma: no cover - guards the promise that no value changes
         sys.exit("internal error: a value changed; nothing written")
-    print(f"{len(accepted)} accepted rows: {done} relinked, {len(problems)} skipped")
+    print(f"{len(accepted)} accepted rows: {len(done)} relinked, {len(problems)} skipped")
     for name, n in effects.most_common():
         print(f"  {name}: {n}")
     if problems:
@@ -809,7 +839,9 @@ def cmd_apply(args) -> int:
         print("dry run: staging file not written")
         return 0
     write_staging(staging, records)
-    print(f"wrote {staging}")
+    write_log(Path(args.log), done)
+    print(f"wrote {staging}\nlogged {len(done)} relinked values in {args.log}")
+    print("now carry the links over to the linked records: python tools/sync_linked.py --db <motel-db>")
     return 0
 
 
@@ -865,9 +897,11 @@ def main(argv=None) -> int:
     worklist.add_argument("--out", default=trace)
     worklist.set_defaults(run=cmd_worklist)
 
-    apply = commands.add_parser("apply", help="relink the rows marked accept in the trace file")
+    apply = commands.add_parser("apply", help="relink the rows marked accept or auto-accepted in the trace file")
     apply.add_argument("--staging", default=staging)
     apply.add_argument("--trace", default=trace)
+    apply.add_argument("--log", default=default_path("trace", "refuel_relink_log.csv"),
+                       help="log to append the relinked values to")
     apply.add_argument("--dry-run", action="store_true", help="report what would change, write nothing")
     apply.set_defaults(run=cmd_apply)
 
@@ -886,7 +920,7 @@ def main(argv=None) -> int:
     summary.set_defaults(run=cmd_summary)
 
     args = parser.parse_args(argv)
-    missing = [name for name in ("staging", "settings", "findings", "trace", "out")
+    missing = [name for name in ("staging", "settings", "findings", "trace", "log", "out")
                if getattr(args, name, None) == ""]
     if missing:
         parser.error("set MOTEL_DATA to a motel-data checkout, or pass --" + " --".join(missing))
