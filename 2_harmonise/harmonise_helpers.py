@@ -1179,6 +1179,8 @@ def resolve_entity(
         # this list. A model guessing "CC BY 4.0" for a paywalled article would
         # manufacture a licensing exposure that looks like a checked fact, so those
         # two fields are only ever carried through from what a person recorded.
+        # link and access_date are absent for the same reason: asked for them, the
+        # model made up URLs (example.com, DOI 10.1234/...) and dates.
         candidate = llm_fill_fields(
             candidate,
             schema,
@@ -1186,8 +1188,6 @@ def resolve_entity(
             target_fields=[
                 "source_description",
                 "source_type",
-                "link",
-                "access_date",
                 "confidence_level",
                 "assessment_method",
                 "reference_year",
