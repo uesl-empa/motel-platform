@@ -1,19 +1,23 @@
 """
-Tests for the label check.
+Tests for the label check and for the process lookup of Step 2.
 
-All names, carriers, and IDs are made up. No LLM is called.
+All names, carriers, and IDs are made up. No LLM is called: where Step 2 would
+ask one, the test answers.
 
     python -m unittest discover -s tests
 """
 
 import csv
+import importlib
 import json
+import os
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "2_harmonise")]
@@ -184,6 +188,86 @@ class LabelCheck(unittest.TestCase):
             self.assertEqual(len(check_labels.check_labels(db, ["LE_00001"])), 1)
             with redirect_stdout(StringIO()):
                 self.assertEqual(check_labels.main([str(db)]), 1)
+
+
+def staged(name, inputs, outputs, process_name="plant"):
+    return {"technology_name": name, "technology": {"process_name": process_name},
+            "balancing": {"inputs": [{"carrier_name": code} for code in inputs],
+                          "outputs": [{"carrier_name": code} for code in outputs]}}
+
+
+class ProcessLookup(unittest.TestCase):
+    """Step 2 on a made-up database in a temporary folder."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    def load(self, *plants, **options):
+        self.db = write_db(self.folder, plants, **options)
+        with mock.patch.dict(os.environ, {"MOTEL_DATA": str(self.folder)}):
+            sys.modules.pop("harmonise_helpers", None)
+            self.hh = importlib.import_module("harmonise_helpers")
+        self.addCleanup(sys.modules.pop, "harmonise_helpers", None)
+        self.assertEqual(self.hh.DB_DIR, self.db.resolve())
+
+    def resolve(self, *records, match=None):
+        """Resolve staged records. ``match`` is the LLM's answer for every process and technology."""
+        candidates = {kind: found for kind, found in self.hh.collect_candidates(records).items()
+                      if kind in ("technology", "process")}
+        self.output = StringIO()
+        with redirect_stdout(self.output), \
+                mock.patch.object(self.hh.llm_client, "ask_json", side_effect=AssertionError("LLM called")), \
+                mock.patch.object(self.hh, "llm_name_from_schema",
+                                  side_effect=lambda kind, candidate, *_: candidate[f"{kind}_name"]), \
+                mock.patch.object(self.hh, "llm_fill_fields", side_effect=lambda row, *_, **__: row), \
+                mock.patch.object(self.hh, "validate_row"), \
+                mock.patch.object(self.hh, "llm_match_entity",
+                                  side_effect=lambda kind, *_: (match or {}).get(kind)):
+            resolution = self.hh.resolve_entities_step(candidates, {}, use_llm=match is not None)
+        self.resolved = resolution["resolved_ids"] if isinstance(resolution, dict) else resolution[0]
+        return [self.resolved["process"][self.hh.process_key(record)] for record in records]
+
+    def test_known_name_with_another_fuel_or_product(self):
+        self.load(HYDROGEN)
+        ids = self.resolve(staged("a", ["H2"], ["Grid"]), staged("b", ["CH4"], ["Grid"]), staged("c", ["H2"], ["Hot"]))
+        self.assertEqual(ids, ["PROC_00001", "PROC_00002", "PROC_00003"])
+        rows = {row["process_id"]: row for row in check_labels.read_csv(self.db / "secondary" / "process.csv")}
+        self.assertEqual((rows["PROC_00002"]["feedstocks"], rows["PROC_00002"]["products"]), ("['CH4']", "['Grid']"))
+        self.assertEqual(rows["PROC_00001"]["feedstocks"], "['H2']")
+        # write_db leaves out some columns; the new rows still belong to the right headers.
+        self.assertEqual(list(rows["PROC_00001"]), self.hh.ENTITY_CONFIG["process"]["cols"])
+        # The next run finds all three again.
+        self.assertEqual(self.resolve(staged("b", ["CH4"], ["Grid"]), staged("c", ["H2"], ["Hot"])), ids[1:])
+
+    def test_order_of_carriers_does_not_matter(self):
+        self.load(changed(HYDROGEN, inputs=["CO", "H2"]))
+        self.assertEqual(self.resolve(staged("a", ["H2", "CO"], ["Grid"])), ["PROC_00001"])
+        self.assertEqual(self.hh.carrier_list(["d", "a", "c", "b", "a", None]), "a; b; c; d")
+
+    def test_old_lookup_is_ignored(self):
+        self.load(HYDROGEN, old_lookup=True)
+        self.assertEqual(self.resolve(staged("a", ["CH4"], ["Grid"])), ["PROC_00002"])
+
+    def test_llm_proposes_an_entry_with_other_carriers(self):
+        self.load(HYDROGEN)
+        proposal = {"technology": "TECH_00001", "process": "PROC_00001"}
+        self.assertEqual(self.resolve(staged("b", ["CH4"], ["Grid"]), match=proposal), ["PROC_00002"])
+        self.assertEqual(self.resolved["technology"]["b"], "TECH_00002")
+        self.assertIn("[CHECK] not merged", self.output.getvalue())
+
+    def test_llm_proposes_an_entry_without_carriers(self):
+        self.load(("Home_Store", "TECH_00001", "Battery", "PROC_00001", "Home Battery", [], []))
+        proposal = {"technology": "TECH_00001", "process": "PROC_00001"}
+        self.assertEqual(self.resolve(staged("Grid_Store", [], [], "large battery"), match=proposal), ["PROC_00002"])
+        self.assertEqual(self.resolved["technology"]["Grid_Store"], "TECH_00002")
+
+    def test_llm_proposes_an_entry_with_the_same_carriers(self):
+        self.load(HYDROGEN)
+        proposal = {"technology": "TECH_00001", "process": "PROC_00001"}
+        self.assertEqual(self.resolve(staged("b", ["H2"], ["Grid"], "engine"), match=proposal), ["PROC_00001"])
+        self.assertEqual(self.resolved["technology"]["b"], "TECH_00001")
 
 
 if __name__ == "__main__":

@@ -16,8 +16,10 @@ Covers:
 - Reset / clean-up of all derived (non-source) data files
 """
 
+import ast
 import csv
 import datetime
+import importlib.util
 import json
 import os
 import re
@@ -240,6 +242,7 @@ ENTITY_CONFIG = {
             "main_process",
             "main_operation_unit",
             "ontology_iri",
+            "note",
         ],
         "schema_key": "technology.yaml",
     },
@@ -522,6 +525,9 @@ def append_row(entity_type, row):
     """
     Append one row to the CSV for the given entity type, creating the file if needed.
 
+    A file written before a column was added is rewritten with all columns, so
+    that the new row does not end up under the wrong headers.
+
     Args:
         entity_type (str): Key in ENTITY_CONFIG.
         row (dict): Values keyed by column name.
@@ -529,6 +535,12 @@ def append_row(entity_type, row):
     cfg = ENTITY_CONFIG[entity_type]
     Path(cfg["path"]).parent.mkdir(parents=True, exist_ok=True)
     file_exists = Path(cfg["path"]).exists()
+    if file_exists:
+        with open(cfg["path"], encoding="utf-8-sig", newline="") as f:
+            header = next(csv.reader(f), [])
+        if header != cfg["cols"]:
+            save_registry(entity_type, [*load_registry(entity_type), row])
+            return
     with open(cfg["path"], "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=cfg["cols"])
         if not file_exists:
@@ -689,6 +701,8 @@ def merge_mapping_file(path, fieldnames, rows, key):
     """
     Upsert rows into a mapping CSV keyed by ``key`` and save atomically.
 
+    ``key`` is a column name, or a tuple of them when one column is not unique.
+
     Rows from earlier runs are kept; a row with the same key is replaced.
     Earlier rows that lack a newer column get an empty value for it.
 
@@ -696,9 +710,14 @@ def merge_mapping_file(path, fieldnames, rows, key):
         int: Number of rows in the merged file.
     """
     path = Path(path)
-    merged = {row.get(key, ""): row for row in load_mapping_rows(path)}
+    key_columns = (key,) if isinstance(key, str) else tuple(key)
+
+    def key_of(row):
+        return tuple(str(row.get(column) or "") for column in key_columns)
+
+    merged = {key_of(row): row for row in load_mapping_rows(path)}
     for row in rows:
-        merged[str(row[key])] = row
+        merged[key_of(row)] = row
 
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
@@ -711,13 +730,51 @@ def merge_mapping_file(path, fieldnames, rows, key):
     return len(merged)
 
 
+# A source uses one process name ("CCGT") for every fuel, so the name alone does
+# not identify a process. It is always looked up together with its carriers.
+PROCESS_KEY_COLUMNS = ("original_name", "input_carriers", "output_carriers")
+
+
+def carrier_list(names):
+    """Write carrier names as process_map.csv does: sorted, unique, and separated by '; '."""
+    return "; ".join(sorted({str(name).strip() for name in names if _has_value(name)}))
+
+
+def process_key(entity):
+    """
+    Return the key a staged record's process is looked up by, or None.
+
+    The key is (process name, input carriers, output carriers), as the source
+    writes them. Where a technology is used counts too: a source shows it either
+    in the output carrier (heat in buildings, process heat) or, for storage
+    without carriers, in the process name.
+    """
+    name = str((entity.get("technology") or {}).get("process_name") or "").strip()
+    if not name:
+        return None
+    balancing = entity.get("balancing") or {}
+    return (name, *(
+        carrier_list(flow.get("carrier_name") for flow in balancing.get(side) or [])
+        for side in ("inputs", "outputs")
+    ))
+
+
 def load_known_aliases(entity_type):
     """
     Return {original_name: resolved_id} from earlier runs for one registry type.
 
     Covers the entity registries (technology, process, source, carrier), the
-    attribute vocabulary ("attribute"), and the scope vocabularies.
+    attribute vocabulary ("attribute"), and the scope vocabularies. Processes are
+    keyed by ``process_key`` instead of the name; rows of an older
+    process_map.csv, which did not record the carriers, are ignored.
     """
+    if entity_type == "process":
+        return {
+            tuple(row[column] or "" for column in PROCESS_KEY_COLUMNS): row["process_id"]
+            for row in load_mapping_rows(MAPPING_DIR / "process_map.csv")
+            if row.get("original_name") and row.get("process_id")
+            and all(column in row for column in PROCESS_KEY_COLUMNS)
+        }
     if entity_type == "attribute":
         path, key, value = MAPPING_DIR / "attribute_map.csv", "original_name", "attribute_id"
     elif entity_type in SCOPE_CONFIG:
@@ -1086,6 +1143,51 @@ def llm_name_from_schema(entity_type, candidate, schema, extra_context="", refer
 # ---------------------------------------------------------------------------
 # Entity resolver
 # ---------------------------------------------------------------------------
+def _carrier_ids(names):
+    """Resolve carrier names through carrier_map.csv; unknown ones stay as text."""
+    known = load_known_aliases("carrier")
+    return {known.get(str(name).strip(), _norm(name)) for name in names if _has_value(name)}
+
+
+def _as_list(value):
+    """Read a list that a registry CSV stores as text, for example "['CH4']"."""
+    if isinstance(value, str):
+        try:
+            value = ast.literal_eval(value)
+        except (SyntaxError, ValueError):
+            value = []
+    return list(value) if isinstance(value, (list, tuple)) else []
+
+
+def carriers_agree(entity_type, candidate, row):
+    """
+    Compare the carriers of a candidate process or technology with a registry row.
+
+    Names and models cannot tell a hydrogen plant from a methane plant reliably;
+    the carriers can. A technology is compared through its main process.
+
+    Returns:
+        bool | None: True for the same inputs and outputs, False for different
+            ones, None when either side lists no carriers.
+    """
+    if entity_type == "technology":
+        row = next((process for process in load_registry("process")
+                    if process.get("process_id") == row.get("main_process")), {})
+    pairs = [
+        (_carrier_ids(candidate.get("raw_input_carriers") or []), _carrier_ids(_as_list(row.get("feedstocks")))),
+        (_carrier_ids(candidate.get("raw_output_carriers") or []), _carrier_ids(_as_list(row.get("products")))),
+    ]
+    if not all(ours and theirs for ours, theirs in pairs):
+        return None
+    return all(ours == theirs for ours, theirs in pairs)
+
+
+def _name_with_carriers(candidate, name):
+    """Tell apart two processes that would get the same name: 'CCGT (H2 to El13)'."""
+    return (f"{name} ({', '.join(candidate.get('raw_input_carriers') or ['?'])} to "
+            f"{', '.join(candidate.get('raw_output_carriers') or ['?'])})")
+
+
 def resolve_entity(
     entity_type,
     candidate,
@@ -1102,6 +1204,11 @@ def resolve_entity(
     ``use_llm=False`` the LLM steps are skipped and the candidate resolves by
     exact name or is created as given.
 
+    A process or technology is only matched to an existing row whose inputs and
+    outputs do not contradict it. The LLM may propose a match, but it needs the
+    same inputs and outputs on both sides; otherwise a new row is created and the
+    proposal is printed, so that a person can decide.
+
     On creation, missing required fields are filled via the schema and LLM, then
     the row is validated before being written to the CSV.
 
@@ -1113,9 +1220,10 @@ def resolve_entity(
         skip_llm_match (bool): When True, bypass semantic LLM matching and fall
             through to creation if no exact name match exists.
         use_llm (bool): Use the LLM for naming, field filling, and matching.
-        aliases (dict[str, str] | None): {original_name: id} from earlier runs,
-            as returned by ``load_known_aliases``. A candidate whose original
-            name is listed resolves to that ID without calling the LLM.
+        aliases (dict | None): {original_name: id} from earlier runs, as
+            returned by ``load_known_aliases``; for a process the key is its
+            ``process_key``. A listed candidate resolves to that ID without
+            calling the LLM.
 
     Returns:
         tuple[str, str]: (resolved_id, status) where status is "known",
@@ -1126,7 +1234,15 @@ def resolve_entity(
     schema = all_schemas.get(cfg.get("schema_key"), {})
     candidate = dict(candidate)
 
-    known_id = (aliases or {}).get(str(candidate.get(name_field, "")).strip())
+    alias = str(candidate.get(name_field, "")).strip()
+    if entity_type == "process":
+        alias = (alias, carrier_list(candidate.get("raw_input_carriers") or []),
+                 carrier_list(candidate.get("raw_output_carriers") or []))
+        # What goes in and out is in the staged record; the LLM has nothing to add.
+        for field, raw in (("feedstocks", "raw_input_carriers"), ("products", "raw_output_carriers")):
+            if candidate.get(raw):
+                candidate[field] = list(candidate[raw])
+    known_id = (aliases or {}).get(alias)
     known_row = next(
         (row for row in registry if known_id and row.get(id_field) == known_id), None
     )
@@ -1194,18 +1310,28 @@ def resolve_entity(
                 "note",
             ],
         )
+    compares_carriers = entity_type in ("process", "technology")
     candidate_name = str(candidate.get(name_field, "")).strip().lower()
 
     for row in registry:
         if str(row.get(name_field, "")).strip().lower() == candidate_name:
+            if compares_carriers and carriers_agree(entity_type, candidate, row) is False:
+                candidate[name_field] = _name_with_carriers(candidate, candidate[name_field])
+                break
             if enrich_registry_row(entity_type, row, candidate):
                 save_registry(entity_type, registry)
             return row[id_field], "exact"
 
     if registry and not skip_llm_match:
         match_id = llm_match_entity(entity_type, candidate, registry)
+        match_row = next((row for row in registry if match_id and row.get(id_field) == match_id), None)
+        if match_row and compares_carriers and not carriers_agree(entity_type, candidate, match_row):
+            print(f"  [CHECK] not merged: {candidate[name_field]!r} and {match_id} "
+                  f"({match_row.get(name_field)!r}), proposed by the LLM, do not have the same "
+                  "inputs and outputs, or do not list them. If they are the same, map the name "
+                  f"to {match_id} in {entity_type}_map.csv")
+            match_id = None
         if match_id:
-            match_row = next(row for row in registry if row.get(id_field) == match_id)
             if enrich_registry_row(entity_type, match_row, candidate):
                 save_registry(entity_type, registry)
             return match_id, "llm"
@@ -1289,10 +1415,14 @@ def _resolve_entity_exact(entity_type, candidate, registry):
     """
     cfg = ENTITY_CONFIG[entity_type]
     id_field, name_field = cfg["id_field"], cfg["name_field"]
-    candidate_name = _norm(candidate.get(name_field))
+    compares_carriers = entity_type in ("process", "technology")
 
-    for row in registry:
-        if _norm(row.get(name_field)) == candidate_name:
+    for name in (candidate.get(name_field), _name_with_carriers(candidate, candidate.get(name_field))):
+        row = next((row for row in registry if _norm(row.get(name_field)) == _norm(name)), None)
+        if row is None:
+            candidate[name_field] = name
+            break
+        if not compares_carriers or carriers_agree(entity_type, candidate, row) is not False:
             return row[id_field], "exact"
 
     new_id = _next_free_id(cfg["prefix"], {str(row.get(id_field, "")) for row in registry})
@@ -1650,13 +1780,15 @@ def collect_candidates(unmapped_entities):
     """
     Extract unique entity candidates per type from a list of unmapped entities.
 
-    Deduplication is by name so each unique name is resolved only once.
+    Deduplication is by name so each unique name is resolved only once. A process
+    is one candidate per ``process_key``: the same name with another fuel or
+    another product is another process.
 
     Args:
         unmapped_entities (list[dict]): Unmapped entity dicts from the source YAML.
 
     Returns:
-        dict[str, dict]: {entity_type: {name: candidate_dict}}
+        dict[str, dict]: {entity_type: {name or process key: candidate_dict}}
     """
     def upsert_candidate(bucket, key, candidate):
         existing = bucket.setdefault(key, {})
@@ -1679,6 +1811,15 @@ def collect_candidates(unmapped_entities):
     for e in unmapped_entities:
         t     = e.get("technology", {})
         tname = e.get("technology_name")
+        balancing = e.get("balancing") or {}
+        raw_inputs, raw_outputs = (
+            [
+                item.get("carrier_name")
+                for item in balancing.get(side) or []
+                if _has_value(item.get("carrier_name"))
+            ]
+            for side in ("inputs", "outputs")
+        )
         if tname:
             upsert_candidate(candidates["technology"], tname, {
                 "technology_name":        tname,
@@ -1687,22 +1828,14 @@ def collect_candidates(unmapped_entities):
                 "technology_description": t.get("technology_description"),
                 "technology_notes":       t.get("technology_notes"),
                 "process_name":           t.get("process_name"),
+                "raw_input_carriers":     raw_inputs,
+                "raw_output_carriers":    raw_outputs,
             })
         pname = t.get("process_name")
         if pname:
-            balancing = e.get("balancing", {})
-            raw_inputs = [
-                item.get("carrier_name")
-                for item in balancing.get("inputs", [])
-                if _has_value(item.get("carrier_name"))
-            ]
-            raw_outputs = [
-                item.get("carrier_name")
-                for item in balancing.get("outputs", [])
-                if _has_value(item.get("carrier_name"))
-            ]
-            upsert_candidate(candidates["process"], pname, {
+            upsert_candidate(candidates["process"], process_key(e), {
                 "process_name":         pname,
+                "technology_names":     [tname] if tname else [],
                 "process_original_name": t.get("process_name"),
                 "process_type":         t.get("process_type"),
                 "process_category":     t.get("process_category"),
@@ -1758,6 +1891,8 @@ def resolve_entities_step(candidates, all_schemas, harmonisation_log=None, use_l
     Original names already present in the mapping tables resolve to their
     recorded ID ("known") without an LLM call, so re-running a staging file or
     adding a source that reuses names keeps IDs stable.
+
+    Carriers come first, because processes and technologies are compared by them.
     """
     step_started = time.perf_counter()
     registries = {et: load_registry(et) for et in ENTITY_CONFIG}
@@ -1769,7 +1904,8 @@ def resolve_entities_step(candidates, all_schemas, harmonisation_log=None, use_l
     counts_by_type = {}
     MAPPING_DIR.mkdir(parents=True, exist_ok=True)
 
-    for entity_type, entity_candidates in candidates.items():
+    for entity_type in sorted(candidates, key=lambda entity_type: entity_type != "carrier"):
+        entity_candidates = candidates[entity_type]
         print(f"\nResolving {entity_type}...")
         registry = registries[entity_type]
         name_field = ENTITY_CONFIG[entity_type]["name_field"]
@@ -1803,14 +1939,25 @@ def resolve_entities_step(candidates, all_schemas, harmonisation_log=None, use_l
             resolution_status[entity_type][name] = status
             counts[status] += 1
             if entity_type == "technology":
-                process_name = candidate.get("process_name")
-                if process_name:
-                    process_candidate = candidates.get("process", {}).get(process_name)
-                    if process_candidate and process_name not in resolved_ids["process"]:
-                        process_total = len(candidates.get("process", {}))
-                        process_index = list(candidates.get("process", {}).keys()).index(process_name) + 1
+                process_candidates = candidates.get("process", {})
+                own_processes = [
+                    key for key, process in process_candidates.items()
+                    if name in process.get("technology_names", [])
+                ]
+                same_wording = {}
+                for key in own_processes:
+                    process_name = key[0]
+                    if key in resolved_ids["process"]:
+                        same_wording.setdefault(process_name, resolved_ids["process"][key])
+                        continue
+                    process_candidate = process_candidates[key]
+                    if process_name in same_wording and key not in aliases["process"]:
+                        # The carriers of one technology can differ between years.
+                        process_rid, process_status = same_wording[process_name], "exact"
+                    else:
+                        process_index = list(process_candidates).index(key) + 1
                         print(
-                            f"    -> [{process_index}/{process_total}] resolving linked process for "
+                            f"    -> [{process_index}/{len(process_candidates)}] resolving linked process for "
                             f"technology {name!r}: {process_name!r}"
                         )
                         process_rid, process_status = resolve_entity(
@@ -1822,34 +1969,35 @@ def resolve_entities_step(candidates, all_schemas, harmonisation_log=None, use_l
                             use_llm=use_llm,
                             aliases=aliases["process"],
                         )
-                        process_row = next(
-                            row for row in registries["process"]
-                            if row.get(ENTITY_CONFIG["process"]["id_field"]) == process_rid
-                        )
-                        resolved_ids["process"][process_name] = process_rid
-                        resolved_names["process"][process_name] = process_row.get(
-                            ENTITY_CONFIG["process"]["name_field"],
-                            "",
-                        )
-                        resolution_status["process"][process_name] = process_status
-                        if harmonisation_log:
-                            log_harmonisation_event(
-                                harmonisation_log,
-                                "step_2",
-                                "entity_resolved",
-                                entity_type="process",
-                                original_name=process_name,
-                                resolved_name=resolved_names["process"][process_name],
-                                resolved_id=process_rid,
-                                status=process_status,
-                                skip_llm_match=(status == "created"),
-                                resolved_via="technology",
-                                technology_name=name,
-                            )
-                    resolved_ids["technology_process"][name] = resolved_ids["process"].get(
-                        process_name,
+                    same_wording.setdefault(process_name, process_rid)
+                    process_row = next(
+                        row for row in registries["process"]
+                        if row.get(ENTITY_CONFIG["process"]["id_field"]) == process_rid
+                    )
+                    resolved_ids["process"][key] = process_rid
+                    resolved_names["process"][key] = process_row.get(
+                        ENTITY_CONFIG["process"]["name_field"],
                         "",
                     )
+                    resolution_status["process"][key] = process_status
+                    if harmonisation_log:
+                        log_harmonisation_event(
+                            harmonisation_log,
+                            "step_2",
+                            "entity_resolved",
+                            entity_type="process",
+                            original_name=process_name,
+                            input_carriers=key[1],
+                            output_carriers=key[2],
+                            resolved_name=resolved_names["process"][key],
+                            resolved_id=process_rid,
+                            status=process_status,
+                            skip_llm_match=(status == "created"),
+                            resolved_via="technology",
+                            technology_name=name,
+                        )
+                if own_processes:
+                    resolved_ids["technology_process"][name] = resolved_ids["process"][own_processes[0]]
                     technology_row = next(
                         row for row in registries["technology"]
                         if row.get(ENTITY_CONFIG["technology"]["id_field"]) == rid
@@ -1878,12 +2026,13 @@ def resolve_entities_step(candidates, all_schemas, harmonisation_log=None, use_l
 
         mapping_path = MAPPING_DIR / f"{entity_type}_map.csv"
         id_field = ENTITY_CONFIG[entity_type]["id_field"]
+        key_columns = PROCESS_KEY_COLUMNS if entity_type == "process" else ("original_name",)
         merge_mapping_file(
             mapping_path,
-            ["original_name", name_field, id_field, "status"],
+            [*key_columns, name_field, id_field, "status"],
             [
                 {
-                    "original_name": original_name,
+                    **dict(zip(key_columns, original_name if entity_type == "process" else (original_name,))),
                     name_field: resolved_names[entity_type][original_name],
                     id_field: rid,
                     "status": resolution_status[entity_type][original_name],
@@ -1892,7 +2041,7 @@ def resolve_entities_step(candidates, all_schemas, harmonisation_log=None, use_l
                 # A known name already has its row from the run that resolved it.
                 if resolution_status[entity_type][original_name] != "known"
             ],
-            key="original_name",
+            key=key_columns,
         )
 
         counts_by_type[entity_type] = counts
@@ -2141,8 +2290,8 @@ def build_and_save_linked_entities(
             "linked_entity_id": f"LE_{next_linked_number + i:05d}",
             "tech_id": resolved_ids["technology"].get(technology_name, ""),
             "process_id": (
-                resolved_ids.get("technology_process", {}).get(technology_name, "")
-                or resolved_ids["process"].get(technology.get("process_name"), "")
+                resolved_ids["process"].get(process_key(entity), "")
+                or resolved_ids.get("technology_process", {}).get(technology_name, "")
             ),
             "scope": {
                 "geographic_scope": scope_ids.get(("geographic_scope", get_scope_value(scope, "geographic_scope"))) or scope.get("geographic_scope") or "",
@@ -2401,6 +2550,10 @@ def generate_audit(ue, attr_ids, indices=None, source_indices=None, linked_entit
             r.get("original_name", r.get(cfg["name_field"], "")): r
             for r in load_mapping_rows(MAPPING_DIR / f"{et}_map.csv")
         }
+    c_maps["process"] = {
+        tuple(r.get(column) or "" for column in PROCESS_KEY_COLUMNS): r
+        for r in load_mapping_rows(MAPPING_DIR / "process_map.csv")
+    }
 
     scope_c = {
         scope_type: {
@@ -2430,7 +2583,7 @@ def generate_audit(ue, attr_ids, indices=None, source_indices=None, linked_entit
             "linked_entity_id": linked.get("linked_entity_id"),
             "resolution": {
                 "technology": c_maps.get("technology", {}).get(entity.get("technology_name"), {}),
-                "process":    c_maps.get("process", {}).get(t.get("process_name"), {}),
+                "process":    c_maps["process"].get(process_key(entity), {}),
                 "sources":    [c_maps.get("source", {}).get(s["source_name"], {}) for s in entity.get("sources", [])],
                 "carriers": {
                     "inputs":  [c_maps.get("carrier", {}).get(x["carrier_name"], {}) for x in entity.get("balancing", {}).get("inputs", [])],
@@ -2547,13 +2700,25 @@ def validate_scope_maps(mapping_dir=MAPPING_DIR):
     return problems
 
 
+def validate_labels(db_dir=DB_DIR, linked_entity_ids=None):
+    """Run tools/check_labels.py: do the technology and process labels fit the records?"""
+    spec = importlib.util.spec_from_file_location(
+        "check_labels", PROJECT_ROOT / "tools" / "check_labels.py"
+    )
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    return [str(problem) for problem in checker.check_labels(db_dir, linked_entity_ids)]
+
+
 def validate_linked_entities(linked_entity_path=LE_PATH, linked_entity_ids=None):
     """
-    Check saved linked entities for missing required fields and broken foreign keys.
+    Check saved linked entities for missing required fields, broken foreign keys,
+    and labels that do not fit.
 
     The technology-track counterpart of
     ``carrier_data_helpers.validate_linked_entity_carrier``: every ID a linked
-    entity carries must resolve in the registry it points at.
+    entity carries must resolve in the registry it points at, and the label it
+    finds there must fit the entity (``validate_labels``).
 
     Args:
         linked_entity_path (str | Path): Linked entity YAML to check.
@@ -2638,6 +2803,9 @@ def validate_linked_entities(linked_entity_path=LE_PATH, linked_entity_ids=None)
 
     inferred_mapping_dir = le_path.parent.parent / "mapping"
     problems.extend(validate_scope_maps(inferred_mapping_dir if inferred_mapping_dir.is_dir() else MAPPING_DIR))
+    problems.extend(validate_labels(
+        inferred_mapping_dir.parent if inferred_mapping_dir.is_dir() else DB_DIR, linked_entity_ids
+    ))
 
     return problems
 

@@ -61,7 +61,8 @@ Each run:
 4. appends the linked entities, marks the staging records `mapped`, and merges
    the mapping tables,
 5. checks that every reference in the new linked entities resolves
-   (`validate_linked_entities`), exiting with status 1 if one does not.
+   (`validate_linked_entities`) and that their technology and process labels fit
+   their carriers (`tools/check_labels.py`), exiting with status 1 if not.
 
 Running on a populated database is safe by design:
 
@@ -74,6 +75,15 @@ Running on a populated database is safe by design:
 - A name that an earlier run already resolved is looked up in the mapping tables
   and reuses the recorded ID without an LLM call (status `known`), so repeated
   names across sources resolve consistently and cheaply.
+- A process is looked up by its name, inputs, and outputs together, because a
+  source uses one name ("CCGT") for every fuel. `process_map.csv` has one row per
+  combination. Rows of an older `process_map.csv` without `input_carriers` and
+  `output_carriers` are ignored.
+- A technology or process is never matched to an entry with other inputs or
+  outputs. If the LLM proposes such a match, a new entry is created and the
+  proposal is printed as `[CHECK] not merged`. If the two are the same after all,
+  map the name by hand and list the shared entry, with a reason, in
+  `mapping/label_exceptions.csv`.
 
 Resolution order for each name is: known alias, exact name match, LLM
 semantic match, then creation of a new row. `--no-llm` stops after the exact
