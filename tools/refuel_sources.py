@@ -40,7 +40,8 @@ One row can cover several values: ``years`` and ``parameters`` are lists
 separated by ``;``, and ``*`` means all. ``value``, when given, must equal the
 value in the database, so a finding cannot outlive a correction. When two rows
 match, the one with more fields named wins. ``formula`` is arithmetic on numbers
-and parameter names of the same record; ``check`` recomputes it. ``file`` and
+and parameter names of the same record; ``check`` recomputes it. Without a
+``status``, a value with a formula takes the status of its weakest input. ``file`` and
 ``quote`` name a saved open document and words in it; ``check`` looks them up.
 
 Needs PyYAML, and openpyxl for ``build``.
@@ -85,13 +86,14 @@ COLOURS = {VERIFIED: "A9D18E", DERIVED: "D5E8C6", OWN: "BDD7EE", PLACEHOLDER: "D
            NOT_CHECKED: "FFE699", NOT_FOUND: "F4B183", UNKNOWN: "E67C73"}
 HOW = ("stated", "calculated", "interpolated between years", "assumption", "own rating",
        "placeholder", "unknown")
+WRAPPED = ("note", "quote", "what is known", "possible source", "workbook comment", "what was read", "title")
 RELINK = ("", "fine", "doubtful", "wrong", "not checked")
 
 COLUMNS = [
     "technology", "year", "parameter", "scenario", "value", "unit",
     "status", "how_obtained", "formula",
     "source_id", "source", "source_title", "source_link",
-    "place", "quote", "conversion", "possible_source",
+    "found_in", "place", "quote", "conversion", "possible_source",
     "may_be_published", "publication_reason",
     "workbook_cell", "original_cell", "original_value", "original_formula",
     "workbook_comment", "workbook_remark",
@@ -149,7 +151,7 @@ OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mu
 
 
 def compute(formula: str, values: dict) -> float:
-    """Arithmetic on numbers and parameter names; nothing else is accepted."""
+    """Arithmetic on numbers and parameter names, and round(x, digits); nothing else is accepted."""
     def walk(node):
         if isinstance(node, ast.Expression):
             return walk(node.body)
@@ -164,12 +166,16 @@ def compute(formula: str, values: dict) -> float:
             return OPERATORS[type(node.op)](walk(node.left), walk(node.right))
         if isinstance(node, ast.UnaryOp) and type(node.op) in OPERATORS:
             return OPERATORS[type(node.op)](walk(node.operand))
-        raise ValueError("only numbers, parameter names, and + - * / ** are allowed")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "round":
+            value, digits = (*(walk(a) for a in node.args), 0.0)[:2]
+            return round(value, int(digits))
+        raise ValueError("only numbers, parameter names, round, and + - * / ** are allowed")
     return walk(ast.parse(formula, mode="eval"))
 
 
 def names_in(formula: str) -> list[str]:
-    return sorted({n.id for n in ast.walk(ast.parse(formula, mode="eval")) if isinstance(n, ast.Name)})
+    return sorted({n.id for n in ast.walk(ast.parse(formula, mode="eval"))
+                   if isinstance(n, ast.Name) and n.id != "round"})
 
 
 def gives(formula: str, values: dict, value) -> bool:
@@ -373,6 +379,12 @@ def inherit(rows: dict[str, dict]) -> None:
             states = [rows[name]["status"] for name in names_in(row["formula"])] or [row["status"]]
             worst = max(states, key=STATUSES.index)
             row["status"] = DERIVED if worst in (VERIFIED, DERIVED) else worst
+            if row["status"] == DERIVED:
+                found = [split(row["found_in"])] + [split(rows[name]["found_in"]) for name in names_in(row["formula"])]
+                row["found_in"] = "; ".join(dict.fromkeys(name for part in found for name in part))
+            elif not row["note"] and names_in(row["formula"]):
+                weak = [name for name in names_in(row["formula"]) if rows[name]["status"] == worst]
+                row["note"] = f"calculated from {' and '.join(weak)}, whose status it takes over"
 
 
 def build_rows(data: Data, workbooks) -> tuple[list[dict], Findings, list[str]]:
@@ -424,11 +436,16 @@ def build_rows(data: Data, workbooks) -> tuple[list[dict], Findings, list[str]]:
                         row[field] = text(finding[field])
                 if text(finding["status"]):
                     row["status"], row["_fixed"] = text(finding["status"]), True
+                elif text(finding["formula"]):
+                    row["_inherits"] = True
                 if text(finding["relink"]) and row["relinked_in_bulk"]:
                     row["relinked_in_bulk"] = text(finding["relink"])
                 if text(finding["source"]):
                     names = split(finding["source"]) + [
                         n for n in names if n not in split(finding["source"]) and n != settings["self_source"]]
+                document = settings["document_sources"].get(text(finding["file"]), "")
+                if document and text(finding["status"]) not in (NOT_FOUND, NOT_CHECKED):
+                    row["found_in"] = document
             row["source"] = "; ".join(names)
             known = [registry.get(name, {}) for name in names]
             row["source_id"] = "; ".join(k.get("source_id", "") or "not in the database" for k in known)
@@ -463,12 +480,22 @@ def group_of(settings: dict, parameter: str) -> str:
 
 
 def source_rows(data: Data, table: list[dict]) -> list[dict]:
-    """One row per source: how many values name it, and what came of checking them."""
+    """
+    One row per source: how many values name it, and what came of checking them.
+
+    A value can name several sources. It counts as verified only for the one that
+    holds the number, and as not found only for those that could be read.
+    """
     registry, access = data.sources(), data.settings.get("source_access") or {}
     counts: dict[str, Counter] = defaultdict(Counter)
     for row in table:
         for name in split(row["source"]):
-            counts[name][row["status"]] += 1
+            status = row["status"]
+            if status in (VERIFIED, DERIVED) and name not in split(row["found_in"]):
+                status = "other"
+            elif status == NOT_FOUND and (access.get(name) or {}).get("access") != "open":
+                status = NOT_CHECKED
+            counts[name][status] += 1
             counts[name]["values"] += 1
     result = []
     for name, count in sorted(counts.items(), key=lambda item: -item[1]["values"]):
@@ -478,7 +505,7 @@ def source_rows(data: Data, table: list[dict]) -> list[dict]:
             "title": entry.get("source_description", ""), "link": entry.get("link", ""),
             "values": count["values"], "verified": count[VERIFIED], "derived, verified": count[DERIVED],
             "number not found": count[NOT_FOUND], "not checked": count[NOT_CHECKED],
-            "other": count["values"] - sum(count[s] for s in (VERIFIED, DERIVED, NOT_FOUND, NOT_CHECKED)),
+            "own, placeholder, unknown, or found in another source": count["values"] - sum(count[s] for s in (VERIFIED, DERIVED, NOT_FOUND, NOT_CHECKED)),
             "open or closed": reach.get("access", "not looked at yet"),
             "what was read": reach.get("read", ""),
             "licence": entry.get("source_licence", ""),
@@ -541,7 +568,7 @@ def write_workbook(data: Data, table: list[dict], path: Path) -> None:
                 cell = ws.cell(line, index, shown if shown != "" else None)
                 if isinstance(shown, str) and shown.startswith("="):
                     cell.data_type = "s"
-                cell.alignment = Alignment(vertical="top", wrap_text=name in ("note", "quote", "what is known"))
+                cell.alignment = Alignment(vertical="top", wrap_text=name in WRAPPED)
                 if name == "status":
                     cell.fill = fills[value]
         ws.freeze_panes = ws.cell(start + 1, 4 if title == "All values" else 2)
@@ -588,16 +615,16 @@ def write_workbook(data: Data, table: list[dict], path: Path) -> None:
 
     sheet("All values", COLUMNS, table, {
         "technology": 28, "parameter": 26, "status": 30, "source": 30, "source_title": 40, "source_link": 40,
-        "place": 40, "quote": 60, "conversion": 40, "possible_source": 40, "note": 60, "how_obtained": 20,
+        "place": 40, "quote": 60, "found_in": 26, "conversion": 40, "possible_source": 40, "note": 60, "how_obtained": 20,
         "formula": 34, "workbook_comment": 40, "workbook_remark": 40, "original_formula": 24})
     gaps = gap_rows(data, table)
     sheet("Gaps", ["importance", "technology", "parameter", "years", "values", "unit", "count", "status",
                    "source named", "what is known", "workbook comment", "possible source"], gaps, {
-        "technology": 28, "parameter": 26, "status": 34, "source named": 30, "what is known": 70, "values": 24,
+        "technology": 28, "parameter": 26, "status": 36, "source named": 30, "what is known": 70, "values": 24,
         "workbook comment": 40, "possible source": 50, "years": 18, "importance": 16})
     sources = source_rows(data, table)
     sheet("Sources", list(sources[0]), sources, {
-        "source": 34, "title": 60, "link": 50, "licence": 40, "what was read": 60, "source_id": 12})
+        "source": 34, "title": 60, "link": 50, "licence": 40, "what was read": 60, "source_id": 12, "open or closed": 18})
     path.parent.mkdir(parents=True, exist_ok=True)
     book.save(path)
 
@@ -689,8 +716,10 @@ def cmd_check(data: Data) -> int:
             problems.append(f"{name}: status {row['status']!r}")
         if row["how_obtained"] not in HOW:
             problems.append(f"{name}: how_obtained {row['how_obtained']!r}")
-        if row["status"] == VERIFIED and not (row["place"] and row["quote"] and row["source"]):
-            problems.append(f"{name}: verified without a source, place, and quote")
+        if row["status"] == VERIFIED and not (row["place"] and row["quote"] and row["found_in"]):
+            problems.append(f"{name}: verified without a document, place, and quote")
+        if row["status"] == VERIFIED and row["found_in"] not in split(row["source"]):
+            problems.append(f"{name}: found in {row['found_in']}, which the value does not name")
         if row["formula"] and row["status"] in (VERIFIED, DERIVED) and not gives(row["formula"], values, row["value"]):
             problems.append(f"{name}: {row['formula']} does not give {row['value']}")
         if row["status"] == DERIVED:
