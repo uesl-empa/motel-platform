@@ -171,6 +171,26 @@ It is standalone — standard library plus PyYAML, no imports from this reposito
 ingestion script. It runs on every push through the `Validate Repository`
 workflow.
 
+## Checking the Labels
+
+`tools/check_labels.py` compares every technology and process label with the
+carriers of the records that use it. It fails when a label names another fuel,
+product, or place of use, when a process lists other feedstocks or products than
+its records, and when two source names share one entry:
+
+```bash
+python tools/check_labels.py              # $MOTEL_DATA/motel-db, else motel-db/
+python tools/check_labels.py path/to/motel-db
+```
+
+Intended sharing, and contradictions in the source itself, are listed with a
+reason in `motel-db/mapping/label_exceptions.csv`. The check runs in the
+`Validate Repository` workflow and at the end of every harmonisation run.
+
+When a correction gives a source name another technology or process ID,
+`motel-db/mapping/identifier_changes.csv` lists the old and the new one. IDs are
+never reused or renumbered.
+
 ## Building the Public Release
 
 `motel-db/` holds values extracted from third-party sources, and many of those
