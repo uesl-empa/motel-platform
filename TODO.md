@@ -130,10 +130,16 @@ Two consequences worth keeping in mind:
       entities remain). Re-harmonise or repair those historical links in
       `motel-data` (new runs now expand `ALL` and preserve `ratios_in`/`ratios_out`
       cleanly).
-- [] review 7 many-to-one technology collapses in `motel-db/mapping/technology_map.csv`
-      (e.g. residential vs. utility Li-ion battery, pumped hydro vs. reservoir
-      hydro, building vs. industrial boilers/heaters, wet biomass vs. wood
-      pyrolysis, and `CH4_FuelCell_El` variants) and split/re-harmonise in `motel-data`.
+- [x] (2026-12-25) correct 13 wrong labels and split 7 merged technologies in
+      `motel-data`; look processes up by name, inputs, and outputs; add
+      `tools/check_labels.py`. The old and new IDs are in
+      `motel-db/mapping/identifier_changes.csv`.
+- [] decide whether the shared processes in `motel-db/mapping/label_exceptions.csv`
+      (`PROC_00026`, `PROC_00028`) should be split into a CO2 and a CO/syngas route.
+- [] ask reFuel.ch about the contradictions in the `note` column of
+      `motel-db/secondary/technology.csv`, then remove the notes.
+- [] keep the storage carrier when ingesting storage technologies. Without it,
+      `tools/check_labels.py` can only check their labels for sharing.
 - [] restructure the DAC staging records before harmonising them.
       `unmapped_entities_dac.yaml` holds 30 attributes, 28 of them unique and
       mostly single-use narrative labels (`early_full_scale_2030_net_removal_cost`,
