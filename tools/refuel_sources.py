@@ -25,6 +25,8 @@ Status of a value
 -----------------
 - ``verified``: the number was found in the source, at the place given
 - ``derived, verified``: a formula gives the number from verified values
+- ``derived, conversion assumed``: the document holds the figures, but the number
+  follows only with a factor that no document states, such as an exchange rate
 - ``source named, not checked``: nobody has looked, or the document is closed
 - ``source named, number not found there``: somebody looked, and it is not there
 - ``reFuel's own``: a rating, assumption, or model setting reFuel states as its own
@@ -73,16 +75,17 @@ LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 VERIFIED = "verified"
 DERIVED = "derived, verified"
+ASSUMED = "derived, conversion assumed"
 NOT_CHECKED = "source named, not checked"
 NOT_FOUND = "source named, number not found there"
 OWN = "reFuel's own"
 PLACEHOLDER = "placeholder"
 UNKNOWN = "unknown"
 # From best to worst; also the order in every summary.
-STATUSES = (VERIFIED, DERIVED, OWN, PLACEHOLDER, NOT_CHECKED, NOT_FOUND, UNKNOWN)
-CODES = {VERIFIED: "V", DERIVED: "D", OWN: "O", PLACEHOLDER: "P",
+STATUSES = (VERIFIED, DERIVED, ASSUMED, OWN, PLACEHOLDER, NOT_CHECKED, NOT_FOUND, UNKNOWN)
+CODES = {VERIFIED: "V", DERIVED: "D", ASSUMED: "A", OWN: "O", PLACEHOLDER: "P",
          NOT_CHECKED: "N", NOT_FOUND: "X", UNKNOWN: "U"}
-COLOURS = {VERIFIED: "A9D18E", DERIVED: "D5E8C6", OWN: "BDD7EE", PLACEHOLDER: "D9D9D9",
+COLOURS = {VERIFIED: "A9D18E", DERIVED: "D5E8C6", ASSUMED: "F4F1A6", OWN: "BDD7EE", PLACEHOLDER: "D9D9D9",
            NOT_CHECKED: "FFE699", NOT_FOUND: "F4B183", UNKNOWN: "E67C73"}
 HOW = ("stated", "calculated", "interpolated between years", "assumption", "own rating",
        "placeholder", "unknown")
@@ -379,7 +382,7 @@ def inherit(rows: dict[str, dict]) -> None:
             states = [rows[name]["status"] for name in names_in(row["formula"])] or [row["status"]]
             worst = max(states, key=STATUSES.index)
             row["status"] = DERIVED if worst in (VERIFIED, DERIVED) else worst
-            if row["status"] == DERIVED:
+            if row["status"] in (DERIVED, ASSUMED):
                 found = [split(row["found_in"])] + [split(rows[name]["found_in"]) for name in names_in(row["formula"])]
                 row["found_in"] = "; ".join(dict.fromkeys(name for part in found for name in part))
             elif not row["note"] and names_in(row["formula"]):
@@ -491,7 +494,7 @@ def source_rows(data: Data, table: list[dict]) -> list[dict]:
     for row in table:
         for name in split(row["source"]):
             status = row["status"]
-            if status in (VERIFIED, DERIVED) and name not in split(row["found_in"]):
+            if status in (VERIFIED, DERIVED, ASSUMED) and name not in split(row["found_in"]):
                 status = "other"
             elif status == NOT_FOUND and (access.get(name) or {}).get("access") != "open":
                 status = NOT_CHECKED
@@ -504,8 +507,9 @@ def source_rows(data: Data, table: list[dict]) -> list[dict]:
             "source_id": entry.get("source_id", "not in the database"), "source": name,
             "title": entry.get("source_description", ""), "link": entry.get("link", ""),
             "values": count["values"], "verified": count[VERIFIED], "derived, verified": count[DERIVED],
+            "derived, conversion assumed": count[ASSUMED],
             "number not found": count[NOT_FOUND], "not checked": count[NOT_CHECKED],
-            "own, placeholder, unknown, or found in another source": count["values"] - sum(count[s] for s in (VERIFIED, DERIVED, NOT_FOUND, NOT_CHECKED)),
+            "own, placeholder, unknown, or found in another source": count["values"] - sum(count[s] for s in (VERIFIED, DERIVED, ASSUMED, NOT_FOUND, NOT_CHECKED)),
             "open or closed": reach.get("access", "not looked at yet"),
             "what was read": reach.get("read", ""),
             "licence": entry.get("source_licence", ""),
@@ -519,7 +523,7 @@ def gap_rows(data: Data, table: list[dict]) -> list[dict]:
     order = {name: index for index, name in enumerate(settings["parameter_order"])}
     grouped: dict[tuple, dict] = {}
     for row in table:
-        if row["status"] not in (UNKNOWN, NOT_FOUND, NOT_CHECKED):
+        if row["status"] not in (UNKNOWN, NOT_FOUND, NOT_CHECKED, ASSUMED):
             continue
         key = (row["technology"], row["parameter"], row["status"], row["source"], row["note"],
                row["possible_source"])
@@ -535,7 +539,7 @@ def gap_rows(data: Data, table: list[dict]) -> list[dict]:
         if row["value"] not in entry["values"]:
             entry["values"].append(row["value"])
     groups = [*settings["parameter_groups"], "other"]
-    severity = {UNKNOWN: 0, NOT_FOUND: 0, NOT_CHECKED: 1}
+    severity = {UNKNOWN: 0, NOT_FOUND: 0, NOT_CHECKED: 1, ASSUMED: 2}
     ranked = sorted(grouped.values(), key=lambda e: (
         severity[e["status"]], groups.index(e["importance"]), order.get(e["parameter"], 99), e["technology"]))
     for entry in ranked:
@@ -720,16 +724,17 @@ def cmd_check(data: Data) -> int:
             problems.append(f"{name}: verified without a document, place, and quote")
         if row["status"] == VERIFIED and row["found_in"] not in split(row["source"]):
             problems.append(f"{name}: found in {row['found_in']}, which the value does not name")
-        if row["formula"] and row["status"] in (VERIFIED, DERIVED) and not gives(row["formula"], values, row["value"]):
+        if row["formula"] and row["status"] in (VERIFIED, DERIVED, ASSUMED) and not gives(row["formula"], values, row["value"]):
             problems.append(f"{name}: {row['formula']} does not give {row['value']}")
-        if row["status"] == DERIVED:
-            if not row["formula"]:
-                problems.append(f"{name}: derived without a formula")
-            else:
-                for used in names_in(row["formula"]):
-                    source = shown.get((row["technology"], row["year"], used, ""))
-                    if source and source["status"] not in (VERIFIED, DERIVED):
-                        problems.append(f"{name}: derived from {used}, which is {source['status']}")
+        if row["status"] in (DERIVED, ASSUMED) and not row["formula"]:
+            problems.append(f"{name}: derived without a formula")
+        if row["status"] == ASSUMED and not row["note"]:
+            problems.append(f"{name}: assumed conversion without a note that says what is assumed")
+        if row["status"] == DERIVED and row["formula"]:
+            for used in names_in(row["formula"]):
+                source = shown.get((row["technology"], row["year"], used, ""))
+                if source and source["status"] not in (VERIFIED, DERIVED):
+                    problems.append(f"{name}: derived from {used}, which is {source['status']}")
         if row["relinked_in_bulk"] not in RELINK:
             problems.append(f"{name}: relink {row['relinked_in_bulk']!r}")
 
