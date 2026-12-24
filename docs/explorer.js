@@ -397,6 +397,7 @@
       ["Operation unit", tech.main_operation_unit],
       ["Main process", process ? process.process_name : tech.main_process],
       ["Process type", process && [process.process_type, process.process_category, process.main_sector].filter(Boolean).join(" · ")],
+      ["Note", tech.note],
     ].filter(([, value]) => value);
 
     mount(

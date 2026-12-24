@@ -139,7 +139,7 @@ Minimum fields for a technology in the current schema:
 - `tech_id`
 - `technology_name`
 
-Additional currently defined fields include `technology_description`, `technology_variant`, `main_process`, `main_operation_unit`, and `ontology_iri`.
+Additional currently defined fields include `technology_description`, `technology_variant`, `main_process`, `main_operation_unit`, `ontology_iri`, and `note`.
 
 Minimum fields for an attribute in the current schema:
 

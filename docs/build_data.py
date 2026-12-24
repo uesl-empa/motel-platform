@@ -169,7 +169,7 @@ def build(db: Path) -> dict:
         {
             "id": row["tech_id"],
             **pick(row, "technology_name", "technology_description", "technology_variant",
-                   "main_process", "main_operation_unit"),
+                   "main_process", "main_operation_unit", "note"),
         }
         for row in read_csv(db / "secondary" / "technology.csv")
     ]
