@@ -30,3 +30,6 @@ properties:
     type: string
     format: uri
     description: Fully resolved link connecting this hardware structure to external semantic web frameworks like OEO or Wikidata.
+  note:
+    type: string
+    description: Open contradiction in the source about what this asset is, and how it was labelled until the source confirms.

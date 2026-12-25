@@ -28,13 +28,16 @@ it carries is already a release.
 The rule
 --------
 A value is released only when at least one source is linked to it and every
-source linked to it is marked ``permitted``. Everything else is withheld, for
-one of three reasons:
+source linked to it is marked ``permitted``, and it is not a placeholder.
+Everything else is withheld, for one of four reasons:
 
 - ``not_permitted``: a linked source does not allow redistribution
 - ``unknown``: a linked source has no decision recorded yet
 - ``no_source``: no source is linked to the value, so nobody can say whether it
   may be redistributed. Linking a cleared source to it at ingest releases it.
+- ``placeholder``: a ``0`` in an attribute where the source uses 0 for "not
+  given" (PLACEHOLDER_ATTRIBUTES: one-time CAPEX and OPEX). A reader would take
+  it for a real cost of zero. Any other value of these attributes is released.
 
 A source covers a value when its linked attributes name the value's attribute
 or ``ALL``; ``ratios_in`` and ``ratios_out`` cover the balancing shares.
@@ -62,6 +65,17 @@ because notes tend to restate the source's headline numbers: the source's
 ``source_notes`` in staging records and its ``note`` in secondary/source.csv.
 The citation and the recorded licence stay.
 
+A source's ``source_description`` is part of the citation and stays, unless the
+source is not ``permitted`` and the description states what the release withholds:
+a number that is a withheld value of that source, or an amount of money. Then a
+fixed sentence takes its place.
+
+Where a value was found in a project's internal workbook (sheet, row, label) is
+not published either. Provenance notes written by tools/trace_sources.py keep
+the source they name and lose the place. Any other text that quotes a workbook
+(a comment, a formula, a cell, a file name) stops the run: reword it in the
+database first.
+
 Every withheld value is listed, without the value, in WITHHELD.csv next to the
 copied database, and RELEASE.md summarises the run. The script then re-reads its
 own output and exits with status 1 if any value that should have been withheld
@@ -74,12 +88,13 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import re
 import shutil
 import os
 import subprocess
 import sys
 import tempfile
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 try:
@@ -106,14 +121,35 @@ MARKER = ".motel-release"
 
 PERMITTED = "permitted"
 ALL = "ALL"
-REASONS = ("no_source", "not_permitted", "unknown")
+REASONS = ("no_source", "not_permitted", "unknown", "placeholder")
+# Attributes, by staging name, in which a source writes 0 for "not given".
+PLACEHOLDER_ATTRIBUTES = ("capex_one_time", "opex_one_time")
 # Pseudo-attributes that link a source to the balancing shares.
 BALANCING_LINKS = {"inputs": "ratios_in", "outputs": "ratios_out"}
 STRICTNESS = {PERMITTED: 0, "unknown": 1, "not_permitted": 2}
 
 WITHHELD_COLUMNS = ["file", "record", "subject", "item", "time_index", "reason", "sources"]
-# WITHHELD.csv items that are source notes rather than values.
-NOTE_ITEMS = ("source_notes", "note")
+# WITHHELD.csv items that are text about a source rather than values.
+NOTE_ITEMS = ("source_notes", "note", "source_description")
+
+DESCRIPTION_WITHHELD = ("Description withheld: it states values of this source, which is not "
+                        "cleared for redistribution.")
+MONEY = re.compile(r"\d\s*(?:CHF|EUR|USD|GBP|€|\$|£)|(?:CHF|EUR|USD|GBP|€|\$|£)\s*\d", re.I)
+# A year in a description is a date, not a value.
+YEARS = range(1900, 2101)
+
+# How tools/trace_sources.py says where a workbook cites a source.
+WORKBOOK_CITATION = re.compile(
+    r'(?:raw|cleaned) workbook(?: \S+ row \d+)? cites (?P<sources>[^"]+?) under (?:the label )?"[^"]*"'
+    r"(?: \([^)]*\), so ingestion did not link it)?")
+# Text that quotes a workbook instead of describing a value.
+WORKBOOK_TEXT = re.compile(
+    r"\b(?:raw|cleaned|uncleaned|original) workbook\b"
+    r"|\b(?:cell|threaded|workbook|review) comments?\b"
+    r"|\braw formula\b"
+    r"|\b(?:workbook|worksheet|sheet)\b[^.;|]{0,40}\b(?:row|column|cell) \S*\d"
+    r"|\w!\$?[A-Z]{1,3}\$?\d+\b"
+    r"|\.xls[xmb]?\b", re.I)
 
 
 def status_of(value) -> str:
@@ -132,6 +168,63 @@ def verdict(statuses: list[str]) -> str | None:
     if all(status == PERMITTED for status in statuses):
         return None
     return "not_permitted" if "not_permitted" in statuses else "unknown"
+
+
+def is_zero(value) -> bool:
+    try:
+        return float(value) == 0
+    except (TypeError, ValueError):
+        return False
+
+
+def as_number(value) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def states_values(description, figures: set) -> bool:
+    """Whether a source description states an amount of money or one of these figures."""
+    text = str(description or "")
+    numbers = {float(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
+    return bool(MONEY.search(text) or numbers & figures)
+
+
+def without_workbook_places(node):
+    """The same data with the place in the workbook cut from every provenance note."""
+    if isinstance(node, dict):
+        return {key: without_workbook_places(value) for key, value in node.items()}
+    if isinstance(node, list):
+        return [without_workbook_places(value) for value in node]
+    if isinstance(node, str):
+        return WORKBOOK_CITATION.sub(r"the source workbook cites \g<sources>", node)
+    return node
+
+
+def workbook_text(path: Path, relative: str) -> list[tuple]:
+    """(file, place, words) for every text in a file that quotes a workbook."""
+    found = []
+
+    def look(node, place: str) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                look(value, f"{place}.{key}" if place else str(key))
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                look(value, f"{place}[{index}]")
+        elif isinstance(node, str):
+            match = WORKBOOK_TEXT.search(node)
+            if match:
+                found.append((relative, place, match.group(0)))
+
+    if path.suffix in (".yaml", ".yml"):
+        look(load_yaml(path), "")
+    elif path.suffix == ".csv":
+        look(read_csv(path), "")
+    else:
+        look(path.read_text(encoding="utf-8").splitlines(), "line")
+    return found
 
 
 def link_token(link) -> str:
@@ -159,8 +252,13 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
+def load_yaml(path: Path):
+    # The C loader reads the same YAML about ten times faster; not every install has it.
+    return yaml.load(path.read_text(encoding="utf-8"), getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+
+
 def read_records(path: Path) -> list:
-    records = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    records = load_yaml(path) or []
     return [records] if isinstance(records, dict) else records
 
 
@@ -178,6 +276,16 @@ class Registry:
             for row in read_csv(db / "mapping" / "source_map.csv")
             if (row.get("original_name") or "").strip() and (row.get("source_id") or "").strip()
         }
+        # The placeholder attributes as staging names them and as linked records do.
+        self.placeholders = set(PLACEHOLDER_ATTRIBUTES) | {
+            row["attribute_id"].strip()
+            for row in read_csv(db / "mapping" / "attribute_map.csv")
+            if (row.get("original_name") or "").strip() in PLACEHOLDER_ATTRIBUTES
+        }
+        self.conflicts = set()
+        self.stale = set()
+        # Withheld figures of each source that is not cleared, by source ID or staging name.
+        self.figures = defaultdict(set)
         # Sources of each canonical linked record, by record ID.
         self.canonical = {}
         for folder in LINKED_DIRS:
@@ -185,10 +293,32 @@ class Registry:
                 continue
             for path in sorted((db / folder).glob("*.y*ml")):
                 for record in read_records(path):
-                    if isinstance(record, dict) and record_id(record):
-                        self.canonical[record_id(record)] = self.linked_sources(record)
-        self.conflicts = set()
-        self.stale = set()
+                    if not isinstance(record, dict):
+                        continue
+                    sources = self.linked_sources(record)
+                    if record_id(record):
+                        self.canonical[record_id(record)] = sources
+                    self.note_figures(record.get("values"), "attribute_id", sources)
+        for folder in STAGING_DIRS:
+            for path in sorted((db / folder).glob("*.y*ml")):
+                for record in read_records(path):
+                    if isinstance(record, dict):
+                        self.note_figures(record.get("attributes"), "attribute_name",
+                                          self.staging_sources(record))
+
+    def note_figures(self, entries, key_field: str, sources: list) -> None:
+        """Remember the numbers a source without clearance gives, so its description cannot."""
+        for entry in entries or []:
+            number = as_number(entry.get("value")) if isinstance(entry, dict) else None
+            if number is None or number in YEARS:
+                continue
+            for label, decision, links in sources:
+                if decision != PERMITTED and (ALL in links or link_token(entry.get(key_field)) in links):
+                    self.figures[self.source_ids.get(label, label)].add(number)
+
+    def description_states_values(self, label: str, decision: str, description) -> bool:
+        return decision != PERMITTED and states_values(
+            description, self.figures[self.source_ids.get(label, label)])
 
     def staging_sources(self, record: dict) -> list:
         """(label, decision, linked tokens) for each source cited by a staging record."""
@@ -232,9 +362,10 @@ class Registry:
 
 
 def filter_record(record: dict, sources: list, value_field: str, key_field: str,
-                  where: dict, withheld: list) -> int:
+                  where: dict, withheld: list, placeholders: set) -> int:
     """
-    Withhold every value of one record that its sources do not clear.
+    Withhold every value of one record that its sources do not clear, and every
+    placeholder.
 
     Removes withheld entries from ``value_field``, nulls withheld balancing
     shares, appends one row per withheld item to ``withheld``, and returns the
@@ -257,8 +388,11 @@ def filter_record(record: dict, sources: list, value_field: str, key_field: str,
     for entry in record.get(value_field) or []:
         if not isinstance(entry, dict):
             continue
-        cover = covering(link_token(entry.get(key_field)))
+        token = link_token(entry.get(key_field))
+        cover = covering(token)
         reason = verdict([decision for _, decision in cover])
+        if reason is None and token in placeholders and is_zero(entry.get("value")):
+            reason = "placeholder"
         if reason is None:
             released.append(entry)
         else:
@@ -298,7 +432,7 @@ def filter_file(path: Path, kind: str, relative: str, registry: Registry,
                              if isinstance(a, dict)}
             before = names()
             released += filter_record(record, sources, "attributes", "attribute_name",
-                                      where, withheld)
+                                      where, withheld, registry.placeholders)
             entries = [entry for entry in record.get("sources") or [] if isinstance(entry, dict)]
             # Keep the record consistent: a source no longer links an attribute
             # that the release removed from the record.
@@ -308,6 +442,11 @@ def filter_file(path: Path, kind: str, relative: str, registry: Registry,
                     entry["linked_attribute"] = [link for link in entry["linked_attribute"]
                                                  if link not in gone]
             for entry, (label, decision, _) in zip(entries, sources):
+                if registry.description_states_values(label, decision, entry.get("source_description")):
+                    entry["source_description"] = DESCRIPTION_WITHHELD
+                    withheld.append({**where, "item": "source_description", "time_index": None,
+                                     "reason": verdict([decision]),
+                                     "sources": f"{label}={decision}"})
                 if decision != PERMITTED and str(entry.get("source_notes") or "").strip():
                     entry.pop("source_notes")
                     withheld.append({**where, "item": "source_notes", "time_index": None,
@@ -318,21 +457,33 @@ def filter_file(path: Path, kind: str, relative: str, registry: Registry,
                        else registry.linked_sources(record))
             where = {"file": relative, "record": record_id(record),
                      "subject": record.get("tech_id") or record.get("carrier_id")}
-            released += filter_record(record, sources, "values", "attribute_id", where, withheld)
+            released += filter_record(record, sources, "values", "attribute_id", where, withheld,
+                                      registry.placeholders)
     return records, released
 
 
-def filter_registry(path: Path, relative: str, withheld: list) -> tuple[list, list]:
-    """Blank the notes of sources that are not permitted; return (columns, rows)."""
+def filter_registry(path: Path, relative: str, registry: Registry,
+                    withheld: list) -> tuple[list, list]:
+    """
+    Blank the notes of sources that are not permitted, and their descriptions when
+    these state values; return (columns, rows).
+    """
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         rows = list(reader)
     for row in rows:
         decision = status_of(row.get("redistribution_permitted"))
+        items = []
+        if registry.description_states_values(row.get("source_id"), decision,
+                                              row.get("source_description")):
+            row["source_description"] = DESCRIPTION_WITHHELD
+            items.append("source_description")
         if decision != PERMITTED and (row.get("note") or "").strip():
             row["note"] = ""
+            items.append("note")
+        for item in items:
             withheld.append({"file": relative, "record": row.get("source_id"),
-                             "subject": row.get("source_name"), "item": "note",
+                             "subject": row.get("source_name"), "item": item,
                              "time_index": None, "reason": verdict([decision]),
                              "sources": f"{row.get('source_id')}={decision}"})
     return reader.fieldnames, rows
@@ -422,11 +573,12 @@ def write_summary(path: Path, version: str, rows: list[tuple], notes: int) -> No
         "",
         "Withheld because: `no_source`, no source is linked to the value; "
         "`not_permitted`, a linked source does not allow redistribution; `unknown`, "
-        "a linked source has no decision recorded yet. The same value appears in the "
+        "a linked source has no decision recorded yet; `placeholder`, the source writes "
+        "0 for a one-time CAPEX or OPEX it does not give. The same value appears in the "
         "staging file and in each linked file, so the rows below do not add up.",
         "",
-        f"The free-text notes of sources that are not permitted are withheld too "
-        f"({notes} in all), because notes tend to restate a source's numbers.",
+        f"The free-text notes of sources that are not permitted are withheld too, and so "
+        f"are descriptions that state their values ({notes} texts in all).",
         "",
         "| File | Released | " + " | ".join(f"`{reason}`" for reason in REASONS) + " |",
         "| ---- | -------: | " + " | ".join("-------:" for _ in REASONS) + " |",
@@ -464,7 +616,7 @@ def build(db: Path, out: Path) -> int:
             shutil.copy2(path, target)
             continue
         if kind == "registry":
-            columns, rows = filter_registry(path, relative, withheld)
+            columns, rows = filter_registry(path, relative, registry, withheld)
             with target.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=columns)
                 writer.writeheader()
@@ -472,7 +624,7 @@ def build(db: Path, out: Path) -> int:
             continue
         records, released[relative] = filter_file(path, kind, relative, registry, withheld)
         with target.open("w", encoding="utf-8") as handle:
-            yaml.safe_dump(records, handle, sort_keys=False, allow_unicode=True)
+            yaml.safe_dump(without_workbook_places(records), handle, sort_keys=False, allow_unicode=True)
 
     rows = tally(released, withheld)
     write_withheld(out / "WITHHELD.csv", withheld)
@@ -491,7 +643,7 @@ def build(db: Path, out: Path) -> int:
         detail = ", ".join(f"{n} {reason}" for n, reason in zip(reasons, REASONS) if n)
         print(f"  {name}: {count} released, {sum(reasons)} withheld"
               + (f" ({detail})" if detail else ""))
-    print(f"  source notes withheld: {notes}")
+    print(f"  source notes and descriptions withheld: {notes}")
     print(f"\nWrote {out}")
 
     # Read the release back and apply the rule again: nothing may be withheld twice.
@@ -499,7 +651,7 @@ def build(db: Path, out: Path) -> int:
     for kind, path in jobs:
         relative = path.relative_to(db).as_posix()
         if kind == "registry":
-            filter_registry(out / relative, relative, leaks)
+            filter_registry(out / relative, relative, registry, leaks)
         elif kind != "copy":
             filter_file(out / relative, kind, relative, registry, leaks)
     if leaks:
@@ -507,7 +659,22 @@ def build(db: Path, out: Path) -> int:
             print(f"  LEAK    {row['file']}[{row['record']}] {row['item']}: {row['reason']}")
         print(f"\n{len(leaks)} withheld value(s) are still in {out}; do not publish it.")
         return 1
+    quotes = [quote for _, path in jobs
+              for quote in workbook_text(out / path.relative_to(db), path.relative_to(db).as_posix())]
+    if report_quotes(quotes):
+        print(f"\nDo not publish {out}.")
+        return 1
     return 0
+
+
+def report_quotes(quotes: list[tuple]) -> bool:
+    """Print the texts that quote a workbook; True when there are any."""
+    for relative, place, words in quotes[:20]:
+        print(f"  LEAK    {relative} {place}: {words!r}")
+    if quotes:
+        print(f"\n{len(quotes)} text(s) quote an internal workbook. Say what the value rests on "
+              "without the sheet, row, label, comment, or file name.")
+    return bool(quotes)
 
 
 def is_template_file(path: Path) -> bool:
@@ -538,19 +705,23 @@ def check_staging(targets: list[Path], db: Path) -> int:
     files = collect_staging_files(targets)
     registry = Registry(db)
     leaks: list[dict] = []
+    quotes: list[tuple] = []
     for path in files:
         try:
             relative = path.resolve().relative_to(ROOT).as_posix()
         except ValueError:
             relative = path.as_posix()
         filter_file(path, "staging", relative, registry, leaks)
+        quotes += workbook_text(path, relative)
 
+    if report_quotes(quotes):
+        return 1
     if leaks:
         for row in leaks[:20]:
             sources = row["sources"] or "unlinked"
             print(f"  LEAK    {row['file']}[{row['record']}] {row['item']}: {row['reason']} ({sources})")
         print(
-            f"\n{len(leaks)} unpermitted, unknown, or unlinked value(s)/note(s) found in "
+            f"\n{len(leaks)} unpermitted, unknown, or unlinked value(s)/text(s) found in "
             "tracked staging files. Withhold them or keep raw outputs in motel-data."
         )
         return 1
@@ -561,6 +732,10 @@ def check_staging(targets: list[Path], db: Path) -> int:
 
 def check(db: Path) -> int:
     """Exit status 0 only when db is already a release: nothing left to withhold."""
+    # The build would cut workbook places from its copy, so look for them here first.
+    if report_quotes([quote for _, path in classify(db)[0]
+                      for quote in workbook_text(path, path.relative_to(db).as_posix())]):
+        return 1
     with tempfile.TemporaryDirectory() as scratch:
         status = build(db, Path(scratch) / "motel-db")
         withheld = read_csv(Path(scratch) / "motel-db" / "WITHHELD.csv")
@@ -570,7 +745,8 @@ def check(db: Path) -> int:
         print(f"\n{db} is not a release: {len(withheld)} withheld entries, counted per "
               "file. Publish the output of tools/build_release.py, not the full database.")
         return 1
-    print(f"\n{db} is a release: every value is backed by permitted sources only.")
+    print(f"\n{db} is a release: every value is backed by permitted sources only, "
+          "and no placeholder is published.")
     return 0
 
 

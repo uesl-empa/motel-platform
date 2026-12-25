@@ -1,0 +1,6 @@
+check,entry_id,original_names,reason
+shared,PROC_00026,H2_Sabatier_CH4; Syngas_COHydro_CH4,"The source uses one process name for both. Both make methane by catalytic hydrogenation, the first from CO2, the second from CO. The label names no input. To be reviewed, because the description mentions only CO2."
+shared,PROC_00028,H2_CO2Hydro_MeOH; Syngas_COHydro_MeOH,"The source uses one process name for both. Both make methanol by catalytic hydrogenation, the first from CO2, the second from syngas. The label names no input. To be reviewed, because the description mentions only CO2."
+shared,PROC_00031,Syngas_FT_C12; Syngas_FT_C8,The source uses one process name for both. It is one synthesis with the same inputs; the two technologies differ in the hydrocarbon they are run for.
+input,TECH_00042,MSW_Gasification_Syngas,"The source contradicts itself: name and text say syngas, the outputs are hydrogen and CO2 without CO. The label follows the name until reFuel.ch confirms."
+output,PROC_00032,MSW_Gasification_Syngas,"The source contradicts itself: name and text say syngas, the outputs are hydrogen and CO2 without CO. The label follows the name until reFuel.ch confirms."

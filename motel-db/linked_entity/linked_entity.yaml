@@ -1,6 +1,6 @@
 - linked_entity_id: LE_00001
   tech_id: TECH_00001
-  process_id: PROC_00001
+  process_id: PROC_00056
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2050
@@ -23,6 +23,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -33,7 +34,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -50,23 +50,11 @@
   - attribute_id: ATTR_00004
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 2.92
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00002
   tech_id: TECH_00002
-  process_id: PROC_00002
+  process_id: PROC_00057
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2050
@@ -89,6 +77,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -99,7 +88,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -116,18 +104,6 @@
   - attribute_id: ATTR_00004
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 2.67
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00003
@@ -156,6 +132,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -165,7 +142,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
@@ -202,22 +178,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 890
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.36
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.36 % =
+      opex_per_capacity_yr 21 / capex_per_capacity 890 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -258,6 +228,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -269,7 +240,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00013
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -300,22 +270,16 @@
     attribute_name: Economic Lifetime
     value: 15
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1000
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.2
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.2 % = opex_per_capacity_yr
+      12 / capex_per_capacity 1000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 12
@@ -356,6 +320,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -364,7 +329,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00002
@@ -396,22 +360,16 @@
     attribute_name: Economic Lifetime
     value: 16
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 6000
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.03
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.03 % =
+      opex_per_capacity_yr 62 / capex_per_capacity 6000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 62
@@ -426,8 +384,8 @@
     time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00006
-  tech_id: TECH_00005
-  process_id: PROC_00004
+  tech_id: TECH_00067
+  process_id: PROC_00058
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2030
@@ -453,6 +411,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -461,7 +420,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -492,22 +450,16 @@
     attribute_name: Economic Lifetime
     value: 16
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 10000
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.82
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.82 % =
+      opex_per_capacity_yr 282 / capex_per_capacity 10000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 282
@@ -545,6 +497,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -557,7 +510,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -592,22 +544,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 489
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4.29
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4.29 % =
+      opex_per_capacity_yr 21 / capex_per_capacity 489 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -648,6 +594,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -658,7 +605,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -681,22 +627,16 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 8000
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.77
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.77 % =
+      opex_per_capacity_yr 222 / capex_per_capacity 8000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 222
@@ -712,7 +652,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00009
   tech_id: TECH_00008
-  process_id: PROC_00001
+  process_id: PROC_00059
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2050
@@ -736,6 +676,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -748,7 +689,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -783,22 +723,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 979
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4.39
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4.39 % =
+      opex_per_capacity_yr 43 / capex_per_capacity 979 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 43
@@ -814,7 +748,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00010
   tech_id: TECH_00009
-  process_id: PROC_00004
+  process_id: PROC_00060
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2040
@@ -840,6 +774,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00008
     linked_attributes:
     - ATTR_00012
@@ -850,7 +785,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -881,22 +815,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 4000
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.25
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.25 % =
+      opex_per_capacity_yr 50 / capex_per_capacity 4000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 50
@@ -912,7 +840,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00011
   tech_id: TECH_00009
-  process_id: PROC_00004
+  process_id: PROC_00060
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2050
@@ -938,6 +866,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00008
     linked_attributes:
     - ATTR_00012
@@ -948,7 +877,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -979,22 +907,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 3000
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.5
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.5 % = opex_per_capacity_yr
+      45 / capex_per_capacity 3000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 45
@@ -1010,7 +932,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00012
   tech_id: TECH_00010
-  process_id: PROC_00004
+  process_id: PROC_00061
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2040
@@ -1036,6 +958,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -1044,7 +967,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1075,22 +997,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 6000
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3.92
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3.92 % =
+      opex_per_capacity_yr 235 / capex_per_capacity 6000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 235
@@ -1106,7 +1022,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00013
   tech_id: TECH_00010
-  process_id: PROC_00004
+  process_id: PROC_00061
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2050
@@ -1132,6 +1048,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -1140,7 +1057,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1171,22 +1087,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 4000
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 5 % = opex_per_capacity_yr
+      200 / capex_per_capacity 4000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200
@@ -1202,7 +1112,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00014
   tech_id: TECH_00011
-  process_id: PROC_00002
+  process_id: PROC_00062
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2050
@@ -1224,6 +1134,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -1236,7 +1147,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1271,22 +1181,16 @@
     attribute_name: Economic Lifetime
     value: 23
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 538
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4.46
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4.46 % =
+      opex_per_capacity_yr 24 / capex_per_capacity 538 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 24
@@ -1326,6 +1230,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -1336,7 +1241,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1359,22 +1263,16 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1890
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.48
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -1414,6 +1312,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -1424,7 +1323,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1447,22 +1345,16 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 3640
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.25
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -1502,6 +1394,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -1512,7 +1405,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1535,22 +1427,16 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 3200
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2 % = opex_per_capacity_yr
+      64 / capex_per_capacity 3200 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 64
@@ -1590,6 +1476,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -1600,7 +1487,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1623,22 +1509,16 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 3000
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1 % = opex_per_capacity_yr
+      30 / capex_per_capacity 3000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -1679,6 +1559,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -1689,7 +1570,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -1716,22 +1596,16 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 4600
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.09
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.09 % =
+      opex_per_capacity_yr 96 / capex_per_capacity 4600 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 96
@@ -1766,14 +1640,15 @@
   - source_id: SRC_00011
     linked_attributes:
     - ATTR_00007
+    - ATTR_00009
   - source_id: SRC_00012
     linked_attributes:
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00005
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - '[unregistered: ratios_in]'
@@ -1803,18 +1678,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.62
     time_index: 2025
   - attribute_id: ATTR_00011
     attribute_name: Operating Expenditure per Energy
@@ -1849,11 +1712,11 @@
   - source_id: SRC_00012
     linked_attributes:
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00005
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - '[unregistered: ratios_in]'
@@ -1883,18 +1746,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.76
     time_index: 2030
   - attribute_id: ATTR_00011
     attribute_name: Operating Expenditure per Energy
@@ -1926,14 +1777,15 @@
   - source_id: SRC_00011
     linked_attributes:
     - ATTR_00007
+    - ATTR_00009
   - source_id: SRC_00012
     linked_attributes:
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00005
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - '[unregistered: ratios_in]'
@@ -1963,18 +1815,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.78
     time_index: 2040
   - attribute_id: ATTR_00011
     attribute_name: Operating Expenditure per Energy
@@ -2009,11 +1849,11 @@
   - source_id: SRC_00012
     linked_attributes:
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00005
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - '[unregistered: ratios_in]'
@@ -2043,18 +1883,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.63
     time_index: 2050
   - attribute_id: ATTR_00011
     attribute_name: Operating Expenditure per Energy
@@ -2090,6 +1918,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00013
     linked_attributes:
     - '[unregistered: ratios_out]'
@@ -2097,7 +1926,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00015
-    - ATTR_00009
     - ATTR_00008
     - '[unregistered: ratios_in]'
     - ATTR_00002
@@ -2125,22 +1953,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2647
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.55
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.55 % =
+      opex_per_capacity_yr 41 / capex_per_capacity 2647 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 41
@@ -2183,6 +2005,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00013
     linked_attributes:
     - '[unregistered: ratios_out]'
@@ -2190,7 +2013,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00015
-    - ATTR_00009
     - ATTR_00008
     - '[unregistered: ratios_in]'
     - ATTR_00002
@@ -2218,22 +2040,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1880
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2 % = opex_per_capacity_yr
+      37.6 / capex_per_capacity 1880 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 37.6
@@ -2276,6 +2092,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00013
     linked_attributes:
     - '[unregistered: ratios_out]'
@@ -2283,7 +2100,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00015
-    - ATTR_00009
     - ATTR_00008
     - '[unregistered: ratios_in]'
     - ATTR_00002
@@ -2311,22 +2127,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1400
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2 % = opex_per_capacity_yr
+      28 / capex_per_capacity 1400 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 28
@@ -2369,6 +2179,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00013
     linked_attributes:
     - '[unregistered: ratios_out]'
@@ -2376,7 +2187,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00015
-    - ATTR_00009
     - ATTR_00008
     - '[unregistered: ratios_in]'
     - ATTR_00002
@@ -2404,22 +2214,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1020
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.06
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.06 % =
+      opex_per_capacity_yr 21 / capex_per_capacity 1020 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -2462,6 +2266,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -2470,7 +2275,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00013
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00016
     - ATTR_00002
@@ -2506,22 +2310,16 @@
     attribute_name: Economic Lifetime
     value: 60
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 8000
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.5
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 2.5 % = opex_per_capacity_yr
+      200 / capex_per_capacity 8000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200
@@ -2596,17 +2394,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2500
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -2686,17 +2476,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2084
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -2776,17 +2558,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1668
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -2866,17 +2640,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1253
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -2923,6 +2689,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -2931,7 +2698,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -2962,22 +2728,16 @@
     attribute_name: Economic Lifetime
     value: 15
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1400
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 9.64
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 9.64 % =
+      opex_per_capacity_yr 135 / capex_per_capacity 1400 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 135
@@ -3014,6 +2774,7 @@
     - ATTR_00007
     - ATTR_00005
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00005
     linked_attributes:
     - ATTR_00011
@@ -3025,7 +2786,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3052,22 +2812,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1900
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 6
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 6 % = opex_per_capacity_yr
+      114 / capex_per_capacity 1900 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 114
@@ -3082,8 +2836,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00035
-  tech_id: TECH_00022
-  process_id: PROC_00016
+  tech_id: TECH_00068
+  process_id: PROC_00063
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2025
@@ -3105,6 +2859,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3115,7 +2870,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3142,22 +2896,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 300
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      9 / capex_per_capacity 300 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -3194,6 +2942,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3206,7 +2955,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3237,22 +2985,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 65
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.54
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.54 % =
+      opex_per_capacity_yr 1 / capex_per_capacity 65 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 1
@@ -3267,8 +3009,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00037
-  tech_id: TECH_00023
-  process_id: PROC_00017
+  tech_id: TECH_00069
+  process_id: PROC_00064
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2025
@@ -3290,6 +3032,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00003
@@ -3300,7 +3043,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3327,22 +3069,16 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 275
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.51
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 0.51 % =
+      opex_per_capacity_yr 1.4 / capex_per_capacity 275 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 1.4
@@ -3379,6 +3115,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3389,7 +3126,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00003
@@ -3417,22 +3153,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 962
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.42
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 4
@@ -3469,11 +3199,13 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00014
     linked_attributes:
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3484,7 +3216,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00003
@@ -3511,18 +3242,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 20
-    time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.42
     time_index: 2030
   - attribute_id: ATTR_00014
     attribute_name: Uncertainty Rating
@@ -3552,11 +3271,13 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00014
     linked_attributes:
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3567,7 +3288,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00003
@@ -3594,18 +3314,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 20
-    time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.42
     time_index: 2040
   - attribute_id: ATTR_00014
     attribute_name: Uncertainty Rating
@@ -3635,6 +3343,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3645,7 +3354,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00003
@@ -3673,22 +3381,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 962
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.42
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites report_VSE_2025'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 4
@@ -3726,6 +3428,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -3736,7 +3439,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3763,22 +3465,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 765
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 0.13
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 0.13 % =
+      opex_per_capacity_yr 1 / capex_per_capacity 765 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 1
@@ -3816,6 +3512,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00011
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -3825,7 +3522,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3856,22 +3552,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2700
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      81 / capex_per_capacity 2700 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 81
@@ -3913,6 +3603,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -3922,7 +3613,6 @@
     - ATTR_00006
     - ATTR_00013
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -3956,22 +3646,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 800
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 1.5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 1.5 % = opex_per_capacity_yr
+      12 / capex_per_capacity 800 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 12
@@ -4006,6 +3690,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00014
     linked_attributes:
     - ATTR_00007
@@ -4013,6 +3698,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00007
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -4020,7 +3706,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -4039,26 +3724,14 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 6
-    time_index: 2025
   - attribute_id: ATTR_00014
     attribute_name: Uncertainty Rating
     value: Low
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00046
-  tech_id: TECH_00028
-  process_id: PROC_00022
+  tech_id: TECH_00070
+  process_id: PROC_00065
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2025
@@ -4080,6 +3753,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -4090,7 +3764,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -4117,22 +3790,16 @@
     attribute_name: Economic Lifetime
     value: 17
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 300
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      9 / capex_per_capacity 300 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 9
@@ -4170,6 +3837,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -4180,7 +3848,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -4207,22 +3874,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2600
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 6
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 6 % = opex_per_capacity_yr
+      156 / capex_per_capacity 2600 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 156
@@ -4238,7 +3899,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00048
   tech_id: TECH_00030
-  process_id: PROC_00023
+  process_id: PROC_00066
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2025
@@ -4260,6 +3921,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -4270,7 +3932,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -4297,22 +3958,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 500
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      15 / capex_per_capacity 500 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 15
@@ -4357,6 +4012,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -4367,7 +4023,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -4388,18 +4043,6 @@
   - attribute_id: ATTR_00012
     attribute_name: Operating Temperature
     value: 550
-    time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 1.95
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00050
@@ -4431,6 +4074,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -4441,7 +4085,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -4463,22 +4106,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1130
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 9.12
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 9.12 % =
+      opex_per_capacity_yr 103 / capex_per_capacity 1130 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 103
@@ -4517,6 +4154,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -4527,7 +4165,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -4549,22 +4186,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1056
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 9.09
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 9.09 % =
+      opex_per_capacity_yr 96 / capex_per_capacity 1056 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 96
@@ -4603,6 +4234,7 @@
     - ATTR_00007
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00006
     linked_attributes:
     - ATTR_00005
@@ -4613,7 +4245,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -4635,22 +4266,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 995
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 8.94
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 8.94 % =
+      opex_per_capacity_yr 89 / capex_per_capacity 995 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 89
@@ -4695,6 +4320,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -4702,7 +4328,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -4733,22 +4358,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 960
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      38.4 / capex_per_capacity 960 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 38.4
@@ -4797,6 +4416,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -4804,7 +4424,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -4835,22 +4454,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -4899,6 +4512,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -4906,7 +4520,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -4937,22 +4550,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 560
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      22.4 / capex_per_capacity 560 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.4
@@ -5001,6 +4608,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -5008,7 +4616,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -5039,22 +4646,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 450
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      18 / capex_per_capacity 450 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18
@@ -5105,10 +4706,10 @@
     - ATTR_00010
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00016
@@ -5137,22 +4738,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 760
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 5 % = opex_per_capacity_yr
+      38 / capex_per_capacity 760 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 38
@@ -5196,6 +4791,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00003
     linked_attributes:
     - ATTR_00012
@@ -5208,7 +4804,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -5237,22 +4832,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 810
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      24.3 / capex_per_capacity 810 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 24.3
@@ -5292,6 +4881,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00003
     linked_attributes:
     - ATTR_00012
@@ -5304,7 +4894,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -5333,22 +4922,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      22.5 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.5
@@ -5357,92 +4940,6 @@
     attribute_name: Operating Expenditure per Energy
     value: 0
     time_index: 2030
-  date_created: '2026-07-01'
-- linked_entity_id: LE_00060
-  tech_id: TECH_00035
-  process_id: PROC_00028
-  scope:
-    geographic_scope: GEO_ECA
-    temporal_scope: TIME_2040
-    capacity_scope: ''
-    system_boundary: BOUND_PLANT_READY_TO_OPERATE
-  balancing:
-    inputs:
-    - carrier_id: CAR_00009
-      share: null
-      unit: kWh
-    - carrier_id: CAR_00024
-      share: null
-      unit: kg
-    outputs:
-    - carrier_id: CAR_00027
-      share: null
-      unit: kWh
-    - carrier_id: CAR_00005
-      share: null
-      unit: kWh
-  sources:
-  - source_id: SRC_00016
-    linked_attributes:
-    - ATTR_00007
-    - ATTR_00005
-    - ATTR_00010
-    - ATTR_00003
-  - source_id: SRC_00014
-    linked_attributes:
-    - ATTR_00007
-    - ATTR_00005
-    - ATTR_00010
-    - ATTR_00003
-  - source_id: SRC_00003
-    linked_attributes:
-    - ATTR_00012
-    - ATTR_00011
-    - ATTR_00001
-  - source_id: SRC_00002
-    linked_attributes:
-    - '[unregistered: ratios_in]'
-    - '[unregistered: ratios_out]'
-  - source_id: SRC_00033
-    linked_attributes:
-    - ATTR_00006
-    - ATTR_00009
-    - ATTR_00008
-    - ATTR_00002
-    - ATTR_00004
-  values:
-  - attribute_id: ATTR_00001
-    attribute_name: Technology Readiness Level
-    value: 9
-    time_index: 2040
-  - attribute_id: ATTR_00002
-    attribute_name: Technology Maturity
-    value: Mature
-    time_index: 2040
-  - attribute_id: ATTR_00004
-    attribute_name: Theoretical Efficiency
-    value: '0.875'
-    time_index: 2040
-  - attribute_id: ATTR_00012
-    attribute_name: Operating Temperature
-    value: 300
-    time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00009
-    attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 3
-    time_index: 2040
-  - attribute_id: ATTR_00011
-    attribute_name: Operating Expenditure per Energy
-    value: 0
-    time_index: 2040
   date_created: '2026-07-01'
 - linked_entity_id: LE_00061
   tech_id: TECH_00035
@@ -5474,6 +4971,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00003
     linked_attributes:
     - ATTR_00012
@@ -5486,7 +4984,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -5515,22 +5012,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      21 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -5570,6 +5061,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00003
     linked_attributes:
     - ATTR_00012
@@ -5582,7 +5074,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -5611,22 +5102,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 630
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      18.9 / capex_per_capacity 630 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18.9
@@ -5673,6 +5158,7 @@
     - ATTR_00010
     - ATTR_00011
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -5687,7 +5173,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -5709,22 +5194,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1000
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      30 / capex_per_capacity 1000 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -5802,22 +5281,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 875
     time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.04
+    value: 4
     time_index: 2030
+    note: 'Corrected 2026-12-23: the reFuel TechDatabase gives 0.04, which is the
+      fraction, not the percentage; 4 % = opex_per_capacity_yr 35 / capex_per_capacity
+      875 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 35
@@ -5895,22 +5369,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 675
     time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.04
+    value: 4
     time_index: 2040
+    note: 'Corrected 2026-12-23: the reFuel TechDatabase gives 0.04, which is the
+      fraction, not the percentage; 4 % = opex_per_capacity_yr 27 / capex_per_capacity
+      675 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 27
@@ -5988,22 +5457,17 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 475
     time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
-    value: 0.04
+    value: 4
     time_index: 2050
+    note: 'Corrected 2026-12-23: the reFuel TechDatabase gives 0.04, which is the
+      fraction, not the percentage; 4 % = opex_per_capacity_yr 19 / capex_per_capacity
+      475 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 19
@@ -6053,6 +5517,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6066,7 +5531,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6095,22 +5559,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1050
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      42 / capex_per_capacity 1050 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 42
@@ -6156,6 +5614,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6169,7 +5628,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6198,22 +5656,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 870
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      34.8 / capex_per_capacity 870 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 34.8
@@ -6259,6 +5711,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6272,7 +5725,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6301,22 +5753,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 770
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30.8 / capex_per_capacity 770 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30.8
@@ -6362,6 +5808,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6375,7 +5822,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6404,22 +5850,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      28 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 28
@@ -6465,6 +5905,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6478,7 +5919,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6507,22 +5947,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1050
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      42 / capex_per_capacity 1050 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 42
@@ -6568,6 +6002,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6581,7 +6016,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6610,22 +6044,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 870
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      34.8 / capex_per_capacity 870 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 34.8
@@ -6671,6 +6099,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6684,7 +6113,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6713,22 +6141,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 770
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30.8 / capex_per_capacity 770 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30.8
@@ -6774,6 +6196,7 @@
     - ATTR_00005
     - ATTR_00010
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6787,7 +6210,6 @@
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00004
     - ATTR_00001
@@ -6816,22 +6238,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      28 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 28
@@ -6876,6 +6292,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6884,7 +6301,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -6919,22 +6335,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 960
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      38.4 / capex_per_capacity 960 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 38.4
@@ -6983,6 +6393,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -6991,7 +6402,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -7026,22 +6436,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      30 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 30
@@ -7090,6 +6494,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -7098,7 +6503,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -7133,22 +6537,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 560
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      22.4 / capex_per_capacity 560 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.4
@@ -7197,6 +6595,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -7205,7 +6604,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -7240,22 +6638,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 450
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 4
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 4 % = opex_per_capacity_yr
+      18 / capex_per_capacity 450 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18
@@ -7301,6 +6693,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -7309,7 +6702,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -7340,22 +6732,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 750
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      22.5 / capex_per_capacity 750 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 22.5
@@ -7401,6 +6787,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -7409,7 +6796,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -7440,22 +6826,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 700
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      21 / capex_per_capacity 700 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 21
@@ -7501,6 +6881,7 @@
     - ATTR_00016
     - ATTR_00002
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00002
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -7509,7 +6890,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00004
@@ -7540,22 +6920,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 630
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 3
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 3 % = opex_per_capacity_yr
+      18.9 / capex_per_capacity 630 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 18.9
@@ -7621,17 +6995,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1500
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -7648,7 +7014,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00083
   tech_id: TECH_00043
-  process_id: PROC_00032
+  process_id: PROC_00067
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2030
@@ -7698,17 +7064,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1600
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -7725,7 +7083,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00084
   tech_id: TECH_00044
-  process_id: PROC_00032
+  process_id: PROC_00068
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2030
@@ -7785,17 +7143,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 1600
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -7812,7 +7162,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00085
   tech_id: TECH_00045
-  process_id: PROC_00032
+  process_id: PROC_00069
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2030
@@ -7865,17 +7215,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 900
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -7934,14 +7276,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00087
   tech_id: TECH_00046
@@ -7986,14 +7320,6 @@
   - attribute_id: ATTR_00004
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00088
@@ -8046,14 +7372,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00089
   tech_id: TECH_00047
@@ -8105,14 +7423,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00090
   tech_id: TECH_00048
@@ -8158,14 +7468,6 @@
     attribute_name: Theoretical Efficiency
     value: na
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00091
   tech_id: TECH_00048
@@ -8210,14 +7512,6 @@
   - attribute_id: ATTR_00004
     attribute_name: Theoretical Efficiency
     value: na
-    time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00092
@@ -8289,17 +7583,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2800 EUR/kg/h
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
@@ -8341,11 +7627,11 @@
     - ATTR_00007
     - ATTR_00005
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00016
@@ -8378,22 +7664,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 8000 EUR/kg/h
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites biochar_jcp_2025'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200 EUR/kg/h
@@ -8437,10 +7717,10 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -8463,22 +7743,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 9600 EUR/kg/h
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 22
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites Allgoewer_2024'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 2120
@@ -8522,10 +7796,10 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00002
     - ATTR_00004
@@ -8548,22 +7822,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 6600
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 12
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): derived; 12 % = opex_per_capacity_yr
+      795 / capex_per_capacity 6600 x 100'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 795
@@ -8610,11 +7878,11 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00013
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00016
     - ATTR_00002
@@ -8646,22 +7914,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2500 EUR/kg/h
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5.56
     time_index: 2030
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites AECOM_2022'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 139 EUR/kg/h
@@ -8708,11 +7970,11 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00013
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00016
     - ATTR_00002
@@ -8744,22 +8006,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2500 EUR/kg/h
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5.56
     time_index: 2040
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites AECOM_2022'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 139 EUR/kg/h
@@ -8806,11 +8062,11 @@
     - '[unregistered: ratios_in]'
     - '[unregistered: ratios_out]'
     - ATTR_00003
+    - ATTR_00009
   - source_id: SRC_00033
     linked_attributes:
     - ATTR_00006
     - ATTR_00013
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00016
     - ATTR_00002
@@ -8842,22 +8098,16 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 2500 EUR/kg/h
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 5.56
     time_index: 2050
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites AECOM_2022'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 139 EUR/kg/h
@@ -8872,8 +8122,8 @@
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00099
-  tech_id: TECH_00050
-  process_id: PROC_00037
+  tech_id: TECH_00071
+  process_id: PROC_00070
   scope:
     geographic_scope: GEO_ECA
     temporal_scope: TIME_2025
@@ -8897,6 +8147,7 @@
     - ATTR_00007
     - ATTR_00005
     - ATTR_00010
+    - ATTR_00009
   - source_id: SRC_00025
     linked_attributes:
     - '[unregistered: ratios_in]'
@@ -8905,7 +8156,6 @@
     linked_attributes:
     - ATTR_00006
     - ATTR_00012
-    - ATTR_00009
     - ATTR_00008
     - ATTR_00011
     - ATTR_00016
@@ -8938,22 +8188,16 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00007
     attribute_name: Capital Expenditure Per Capacity
     value: 8000 EUR/kg/h
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00009
     attribute_name: Fixed Operational Expenditure Percentage Of Capital Expenditure
     value: 2.5
     time_index: 2025
+    note: 'Provenance (auto-accepted, not checked by a person): lost citation; the
+      source workbook cites biochar_jcp_2025'
   - attribute_id: ATTR_00010
     attribute_name: Annual Operational Expenditure Per Installed Capacity
     value: 200 EUR/kg/h
@@ -9050,14 +8294,6 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
     value: 25
@@ -9145,14 +8381,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 25
-    time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9242,14 +8470,6 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
     value: 13.75
@@ -9338,21 +8558,13 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
     value: 12.5
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00104
-  tech_id: TECH_00053
+  tech_id: TECH_00072
   process_id: PROC_00041
   scope:
     geographic_scope: GEO_ECA
@@ -9434,17 +8646,9 @@
     attribute_name: Economic Lifetime
     value: 20
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 800
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9452,7 +8656,7 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00105
-  tech_id: TECH_00053
+  tech_id: TECH_00072
   process_id: PROC_00041
   scope:
     geographic_scope: GEO_ECA
@@ -9534,17 +8738,9 @@
     attribute_name: Economic Lifetime
     value: 25
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 460
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9552,7 +8748,7 @@
     time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00106
-  tech_id: TECH_00053
+  tech_id: TECH_00072
   process_id: PROC_00041
   scope:
     geographic_scope: GEO_ECA
@@ -9634,17 +8830,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2040
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2040
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 400
-    time_index: 2040
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2040
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9652,7 +8840,7 @@
     time_index: 2040
   date_created: '2026-07-01'
 - linked_entity_id: LE_00107
-  tech_id: TECH_00053
+  tech_id: TECH_00072
   process_id: PROC_00041
   scope:
     geographic_scope: GEO_ECA
@@ -9734,17 +8922,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2050
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2050
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 350
-    time_index: 2050
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2050
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9832,17 +9012,9 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 0.3
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -9850,7 +9022,7 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00109
-  tech_id: TECH_00054
+  tech_id: TECH_00073
   process_id: PROC_00043
   scope:
     geographic_scope: GEO_ECA
@@ -9930,17 +9102,9 @@
     attribute_name: Economic Lifetime
     value: 80
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 0.3
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10026,17 +9190,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 3
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10107,17 +9263,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 60
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10188,17 +9336,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 3
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10269,17 +9409,9 @@
     attribute_name: Economic Lifetime
     value: 30
     time_index: 2030
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2030
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 7
-    time_index: 2030
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2030
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10443,17 +9575,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10539,17 +9663,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10635,17 +9751,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10731,17 +9839,9 @@
     attribute_name: Economic Lifetime
     value: 40
     time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
   - attribute_id: ATTR_00026
     attribute_name: Capital Expenditure per Storage Capacity
     value: 6
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   - attribute_id: ATTR_00027
     attribute_name: Operational Expenditure Per Storage Capacity
@@ -10822,14 +9922,6 @@
   - attribute_id: ATTR_00005
     attribute_name: Economic Lifetime
     value: 30
-    time_index: 2025
-  - attribute_id: ATTR_00006
-    attribute_name: Capital Expenditure One Time
-    value: 0
-    time_index: 2025
-  - attribute_id: ATTR_00008
-    attribute_name: One-Time Operational Expenditure
-    value: 0
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00122
@@ -11206,8 +10298,8 @@
       gas boiler | lca_activity: market for gas boiler'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00127
-  tech_id: TECH_00022
-  process_id: PROC_00016
+  tech_id: TECH_00068
+  process_id: PROC_00063
   scope:
     geographic_scope: GEO_GLO
     temporal_scope: ''
@@ -11498,8 +10590,8 @@
       solid oxide, 125kW electrical, future'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00131
-  tech_id: TECH_00005
-  process_id: PROC_00004
+  tech_id: TECH_00067
+  process_id: PROC_00058
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -12070,7 +11162,7 @@
       diffusion absorption, 4kW, future'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00139
-  tech_id: TECH_00053
+  tech_id: TECH_00072
   process_id: PROC_00041
   scope:
     geographic_scope: GEO_GLO
@@ -12488,8 +11580,8 @@
       production, electric, 5kW'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00145
-  tech_id: TECH_00023
-  process_id: PROC_00017
+  tech_id: TECH_00069
+  process_id: PROC_00064
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -12765,7 +11857,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00149
   tech_id: TECH_00008
-  process_id: PROC_00001
+  process_id: PROC_00059
   scope:
     geographic_scope: GEO_RER
     temporal_scope: ''
@@ -12911,7 +12003,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00151
   tech_id: TECH_00009
-  process_id: PROC_00004
+  process_id: PROC_00060
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -12984,7 +12076,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00152
   tech_id: TECH_00010
-  process_id: PROC_00004
+  process_id: PROC_00061
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -13122,7 +12214,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00154
   tech_id: TECH_00011
-  process_id: PROC_00002
+  process_id: PROC_00062
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -13636,7 +12728,7 @@
       construction, reservoir, alpine region'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00161
-  tech_id: TECH_00054
+  tech_id: TECH_00073
   process_id: PROC_00043
   scope:
     geographic_scope: GEO_CH
@@ -13787,7 +12879,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00163
   tech_id: TECH_00043
-  process_id: PROC_00032
+  process_id: PROC_00067
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -13990,7 +13082,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00166
   tech_id: TECH_00001
-  process_id: PROC_00001
+  process_id: PROC_00056
   scope:
     geographic_scope: GEO_GLO
     temporal_scope: ''
@@ -14063,7 +13155,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00167
   tech_id: TECH_00002
-  process_id: PROC_00002
+  process_id: PROC_00057
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -14281,8 +13373,8 @@
       gas boiler | lca_activity: market for gas boiler'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00170
-  tech_id: TECH_00028
-  process_id: PROC_00022
+  tech_id: TECH_00070
+  process_id: PROC_00065
   scope:
     geographic_scope: GEO_GLO
     temporal_scope: ''
@@ -15191,7 +14283,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00183
   tech_id: TECH_00030
-  process_id: PROC_00023
+  process_id: PROC_00066
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -15337,7 +14429,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00185
   tech_id: TECH_00044
-  process_id: PROC_00032
+  process_id: PROC_00068
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''
@@ -15402,7 +14494,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00186
   tech_id: TECH_00045
-  process_id: PROC_00032
+  process_id: PROC_00069
   scope:
     geographic_scope: GEO_CH
     temporal_scope: ''

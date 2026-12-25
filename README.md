@@ -171,6 +171,26 @@ It is standalone — standard library plus PyYAML, no imports from this reposito
 ingestion script. It runs on every push through the `Validate Repository`
 workflow.
 
+## Checking the Labels
+
+`tools/check_labels.py` compares every technology and process label with the
+carriers of the records that use it. It fails when a label names another fuel,
+product, or place of use, when a process lists other feedstocks or products than
+its records, and when two source names share one entry:
+
+```bash
+python tools/check_labels.py              # $MOTEL_DATA/motel-db, else motel-db/
+python tools/check_labels.py path/to/motel-db
+```
+
+Intended sharing, and contradictions in the source itself, are listed with a
+reason in `motel-db/mapping/label_exceptions.csv`. The check runs in the
+`Validate Repository` workflow and at the end of every harmonisation run.
+
+When a correction gives a source name another technology or process ID,
+`motel-db/mapping/identifier_changes.csv` lists the old and the new one. IDs are
+never reused or renumbered.
+
 ## Building the Public Release
 
 `motel-db/` holds values extracted from third-party sources, and many of those
@@ -183,10 +203,14 @@ python tools/build_release.py            # writes dist/motel-db/
 
 A value is released only when at least one source is linked to it and every
 linked source is marked `permitted`. Values from `not_permitted` or `unknown`
-sources, and values with no source linked at all, are removed; records, scopes,
+sources, values with no source linked at all, and placeholders (a one-time CAPEX
+or OPEX of `0`, which reFuel writes for "not given") are removed; records, scopes,
 carriers, and every source citation stay, so a withheld value can be looked up
 in its source. The free-text notes of a source that is not `permitted` are
-withheld too, because notes tend to restate the source's numbers. `dist/motel-db/WITHHELD.csv` lists each withheld value (without
+withheld too, because notes tend to restate the source's numbers, and so is a
+source description that states them. Where a value stood in a project's internal
+workbook is cut from its provenance note, and text that quotes such a workbook
+stops the build. `dist/motel-db/WITHHELD.csv` lists each withheld value (without
 the value) and the reason, and `RELEASE.md` summarises the run.
 
 The script re-reads its own output and fails if a withheld value is still in it,
@@ -199,7 +223,8 @@ release picks the change up on the next build.
 `python tools/build_release.py --check <db>` verifies that a database is
 already a release, with nothing left to withhold. `python tools/build_release.py --check-staging <path>`
 verifies standalone staging YAML files or folders (skipping `*TEMPLATE*` files)
-and fails if any value or `source_notes` is not backed exclusively by `permitted` sources.
+and fails if any value or `source_notes` is not backed exclusively by `permitted` sources,
+or if a text states withheld values or quotes an internal workbook.
 
 ## Working With the Full Data
 

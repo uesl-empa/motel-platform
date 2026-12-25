@@ -1,0 +1,30 @@
+date,original_name,entry,old_id,new_id,old_label,new_label,reason
+2026-12-25,NH3_CCGT_El,process,PROC_00001,PROC_00056,Methane-Fueled CCGT with CCS Electricity Generation,Ammonia-Fueled CCGT Electricity Generation,new entry; PROC_00001 stays with CH4_CCGT_El
+2026-12-25,NH3_OCGT_El,process,PROC_00002,PROC_00057,Methane-Fueled Open Cycle Gas Turbine Electricity Generation,Ammonia-Fueled Open Cycle Gas Turbine Electricity Generation,new entry; PROC_00002 stays with CH4_OCGT_El
+2026-12-25,CH4_CCGT_El,technology,TECH_00003,TECH_00003,CH4 CCGT CCS,CH4 CCGT El,"same identifier, label corrected"
+2026-12-25,CH4_CCGT_El,process,PROC_00001,PROC_00001,Methane-Fueled CCGT with CCS Electricity Generation,Methane-Fueled CCGT Electricity Generation,"same identifier, label corrected"
+2026-12-25,CH4_FuelCell_ElBdg,technology,TECH_00005,TECH_00067,CH4 Fuel Cell El,CH4 Fuel Cell El Building,new entry; TECH_00005 stays with CH4_FuelCell_El
+2026-12-25,CH4_FuelCell_ElBdg,process,PROC_00004,PROC_00058,Methane-Fueled Fuel Cell Electricity and Heat Generation,Methane-Fueled Fuel Cell Electricity and Heat Generation in Buildings,new entry; PROC_00004 stays with CH4_FuelCell_El
+2026-12-25,H2_CCGT_El,process,PROC_00001,PROC_00059,Methane-Fueled CCGT with CCS Electricity Generation,Hydrogen-Fueled CCGT Electricity Generation,new entry; PROC_00001 stays with CH4_CCGT_El
+2026-12-25,H2_FuelCell_El,technology,TECH_00009,TECH_00009,El Fuel Cell SOFC,H2 Fuel Cell El,"same identifier, label corrected"
+2026-12-25,H2_FuelCell_El,process,PROC_00004,PROC_00060,Methane-Fueled Fuel Cell Electricity and Heat Generation,Hydrogen-Fueled Fuel Cell Electricity and Heat Generation,new entry; PROC_00004 stays with CH4_FuelCell_El
+2026-12-25,H2_FuelCell_ElBdg,process,PROC_00004,PROC_00061,Methane-Fueled Fuel Cell Electricity and Heat Generation,Hydrogen-Fueled Fuel Cell Electricity and Heat Generation in Buildings,new entry; PROC_00004 stays with CH4_FuelCell_El
+2026-12-25,H2_OCGT_El,process,PROC_00002,PROC_00062,Methane-Fueled Open Cycle Gas Turbine Electricity Generation,Hydrogen-Fueled Open Cycle Gas Turbine Electricity Generation,new entry; PROC_00002 stays with CH4_OCGT_El
+2026-12-25,CH4_Boiler_ThInd,technology,TECH_00022,TECH_00068,GasFiredBoilerBuilding,CH4 Boiler Industrial,new entry; TECH_00022 stays with CH4_Boiler_ThBdg
+2026-12-25,CH4_Boiler_ThInd,process,PROC_00016,PROC_00063,Methane-Fired Boiler,Methane-Fired Boiler for Industrial Process Heat,new entry; PROC_00016 stays with CH4_Boiler_ThBdg
+2026-12-25,El_Heater_ThInd,technology,TECH_00023,TECH_00069,Electric Resistance Heater,Electric Resistance Heater Industrial,new entry; TECH_00023 stays with El_Heater_ThBdg
+2026-12-25,El_Heater_ThInd,process,PROC_00017,PROC_00064,Electric Heating System for Buildings,Electric Resistance Heating for Industrial Process Heat,new entry; PROC_00017 stays with El_Heater_ThBdg
+2026-12-25,El_AirCon_ThSc,technology,TECH_00024,TECH_00024,El Heat Pump Thermal Storage,El Air Conditioning,"same identifier, label corrected"
+2026-12-25,El_AirCon_ThSc,process,PROC_00018,PROC_00018,Electric Heat Pump with Thermal Storage for Building Heating,Electric Air Conditioning of Buildings,"same identifier, label corrected"
+2026-12-25,H2_Boiler_ThInd,technology,TECH_00025,TECH_00025,H2 Boiler Thermal Power Plant,H2 Boiler Industrial,"same identifier, label corrected"
+2026-12-25,Oil_Boiler_ThInd,technology,TECH_00028,TECH_00070,Oil Fired Boiler Building,Oil Boiler Industrial,new entry; TECH_00028 stays with Oil_Boiler_ThBdg
+2026-12-25,Oil_Boiler_ThInd,process,PROC_00022,PROC_00065,Building Heating via Oil-Fired Boiler,Oil-Fired Boiler for Industrial Process Heat,new entry; PROC_00022 stays with Oil_Boiler_ThBdg
+2026-12-25,Wood_Boiler_ThInd,technology,TECH_00030,TECH_00030,Wood Boiler Thermal,Wood Boiler Industrial,"same identifier, label corrected"
+2026-12-25,Wood_Boiler_ThInd,process,PROC_00023,PROC_00066,Biomass-Fueled Boiler for Building Heating,Wood-Fueled Boiler for Industrial Process Heat,new entry; PROC_00023 stays with Wood_Boiler_ThBdg
+2026-12-25,MSW_Gasification_H2,process,PROC_00032,PROC_00067,Municipal Solid Waste Gasification to Syngas,Municipal Solid Waste Gasification to Hydrogen,new entry; PROC_00032 stays with MSW_Gasification_Syngas
+2026-12-25,Wood_Gasification_H2,process,PROC_00032,PROC_00068,Municipal Solid Waste Gasification to Syngas,Wood Gasification to Hydrogen,new entry; PROC_00032 stays with MSW_Gasification_Syngas
+2026-12-25,Wood_Gasification_Syngas,process,PROC_00032,PROC_00069,Municipal Solid Waste Gasification to Syngas,Wood Gasification to Syngas,new entry; PROC_00032 stays with MSW_Gasification_Syngas
+2026-12-25,Wood_Pyrolysis_Biochar,technology,TECH_00050,TECH_00071,WetBiomassPyrolysisBiochar,Wood Pyrolysis Biochar,new entry; TECH_00050 stays with BioWet_Pyrolysis_Biochar
+2026-12-25,Wood_Pyrolysis_Biochar,process,PROC_00037,PROC_00070,Biochar Production via Pyrolysis,Biochar Production via Wood Pyrolysis,new entry; PROC_00037 stays with BioWet_Pyrolysis_Biochar
+2026-12-25,El_Battery_El,technology,TECH_00053,TECH_00072,El Battery Storage Li-ion Residential,El Battery Storage Li-ion Grid,new entry; TECH_00053 stays with ElBdg_Battery_ElBdg
+2026-12-25,Hydro_Reservoir_Hydro,technology,TECH_00054,TECH_00073,Pumped Hydro Reservoir,Hydro Reservoir,new entry; TECH_00054 stays with Hydro_PumpedReservoir_Hydro
