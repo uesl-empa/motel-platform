@@ -187,7 +187,10 @@ sources, values with no source linked at all, and placeholders (a one-time CAPEX
 or OPEX of `0`, which reFuel writes for "not given") are removed; records, scopes,
 carriers, and every source citation stay, so a withheld value can be looked up
 in its source. The free-text notes of a source that is not `permitted` are
-withheld too, because notes tend to restate the source's numbers. `dist/motel-db/WITHHELD.csv` lists each withheld value (without
+withheld too, because notes tend to restate the source's numbers, and so is a
+source description that states them. Where a value stood in a project's internal
+workbook is cut from its provenance note, and text that quotes such a workbook
+stops the build. `dist/motel-db/WITHHELD.csv` lists each withheld value (without
 the value) and the reason, and `RELEASE.md` summarises the run.
 
 The script re-reads its own output and fails if a withheld value is still in it,
@@ -200,7 +203,8 @@ release picks the change up on the next build.
 `python tools/build_release.py --check <db>` verifies that a database is
 already a release, with nothing left to withhold. `python tools/build_release.py --check-staging <path>`
 verifies standalone staging YAML files or folders (skipping `*TEMPLATE*` files)
-and fails if any value or `source_notes` is not backed exclusively by `permitted` sources.
+and fails if any value or `source_notes` is not backed exclusively by `permitted` sources,
+or if a text states withheld values or quotes an internal workbook.
 
 ## Working With the Full Data
 

@@ -1912,7 +1912,8 @@
     - capex_per_capacity
     redistribution_permitted: unknown
   - source_name: assumption_Empa_PV_OM
-    source_description: currently FOM is 15-25 CHF/kW.year, may reduce to 10 in 2050
+    source_description: 'Description withheld: it states values of this source, which
+      is not cleared for redistribution.'
     linked_attribute:
     - opex_per_capacity_yr
     redistribution_permitted: unknown
@@ -1989,7 +1990,8 @@
     - capex_per_capacity
     redistribution_permitted: unknown
   - source_name: assumption_Empa_PV_OM
-    source_description: currently FOM is 15-25 CHF/kW.year, may reduce to 10 in 2050
+    source_description: 'Description withheld: it states values of this source, which
+      is not cleared for redistribution.'
     linked_attribute:
     - opex_per_capacity_yr
     redistribution_permitted: unknown
@@ -2066,7 +2068,8 @@
     - capex_per_capacity
     redistribution_permitted: unknown
   - source_name: assumption_Empa_PV_OM
-    source_description: currently FOM is 15-25 CHF/kW.year, may reduce to 10 in 2050
+    source_description: 'Description withheld: it states values of this source, which
+      is not cleared for redistribution.'
     linked_attribute:
     - opex_per_capacity_yr
     redistribution_permitted: unknown
@@ -2143,7 +2146,8 @@
     - capex_per_capacity
     redistribution_permitted: unknown
   - source_name: assumption_Empa_PV_OM
-    source_description: currently FOM is 15-25 CHF/kW.year, may reduce to 10 in 2050
+    source_description: 'Description withheld: it states values of this source, which
+      is not cleared for redistribution.'
     linked_attribute:
     - opex_per_capacity_yr
     redistribution_permitted: unknown
