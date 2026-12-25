@@ -1,6 +1,6 @@
 - linked_entity_id: LE_00001
   tech_id: TECH_00001 (NH3 CCGT El)
-  process_id: PROC_00001 (Methane-Fueled CCGT with CCS Electricity Generation)
+  process_id: PROC_00056 (Ammonia-Fueled CCGT Electricity Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -57,7 +57,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00002
   tech_id: TECH_00002 (AmmoniaOCGT)
-  process_id: PROC_00002 (Methane-Fueled Open Cycle Gas Turbine Electricity Generation)
+  process_id: PROC_00057 (Ammonia-Fueled Open Cycle Gas Turbine Electricity Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -113,8 +113,8 @@
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00003
-  tech_id: TECH_00003 (CH4 CCGT CCS)
-  process_id: PROC_00001 (Methane-Fueled CCGT with CCS Electricity Generation)
+  tech_id: TECH_00003 (CH4 CCGT El)
+  process_id: PROC_00001 (Methane-Fueled CCGT Electricity Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -402,8 +402,9 @@
     time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00006
-  tech_id: TECH_00005 (CH4 Fuel Cell El)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  tech_id: TECH_00067 (CH4 Fuel Cell El Building)
+  process_id: PROC_00058 (Methane-Fueled Fuel Cell Electricity and Heat Generation
+    in Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -682,7 +683,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00009
   tech_id: TECH_00008 (H2 CCGT Electricity)
-  process_id: PROC_00001 (Methane-Fueled CCGT with CCS Electricity Generation)
+  process_id: PROC_00059 (Hydrogen-Fueled CCGT Electricity Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -781,8 +782,8 @@
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00010
-  tech_id: TECH_00009 (El Fuel Cell SOFC)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  tech_id: TECH_00009 (H2 Fuel Cell El)
+  process_id: PROC_00060 (Hydrogen-Fueled Fuel Cell Electricity and Heat Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -877,8 +878,8 @@
     time_index: 2040
   date_created: '2026-07-01'
 - linked_entity_id: LE_00011
-  tech_id: TECH_00009 (El Fuel Cell SOFC)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  tech_id: TECH_00009 (H2 Fuel Cell El)
+  process_id: PROC_00060 (Hydrogen-Fueled Fuel Cell Electricity and Heat Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -974,7 +975,8 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00012
   tech_id: TECH_00010 (H2 Fuel Cell El Building)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  process_id: PROC_00061 (Hydrogen-Fueled Fuel Cell Electricity and Heat Generation
+    in Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -1068,7 +1070,8 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00013
   tech_id: TECH_00010 (H2 Fuel Cell El Building)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  process_id: PROC_00061 (Hydrogen-Fueled Fuel Cell Electricity and Heat Generation
+    in Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -1162,7 +1165,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00014
   tech_id: TECH_00011 (H2 OCGT El)
-  process_id: PROC_00002 (Methane-Fueled Open Cycle Gas Turbine Electricity Generation)
+  process_id: PROC_00062 (Hydrogen-Fueled Open Cycle Gas Turbine Electricity Generation)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -2966,8 +2969,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00035
-  tech_id: TECH_00022 (GasFiredBoilerBuilding)
-  process_id: PROC_00016 (Methane-Fired Boiler)
+  tech_id: TECH_00068 (CH4 Boiler Industrial)
+  process_id: PROC_00063 (Methane-Fired Boiler for Industrial Process Heat)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -3147,8 +3150,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00037
-  tech_id: TECH_00023 (Electric Resistance Heater)
-  process_id: PROC_00017 (Electric Heating System for Buildings)
+  tech_id: TECH_00069 (Electric Resistance Heater Industrial)
+  process_id: PROC_00064 (Electric Resistance Heating for Industrial Process Heat)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -3235,8 +3238,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00038
-  tech_id: TECH_00024 (El Heat Pump Thermal Storage)
-  process_id: PROC_00018 (Electric Heat Pump with Thermal Storage for Building Heating)
+  tech_id: TECH_00024 (El Air Conditioning)
+  process_id: PROC_00018 (Electric Air Conditioning of Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -3323,8 +3326,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00039
-  tech_id: TECH_00024 (El Heat Pump Thermal Storage)
-  process_id: PROC_00018 (Electric Heat Pump with Thermal Storage for Building Heating)
+  tech_id: TECH_00024 (El Air Conditioning)
+  process_id: PROC_00018 (Electric Air Conditioning of Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -3398,8 +3401,8 @@
     time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00040
-  tech_id: TECH_00024 (El Heat Pump Thermal Storage)
-  process_id: PROC_00018 (Electric Heat Pump with Thermal Storage for Building Heating)
+  tech_id: TECH_00024 (El Air Conditioning)
+  process_id: PROC_00018 (Electric Air Conditioning of Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -3473,8 +3476,8 @@
     time_index: 2040
   date_created: '2026-07-01'
 - linked_entity_id: LE_00041
-  tech_id: TECH_00024 (El Heat Pump Thermal Storage)
-  process_id: PROC_00018 (Electric Heat Pump with Thermal Storage for Building Heating)
+  tech_id: TECH_00024 (El Air Conditioning)
+  process_id: PROC_00018 (Electric Air Conditioning of Buildings)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -3561,7 +3564,7 @@
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00042
-  tech_id: TECH_00025 (H2 Boiler Thermal Power Plant)
+  tech_id: TECH_00025 (H2 Boiler Industrial)
   process_id: PROC_00019 (Hydrogen-Fueled Boiler)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
@@ -3901,8 +3904,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00046
-  tech_id: TECH_00028 (Oil Fired Boiler Building)
-  process_id: PROC_00022 (Building Heating via Oil-Fired Boiler)
+  tech_id: TECH_00070 (Oil Boiler Industrial)
+  process_id: PROC_00065 (Oil-Fired Boiler for Industrial Process Heat)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -4077,8 +4080,8 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00048
-  tech_id: TECH_00030 (Wood Boiler Thermal)
-  process_id: PROC_00023 (Biomass-Fueled Boiler for Building Heating)
+  tech_id: TECH_00030 (Wood Boiler Industrial)
+  process_id: PROC_00066 (Wood-Fueled Boiler for Industrial Process Heat)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -7329,7 +7332,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00083
   tech_id: TECH_00043 (MSW Gasification H2)
-  process_id: PROC_00032 (Municipal Solid Waste Gasification to Syngas)
+  process_id: PROC_00067 (Municipal Solid Waste Gasification to Hydrogen)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -7402,7 +7405,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00084
   tech_id: TECH_00044 (Wood Gasification Hydrogen)
-  process_id: PROC_00032 (Municipal Solid Waste Gasification to Syngas)
+  process_id: PROC_00068 (Wood Gasification to Hydrogen)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -7485,7 +7488,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00085
   tech_id: TECH_00045 (WoodyBiomassGasificationSyngas)
-  process_id: PROC_00032 (Municipal Solid Waste Gasification to Syngas)
+  process_id: PROC_00069 (Wood Gasification to Syngas)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -8495,8 +8498,8 @@
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00099
-  tech_id: TECH_00050 (WetBiomassPyrolysisBiochar)
-  process_id: PROC_00037 (Biochar Production via Pyrolysis)
+  tech_id: TECH_00071 (Wood Pyrolysis Biochar)
+  process_id: PROC_00070 (Biochar Production via Wood Pyrolysis)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
       classification)
@@ -8953,7 +8956,7 @@
     time_index: 2050
   date_created: '2026-07-01'
 - linked_entity_id: LE_00104
-  tech_id: TECH_00053 (El Battery Storage Li-ion Residential)
+  tech_id: TECH_00072 (El Battery Storage Li-ion Grid)
   process_id: PROC_00041 (Li-ion Battery (Grid-Scale))
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
@@ -9048,7 +9051,7 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00105
-  tech_id: TECH_00053 (El Battery Storage Li-ion Residential)
+  tech_id: TECH_00072 (El Battery Storage Li-ion Grid)
   process_id: PROC_00041 (Li-ion Battery (Grid-Scale))
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
@@ -9143,7 +9146,7 @@
     time_index: 2030
   date_created: '2026-07-01'
 - linked_entity_id: LE_00106
-  tech_id: TECH_00053 (El Battery Storage Li-ion Residential)
+  tech_id: TECH_00072 (El Battery Storage Li-ion Grid)
   process_id: PROC_00041 (Li-ion Battery (Grid-Scale))
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
@@ -9238,7 +9241,7 @@
     time_index: 2040
   date_created: '2026-07-01'
 - linked_entity_id: LE_00107
-  tech_id: TECH_00053 (El Battery Storage Li-ion Residential)
+  tech_id: TECH_00072 (El Battery Storage Li-ion Grid)
   process_id: PROC_00041 (Li-ion Battery (Grid-Scale))
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
@@ -9426,7 +9429,7 @@
     time_index: 2025
   date_created: '2026-07-01'
 - linked_entity_id: LE_00109
-  tech_id: TECH_00054 (Pumped Hydro Reservoir)
+  tech_id: TECH_00073 (Hydro Reservoir)
   process_id: PROC_00043 (Hydro Reservoir Storage)
   scope:
     geographic_scope: GEO_ECA (Europe and Central Asia; based on World Bank regional
@@ -10741,8 +10744,8 @@
       gas boiler | lca_activity: market for gas boiler'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00127
-  tech_id: TECH_00022 (GasFiredBoilerBuilding)
-  process_id: PROC_00016 (Methane-Fired Boiler)
+  tech_id: TECH_00068 (CH4 Boiler Industrial)
+  process_id: PROC_00063 (Methane-Fired Boiler for Industrial Process Heat)
   scope:
     geographic_scope: GEO_GLO (GLO)
     temporal_scope: ''
@@ -10806,8 +10809,8 @@
       gas boiler | lca_activity: market for gas boiler'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00128
-  tech_id: TECH_00003 (CH4 CCGT CCS)
-  process_id: PROC_00001 (Methane-Fueled CCGT with CCS Electricity Generation)
+  tech_id: TECH_00003 (CH4 CCGT El)
+  process_id: PROC_00001 (Methane-Fueled CCGT Electricity Generation)
   scope:
     geographic_scope: GEO_GLO (GLO)
     temporal_scope: ''
@@ -11033,8 +11036,9 @@
       solid oxide, 125kW electrical, future'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00131
-  tech_id: TECH_00005 (CH4 Fuel Cell El)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  tech_id: TECH_00067 (CH4 Fuel Cell El Building)
+  process_id: PROC_00058 (Methane-Fueled Fuel Cell Electricity and Heat Generation
+    in Buildings)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -11532,8 +11536,8 @@
       LFP'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00138
-  tech_id: TECH_00024 (El Heat Pump Thermal Storage)
-  process_id: PROC_00018 (Electric Heat Pump with Thermal Storage for Building Heating)
+  tech_id: TECH_00024 (El Air Conditioning)
+  process_id: PROC_00018 (Electric Air Conditioning of Buildings)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -11605,7 +11609,7 @@
       diffusion absorption, 4kW, future'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00139
-  tech_id: TECH_00053 (El Battery Storage Li-ion Residential)
+  tech_id: TECH_00072 (El Battery Storage Li-ion Grid)
   process_id: PROC_00041 (Li-ion Battery (Grid-Scale))
   scope:
     geographic_scope: GEO_GLO (GLO)
@@ -12023,8 +12027,8 @@
       production, electric, 5kW'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00145
-  tech_id: TECH_00023 (Electric Resistance Heater)
-  process_id: PROC_00017 (Electric Heating System for Buildings)
+  tech_id: TECH_00069 (Electric Resistance Heater Industrial)
+  process_id: PROC_00064 (Electric Resistance Heating for Industrial Process Heat)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -12234,7 +12238,7 @@
       geothermal power plant, 5.5MWel | lca_activity: geothermal power plant construction'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00148
-  tech_id: TECH_00025 (H2 Boiler Thermal Power Plant)
+  tech_id: TECH_00025 (H2 Boiler Industrial)
   process_id: PROC_00019 (Hydrogen-Fueled Boiler)
   scope:
     geographic_scope: GEO_GLO (GLO)
@@ -12300,7 +12304,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00149
   tech_id: TECH_00008 (H2 CCGT Electricity)
-  process_id: PROC_00001 (Methane-Fueled CCGT with CCS Electricity Generation)
+  process_id: PROC_00059 (Hydrogen-Fueled CCGT Electricity Generation)
   scope:
     geographic_scope: GEO_RER (RER)
     temporal_scope: ''
@@ -12445,8 +12449,8 @@
       facility, construction'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00151
-  tech_id: TECH_00009 (El Fuel Cell SOFC)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  tech_id: TECH_00009 (H2 Fuel Cell El)
+  process_id: PROC_00060 (Hydrogen-Fueled Fuel Cell Electricity and Heat Generation)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -12519,7 +12523,8 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00152
   tech_id: TECH_00010 (H2 Fuel Cell El Building)
-  process_id: PROC_00004 (Methane-Fueled Fuel Cell Electricity and Heat Generation)
+  process_id: PROC_00061 (Hydrogen-Fueled Fuel Cell Electricity and Heat Generation
+    in Buildings)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -12657,7 +12662,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00154
   tech_id: TECH_00011 (H2 OCGT El)
-  process_id: PROC_00002 (Methane-Fueled Open Cycle Gas Turbine Electricity Generation)
+  process_id: PROC_00062 (Hydrogen-Fueled Open Cycle Gas Turbine Electricity Generation)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -13171,7 +13176,7 @@
       construction, reservoir, alpine region'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00161
-  tech_id: TECH_00054 (Pumped Hydro Reservoir)
+  tech_id: TECH_00073 (Hydro Reservoir)
   process_id: PROC_00043 (Hydro Reservoir Storage)
   scope:
     geographic_scope: GEO_CH (CH)
@@ -13322,7 +13327,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00163
   tech_id: TECH_00043 (MSW Gasification H2)
-  process_id: PROC_00032 (Municipal Solid Waste Gasification to Syngas)
+  process_id: PROC_00067 (Municipal Solid Waste Gasification to Hydrogen)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -13525,7 +13530,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00166
   tech_id: TECH_00001 (NH3 CCGT El)
-  process_id: PROC_00001 (Methane-Fueled CCGT with CCS Electricity Generation)
+  process_id: PROC_00056 (Ammonia-Fueled CCGT Electricity Generation)
   scope:
     geographic_scope: GEO_GLO (GLO)
     temporal_scope: ''
@@ -13598,7 +13603,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00167
   tech_id: TECH_00002 (AmmoniaOCGT)
-  process_id: PROC_00002 (Methane-Fueled Open Cycle Gas Turbine Electricity Generation)
+  process_id: PROC_00057 (Ammonia-Fueled Open Cycle Gas Turbine Electricity Generation)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -13816,8 +13821,8 @@
       gas boiler | lca_activity: market for gas boiler'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00170
-  tech_id: TECH_00028 (Oil Fired Boiler Building)
-  process_id: PROC_00022 (Building Heating via Oil-Fired Boiler)
+  tech_id: TECH_00070 (Oil Boiler Industrial)
+  process_id: PROC_00065 (Oil-Fired Boiler for Industrial Process Heat)
   scope:
     geographic_scope: GEO_GLO (GLO)
     temporal_scope: ''
@@ -14725,8 +14730,8 @@
       chips, with silo, 50kW'
   date_created: '2026-07-01'
 - linked_entity_id: LE_00183
-  tech_id: TECH_00030 (Wood Boiler Thermal)
-  process_id: PROC_00023 (Biomass-Fueled Boiler for Building Heating)
+  tech_id: TECH_00030 (Wood Boiler Industrial)
+  process_id: PROC_00066 (Wood-Fueled Boiler for Industrial Process Heat)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -14872,7 +14877,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00185
   tech_id: TECH_00044 (Wood Gasification Hydrogen)
-  process_id: PROC_00032 (Municipal Solid Waste Gasification to Syngas)
+  process_id: PROC_00068 (Wood Gasification to Hydrogen)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''
@@ -14937,7 +14942,7 @@
   date_created: '2026-07-01'
 - linked_entity_id: LE_00186
   tech_id: TECH_00045 (WoodyBiomassGasificationSyngas)
-  process_id: PROC_00032 (Municipal Solid Waste Gasification to Syngas)
+  process_id: PROC_00069 (Wood Gasification to Syngas)
   scope:
     geographic_scope: GEO_CH (CH)
     temporal_scope: ''

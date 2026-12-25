@@ -1,6 +1,6 @@
 # MOTEL public release
 
-Generated 2026-12-23 from motel-db at `v0.3.0-36-g52606c1` by `tools/build_release.py`.
+Generated 2026-12-25 from motel-db at `v0.3.0-39-g290321a` by `tools/build_release.py`.
 
 This is motel-db with every value withheld whose sources do not permit redistribution. A value is released only when at least one source is linked to it and every linked source is marked `permitted` in `secondary/source.csv`. Records, scopes, carriers, and source citations are kept, so a withheld value can be looked up in its source. `WITHHELD.csv` lists every withheld value, without the value.
 

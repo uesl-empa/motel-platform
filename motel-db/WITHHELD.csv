@@ -29,10 +29,10 @@ linked_entity/linked_entity.yaml,LE_00005,TECH_00005,ATTR_00006,2030,placeholder
 linked_entity/linked_entity.yaml,LE_00005,TECH_00005,ATTR_00008,2030,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00005,TECH_00005,balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00005,TECH_00005,balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00006,TECH_00005,ATTR_00006,2030,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00006,TECH_00005,ATTR_00008,2030,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00006,TECH_00005,balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00006,TECH_00005,balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00006,TECH_00067,ATTR_00006,2030,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00006,TECH_00067,ATTR_00008,2030,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00006,TECH_00067,balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00006,TECH_00067,balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00007,TECH_00006,ATTR_00006,2050,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00007,TECH_00006,ATTR_00008,2050,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00007,TECH_00006,balancing.inputs,,unknown,SRC_00007=unknown
@@ -146,18 +146,18 @@ linked_entity/linked_entity.yaml,LE_00034,TECH_00022,ATTR_00006,2025,placeholder
 linked_entity/linked_entity.yaml,LE_00034,TECH_00022,ATTR_00008,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00034,TECH_00022,balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00034,TECH_00022,balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00035,TECH_00022,ATTR_00006,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00035,TECH_00022,ATTR_00008,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00035,TECH_00022,balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00035,TECH_00022,balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00035,TECH_00068,ATTR_00006,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00035,TECH_00068,ATTR_00008,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00035,TECH_00068,balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00035,TECH_00068,balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00036,TECH_00023,ATTR_00006,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00036,TECH_00023,ATTR_00008,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00036,TECH_00023,balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00036,TECH_00023,balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00037,TECH_00023,ATTR_00006,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00037,TECH_00023,ATTR_00008,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00037,TECH_00023,balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00037,TECH_00023,balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00037,TECH_00069,ATTR_00006,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00037,TECH_00069,ATTR_00008,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00037,TECH_00069,balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00037,TECH_00069,balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00038,TECH_00024,ATTR_00006,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00038,TECH_00024,ATTR_00008,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00038,TECH_00024,balancing.inputs,,unknown,SRC_00007=unknown
@@ -204,10 +204,10 @@ linked_entity/linked_entity.yaml,LE_00045,TECH_00028,ATTR_00010,2025,unknown,SRC
 linked_entity/linked_entity.yaml,LE_00045,TECH_00028,ATTR_00011,2025,unknown,SRC_00005=permitted; SRC_00014=unknown
 linked_entity/linked_entity.yaml,LE_00045,TECH_00028,balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00045,TECH_00028,balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00046,TECH_00028,ATTR_00006,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00046,TECH_00028,ATTR_00008,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00046,TECH_00028,balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity/linked_entity.yaml,LE_00046,TECH_00028,balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00046,TECH_00070,ATTR_00006,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00046,TECH_00070,ATTR_00008,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00046,TECH_00070,balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity/linked_entity.yaml,LE_00046,TECH_00070,balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity/linked_entity.yaml,LE_00047,TECH_00029,ATTR_00006,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00047,TECH_00029,ATTR_00008,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00047,TECH_00029,balancing.inputs,,unknown,SRC_00007=unknown
@@ -399,10 +399,10 @@ linked_entity/linked_entity.yaml,LE_00097,TECH_00052,ATTR_00006,2040,placeholder
 linked_entity/linked_entity.yaml,LE_00097,TECH_00052,ATTR_00008,2040,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00098,TECH_00052,ATTR_00006,2050,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00098,TECH_00052,ATTR_00008,2050,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00099,TECH_00050,ATTR_00006,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00099,TECH_00050,ATTR_00008,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00099,TECH_00050,balancing.inputs,,not_permitted,SRC_00025=not_permitted
-linked_entity/linked_entity.yaml,LE_00099,TECH_00050,balancing.outputs,,not_permitted,SRC_00025=not_permitted
+linked_entity/linked_entity.yaml,LE_00099,TECH_00071,ATTR_00006,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00099,TECH_00071,ATTR_00008,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00099,TECH_00071,balancing.inputs,,not_permitted,SRC_00025=not_permitted
+linked_entity/linked_entity.yaml,LE_00099,TECH_00071,balancing.outputs,,not_permitted,SRC_00025=not_permitted
 linked_entity/linked_entity.yaml,LE_00100,TECH_00053,ATTR_00006,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00100,TECH_00053,ATTR_00026,2025,not_permitted,SRC_00026=not_permitted
 linked_entity/linked_entity.yaml,LE_00100,TECH_00053,ATTR_00008,2025,placeholder,SRC_00033=permitted
@@ -415,18 +415,18 @@ linked_entity/linked_entity.yaml,LE_00102,TECH_00053,ATTR_00008,2040,placeholder
 linked_entity/linked_entity.yaml,LE_00103,TECH_00053,ATTR_00006,2050,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00103,TECH_00053,ATTR_00026,2050,unknown,SRC_00028=unknown
 linked_entity/linked_entity.yaml,LE_00103,TECH_00053,ATTR_00008,2050,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00104,TECH_00053,ATTR_00006,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00104,TECH_00053,ATTR_00008,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00105,TECH_00053,ATTR_00006,2030,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00105,TECH_00053,ATTR_00008,2030,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00106,TECH_00053,ATTR_00006,2040,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00106,TECH_00053,ATTR_00008,2040,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00107,TECH_00053,ATTR_00006,2050,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00107,TECH_00053,ATTR_00008,2050,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00104,TECH_00072,ATTR_00006,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00104,TECH_00072,ATTR_00008,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00105,TECH_00072,ATTR_00006,2030,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00105,TECH_00072,ATTR_00008,2030,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00106,TECH_00072,ATTR_00006,2040,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00106,TECH_00072,ATTR_00008,2040,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00107,TECH_00072,ATTR_00006,2050,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00107,TECH_00072,ATTR_00008,2050,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00108,TECH_00054,ATTR_00006,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00108,TECH_00054,ATTR_00008,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00109,TECH_00054,ATTR_00006,2025,placeholder,SRC_00033=permitted
-linked_entity/linked_entity.yaml,LE_00109,TECH_00054,ATTR_00008,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00109,TECH_00073,ATTR_00006,2025,placeholder,SRC_00033=permitted
+linked_entity/linked_entity.yaml,LE_00109,TECH_00073,ATTR_00008,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00110,TECH_00055,ATTR_00006,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00110,TECH_00055,ATTR_00008,2025,placeholder,SRC_00033=permitted
 linked_entity/linked_entity.yaml,LE_00111,TECH_00056,ATTR_00006,2025,placeholder,SRC_00006=permitted
@@ -514,8 +514,8 @@ linked_entity_human/linked_entity.yaml,LE_00002,TECH_00002 (AmmoniaOCGT),ATTR_00
 linked_entity_human/linked_entity.yaml,LE_00002,TECH_00002 (AmmoniaOCGT),ATTR_00011 (Operating Expenditure per Energy),2050,not_permitted,SRC_00001=not_permitted
 linked_entity_human/linked_entity.yaml,LE_00002,TECH_00002 (AmmoniaOCGT),balancing.inputs,,unknown,SRC_00002=unknown
 linked_entity_human/linked_entity.yaml,LE_00002,TECH_00002 (AmmoniaOCGT),balancing.outputs,,unknown,SRC_00002=unknown
-linked_entity_human/linked_entity.yaml,LE_00003,TECH_00003 (CH4 CCGT CCS),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00003,TECH_00003 (CH4 CCGT CCS),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00003,TECH_00003 (CH4 CCGT El),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00003,TECH_00003 (CH4 CCGT El),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00004,TECH_00004 (Methane CHP),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00004,TECH_00004 (Methane CHP),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00004,TECH_00004 (Methane CHP),balancing.inputs,,unknown,SRC_00007=unknown
@@ -524,10 +524,10 @@ linked_entity_human/linked_entity.yaml,LE_00005,TECH_00005 (CH4 Fuel Cell El),AT
 linked_entity_human/linked_entity.yaml,LE_00005,TECH_00005 (CH4 Fuel Cell El),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00005,TECH_00005 (CH4 Fuel Cell El),balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00005,TECH_00005 (CH4 Fuel Cell El),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00006,TECH_00005 (CH4 Fuel Cell El),ATTR_00006 (Capital Expenditure One Time),2030,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00006,TECH_00005 (CH4 Fuel Cell El),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00006,TECH_00005 (CH4 Fuel Cell El),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00006,TECH_00005 (CH4 Fuel Cell El),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00006,TECH_00067 (CH4 Fuel Cell El Building),ATTR_00006 (Capital Expenditure One Time),2030,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00006,TECH_00067 (CH4 Fuel Cell El Building),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00006,TECH_00067 (CH4 Fuel Cell El Building),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00006,TECH_00067 (CH4 Fuel Cell El Building),balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00007,TECH_00006 (CH4 OCGT Electricity),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00007,TECH_00006 (CH4 OCGT Electricity),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00007,TECH_00006 (CH4 OCGT Electricity),balancing.inputs,,unknown,SRC_00007=unknown
@@ -541,14 +541,14 @@ linked_entity_human/linked_entity.yaml,LE_00009,TECH_00008 (H2 CCGT Electricity)
 linked_entity_human/linked_entity.yaml,LE_00009,TECH_00008 (H2 CCGT Electricity),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00009,TECH_00008 (H2 CCGT Electricity),balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00009,TECH_00008 (H2 CCGT Electricity),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (El Fuel Cell SOFC),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (El Fuel Cell SOFC),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (El Fuel Cell SOFC),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (El Fuel Cell SOFC),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (El Fuel Cell SOFC),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (El Fuel Cell SOFC),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (El Fuel Cell SOFC),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (El Fuel Cell SOFC),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (H2 Fuel Cell El),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (H2 Fuel Cell El),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (H2 Fuel Cell El),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00010,TECH_00009 (H2 Fuel Cell El),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (H2 Fuel Cell El),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (H2 Fuel Cell El),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (H2 Fuel Cell El),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00011,TECH_00009 (H2 Fuel Cell El),balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00012,TECH_00010 (H2 Fuel Cell El Building),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00012,TECH_00010 (H2 Fuel Cell El Building),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00012,TECH_00010 (H2 Fuel Cell El Building),balancing.inputs,,unknown,SRC_00007=unknown
@@ -641,46 +641,46 @@ linked_entity_human/linked_entity.yaml,LE_00034,TECH_00022 (GasFiredBoilerBuildi
 linked_entity_human/linked_entity.yaml,LE_00034,TECH_00022 (GasFiredBoilerBuilding),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00034,TECH_00022 (GasFiredBoilerBuilding),balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00034,TECH_00022 (GasFiredBoilerBuilding),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00035,TECH_00022 (GasFiredBoilerBuilding),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00035,TECH_00022 (GasFiredBoilerBuilding),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00035,TECH_00022 (GasFiredBoilerBuilding),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00035,TECH_00022 (GasFiredBoilerBuilding),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00035,TECH_00068 (CH4 Boiler Industrial),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00035,TECH_00068 (CH4 Boiler Industrial),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00035,TECH_00068 (CH4 Boiler Industrial),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00035,TECH_00068 (CH4 Boiler Industrial),balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00036,TECH_00023 (Electric Resistance Heater),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00036,TECH_00023 (Electric Resistance Heater),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00036,TECH_00023 (Electric Resistance Heater),balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00036,TECH_00023 (Electric Resistance Heater),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00037,TECH_00023 (Electric Resistance Heater),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00037,TECH_00023 (Electric Resistance Heater),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00037,TECH_00023 (Electric Resistance Heater),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00037,TECH_00023 (Electric Resistance Heater),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Heat Pump Thermal Storage),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Heat Pump Thermal Storage),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00006 (Capital Expenditure One Time),2030,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00007 (Capital Expenditure Per Capacity),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00010 (Annual Operational Expenditure Per Installed Capacity),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00011 (Operating Expenditure per Energy),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Heat Pump Thermal Storage),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00007 (Capital Expenditure Per Capacity),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00010 (Annual Operational Expenditure Per Installed Capacity),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00011 (Operating Expenditure per Energy),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Heat Pump Thermal Storage),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Heat Pump Thermal Storage),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Heat Pump Thermal Storage),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Heat Pump Thermal Storage),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Thermal Power Plant),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Thermal Power Plant),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Thermal Power Plant),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Thermal Power Plant),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00037,TECH_00069 (Electric Resistance Heater Industrial),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00037,TECH_00069 (Electric Resistance Heater Industrial),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00037,TECH_00069 (Electric Resistance Heater Industrial),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00037,TECH_00069 (Electric Resistance Heater Industrial),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Air Conditioning),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Air Conditioning),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Air Conditioning),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00038,TECH_00024 (El Air Conditioning),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),ATTR_00006 (Capital Expenditure One Time),2030,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),ATTR_00007 (Capital Expenditure Per Capacity),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),ATTR_00010 (Annual Operational Expenditure Per Installed Capacity),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),ATTR_00011 (Operating Expenditure per Energy),2030,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00039,TECH_00024 (El Air Conditioning),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),ATTR_00007 (Capital Expenditure Per Capacity),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),ATTR_00009 (Fixed Operational Expenditure Percentage Of Capital Expenditure),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),ATTR_00010 (Annual Operational Expenditure Per Installed Capacity),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),ATTR_00011 (Operating Expenditure per Energy),2040,unknown,SRC_00005=permitted; SRC_00014=unknown
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00040,TECH_00024 (El Air Conditioning),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Air Conditioning),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Air Conditioning),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Air Conditioning),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00041,TECH_00024 (El Air Conditioning),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Industrial),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Industrial),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Industrial),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00042,TECH_00025 (H2 Boiler Industrial),balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00043,TECH_00026 (El Air-Source Heat Pump),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00043,TECH_00026 (El Air-Source Heat Pump),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00043,TECH_00026 (El Air-Source Heat Pump),balancing.inputs,,unknown,SRC_00007=unknown
@@ -699,18 +699,18 @@ linked_entity_human/linked_entity.yaml,LE_00045,TECH_00028 (Oil Fired Boiler Bui
 linked_entity_human/linked_entity.yaml,LE_00045,TECH_00028 (Oil Fired Boiler Building),ATTR_00011 (Operating Expenditure per Energy),2025,unknown,SRC_00005=permitted; SRC_00014=unknown
 linked_entity_human/linked_entity.yaml,LE_00045,TECH_00028 (Oil Fired Boiler Building),balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00045,TECH_00028 (Oil Fired Boiler Building),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00046,TECH_00028 (Oil Fired Boiler Building),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00046,TECH_00028 (Oil Fired Boiler Building),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00046,TECH_00028 (Oil Fired Boiler Building),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00046,TECH_00028 (Oil Fired Boiler Building),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00046,TECH_00070 (Oil Boiler Industrial),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00046,TECH_00070 (Oil Boiler Industrial),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00046,TECH_00070 (Oil Boiler Industrial),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00046,TECH_00070 (Oil Boiler Industrial),balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00047,TECH_00029 (WoodFueledBoiler),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00047,TECH_00029 (WoodFueledBoiler),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00047,TECH_00029 (WoodFueledBoiler),balancing.inputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00047,TECH_00029 (WoodFueledBoiler),balancing.outputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Thermal),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Thermal),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Thermal),balancing.inputs,,unknown,SRC_00007=unknown
-linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Thermal),balancing.outputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Industrial),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Industrial),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Industrial),balancing.inputs,,unknown,SRC_00007=unknown
+linked_entity_human/linked_entity.yaml,LE_00048,TECH_00030 (Wood Boiler Industrial),balancing.outputs,,unknown,SRC_00007=unknown
 linked_entity_human/linked_entity.yaml,LE_00049,TECH_00031 (HaberBoschAmmoniaSynthesis),ATTR_00003 (Technical Efficiency),2050,not_permitted,SRC_00001=not_permitted
 linked_entity_human/linked_entity.yaml,LE_00049,TECH_00031 (HaberBoschAmmoniaSynthesis),ATTR_00005 (Economic Lifetime),2050,not_permitted,SRC_00001=not_permitted
 linked_entity_human/linked_entity.yaml,LE_00049,TECH_00031 (HaberBoschAmmoniaSynthesis),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
@@ -894,10 +894,10 @@ linked_entity_human/linked_entity.yaml,LE_00097,TECH_00052 (FlueGasCO2PSA),ATTR_
 linked_entity_human/linked_entity.yaml,LE_00097,TECH_00052 (FlueGasCO2PSA),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00098,TECH_00052 (FlueGasCO2PSA),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00098,TECH_00052 (FlueGasCO2PSA),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00099,TECH_00050 (WetBiomassPyrolysisBiochar),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00099,TECH_00050 (WetBiomassPyrolysisBiochar),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00099,TECH_00050 (WetBiomassPyrolysisBiochar),balancing.inputs,,not_permitted,SRC_00025=not_permitted
-linked_entity_human/linked_entity.yaml,LE_00099,TECH_00050 (WetBiomassPyrolysisBiochar),balancing.outputs,,not_permitted,SRC_00025=not_permitted
+linked_entity_human/linked_entity.yaml,LE_00099,TECH_00071 (Wood Pyrolysis Biochar),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00099,TECH_00071 (Wood Pyrolysis Biochar),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00099,TECH_00071 (Wood Pyrolysis Biochar),balancing.inputs,,not_permitted,SRC_00025=not_permitted
+linked_entity_human/linked_entity.yaml,LE_00099,TECH_00071 (Wood Pyrolysis Biochar),balancing.outputs,,not_permitted,SRC_00025=not_permitted
 linked_entity_human/linked_entity.yaml,LE_00100,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00100,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00026 (Capital Expenditure per Storage Capacity),2025,not_permitted,SRC_00026=not_permitted
 linked_entity_human/linked_entity.yaml,LE_00100,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
@@ -910,18 +910,18 @@ linked_entity_human/linked_entity.yaml,LE_00102,TECH_00053 (El Battery Storage L
 linked_entity_human/linked_entity.yaml,LE_00103,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00103,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00026 (Capital Expenditure per Storage Capacity),2050,unknown,SRC_00028=unknown
 linked_entity_human/linked_entity.yaml,LE_00103,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00104,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00104,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00105,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00006 (Capital Expenditure One Time),2030,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00105,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00106,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00106,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00107,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00107,TECH_00053 (El Battery Storage Li-ion Residential),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00104,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00104,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00105,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00006 (Capital Expenditure One Time),2030,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00105,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00008 (One-Time Operational Expenditure),2030,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00106,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00006 (Capital Expenditure One Time),2040,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00106,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00008 (One-Time Operational Expenditure),2040,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00107,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00006 (Capital Expenditure One Time),2050,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00107,TECH_00072 (El Battery Storage Li-ion Grid),ATTR_00008 (One-Time Operational Expenditure),2050,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00108,TECH_00054 (Pumped Hydro Reservoir),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00108,TECH_00054 (Pumped Hydro Reservoir),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00109,TECH_00054 (Pumped Hydro Reservoir),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
-linked_entity_human/linked_entity.yaml,LE_00109,TECH_00054 (Pumped Hydro Reservoir),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00109,TECH_00073 (Hydro Reservoir),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
+linked_entity_human/linked_entity.yaml,LE_00109,TECH_00073 (Hydro Reservoir),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00110,TECH_00055 (High Temperature Heat Storage),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00110,TECH_00055 (High Temperature Heat Storage),ATTR_00008 (One-Time Operational Expenditure),2025,placeholder,SRC_00033=permitted
 linked_entity_human/linked_entity.yaml,LE_00111,TECH_00056 (Residential Hot Water Tank),ATTR_00006 (Capital Expenditure One Time),2025,placeholder,SRC_00006=permitted
